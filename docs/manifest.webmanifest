@@ -1,1 +1,25 @@
-{"id":"./cuaderno.html","name":"Observatorio Monarca · CECA Matos","short_name":"Monarca CECA","lang":"es-MX","start_url":"./cuaderno.html","scope":"./","display":"standalone","background_color":"#F3F7FA","theme_color":"#205780","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
+{
+  "id": "./cuaderno.html",
+  "name": "Observatorio Monarca del Bosque de Niebla · CECA Matos",
+  "short_name": "Monarca CECA",
+  "lang": "es-MX",
+  "start_url": "./cuaderno.html?v=33",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f7f9",
+  "theme_color": "#073d58",
+  "icons": [
+    {
+      "src": "./icon-192.png?v=33",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png?v=33",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

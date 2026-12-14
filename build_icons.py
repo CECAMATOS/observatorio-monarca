@@ -1,30 +1,25 @@
-"""Generate provisional app icons using only Python's standard library."""
-import struct,zlib,math
+"""Use the project's supplied PNG logos for both deployments and the legacy SVG URL."""
+from base64 import b64encode
 from pathlib import Path
+from shutil import copyfile
 
-def chunk(tag,data):
-    return struct.pack(">I",len(data))+tag+data+struct.pack(">I",zlib.crc32(tag+data)&0xffffffff)
 
-def icon(n):
-    rows=[]
-    for j in range(n):
-        row=bytearray([0])
-        for i in range(n):
-            x=(i+.5)/n*512
-            y=(j+.5)/n*512
-            color=(32,87,128)
-            u=abs(x-256)
-            a=((u-105)/100)**2+((y-190+(u-105)*.32)/80)**2
-            b=((u-66)/72)**2+((y-310-(u-66)*.40)/65)**2
-            if min(a,b)<=1:
-                color=(243,164,81) if min(a,b)<.80 else (24,45,62)
-                if abs(y-(255-u*.65))<5 or abs(y-(255+u*.75))<5:
-                    color=(24,45,62)
-            if u<9 and 185<y<335:color=(24,45,62)
-            if 155<y<200 and abs(u-(200-y)*.68)<4:color=(24,45,62)
-            row.extend(color)
-        rows.append(row)
-    head=struct.pack(">IIBBBBB",n,n,8,2,0,0,0)
-    out=b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",head)+chunk(b"IDAT",zlib.compress(b"".join(rows),9))+chunk(b"IEND",b"")
-    Path(f"public/icon-{n}.png").write_bytes(out)
-for n in (192,512):icon(n)
+def sync_artwork():
+    base = Path(__file__).resolve().parent
+    docs, public = base / "docs", base / "public"
+    public.mkdir(exist_ok=True)
+    png = b64encode((docs / "icon-192.png").read_bytes()).decode("ascii")
+    # Keep the old icon URL working for previously installed shortcuts.
+    (docs / "icon.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">\n'
+        '  <title>Observatorio Monarca del Bosque de Niebla</title>\n'
+        f'  <image width="192" height="192" href="data:image/png;base64,{png}"/>\n'
+        '</svg>\n',
+        encoding="utf-8",
+    )
+    for name in ("icon-192.png", "icon-512.png", "icon.svg", "instituciones.png"):
+        copyfile(docs / name, public / name)
+
+
+if __name__ == "__main__":
+    sync_artwork()
