@@ -1,0 +1,3 @@
+# Observatorio Monarca · CECA Matos
+Cuaderno digital Beta 3.1 de práctica. Aplicación estática, sin inicio de sesión de terceros. Datos y fotografías locales por dispositivo, sin sincronización central. Catálogos de prueba ficticios; no utilizar para la serie oficial hasta validar el protocolo y realizar pruebas en teléfonos. No contiene registros científicos ni planos privados.
+Publicar la carpeta public en un alojamiento HTTPS.
