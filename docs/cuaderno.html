@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#073d58">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Monarca CECA">
-<link rel="manifest" href="./manifest.webmanifest?v=33">
-<link rel="apple-touch-icon" href="./icon-192.png?v=33">
-<link rel="icon" type="image/png" href="./icon-192.png?v=33">
+<link rel="manifest" href="./manifest.webmanifest?v=34">
+<link rel="apple-touch-icon" href="./monarca-192-v34.png">
+<link rel="icon" type="image/png" href="./monarca-192-v34.png">
 <style>
 :root {
   --ink: #253746;
@@ -3606,12 +3606,38 @@ header .identity p {
   }
 }
 
+/* Beta 3.4 · field capture accessibility */
+.fund-credit{font-size:11px;font-weight:600;line-height:1.3;text-align:center;color:#205780;padding:5px 8px 3px;letter-spacing:0}
+#modal{width:min(620px,calc(100% - 16px));max-height:calc(100dvh - 28px);padding:14px;overflow:auto;overscroll-behavior:contain;border:1px solid #dce6ee;border-radius:18px;background:#fff;color:#253746}
+#modal h2{font-size:22px;line-height:1.2;margin:0 0 12px;color:#253746}
+#modal .unithead{background:#e9f3fa!important;border:1px solid #dce6ee;color:#253746;padding:12px;border-radius:12px;margin:8px 0}
+#modal .unithead h3{color:#205780;font-size:23px;margin:5px 0 2px}
+#modal .unithead small{font-size:12px;color:#526778}
+#modal .speciesline{font-size:13px;font-style:italic;color:#526778;overflow-wrap:anywhere}
+#modal .quicktiles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px;margin:12px 0}
+#modal .quicktile{background:#e9f3fa!important;color:#205780!important;border:1px solid #c6dceb!important;border-radius:12px!important;min-height:105px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;overflow-wrap:normal;word-break:normal}
+#modal .quicktile .qicon{font-size:24px;font-weight:700;line-height:1.1}
+#modal .quicktile strong{font-size:15px!important;line-height:1.2;color:inherit!important}
+#modal .quicktile small{font-size:12px!important;line-height:1.25;color:inherit!important;font-weight:400}
+#modal #quickZero{background:#205780!important;color:#fff!important;border-color:#205780!important}
+#modal #quickPartial{background:#fff1e2!important;color:#913c12!important;border-color:#e7c6a8!important}
+#modal #quickLoss{background:#f5f7f9!important;color:#526778!important;border-color:#dce6ee!important}
+#modal .quicktile.chosen{outline:2px solid #205780;outline-offset:1px}
+#modal .sticky{position:static!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px 0 4px;background:white;box-shadow:none}
+#modal .sticky #saveNext{grid-column:1/-1;grid-row:1;min-height:48px;color:#fff!important;background:#205780!important;font-size:15px}
+#modal .sticky button{white-space:normal;min-width:0;min-height:44px;font-size:13px}
+#modal .referencebox,#modal .photo-details{background:white!important;color:#253746;border:1px solid #dce6ee;border-radius:10px}
+#modal .referencebox summary,#modal .photo-details summary{color:#205780;font-size:14px;line-height:1.25}
+#modal #rowErr:empty{display:none}
+#modal #rowErr{font-size:13px;line-height:1.4;margin:8px 0;color:#a33a22}
+button.danger{color:#9f3428!important;background:#fff!important;border:1px solid #e5b7b0!important}
+@media(max-width:420px){#modal{padding:12px}#modal .quicktile{min-height:100px;padding:8px 5px}#modal .quicktile strong{font-size:14px!important}#modal .quicktile small{font-size:11px!important}#modal h2{font-size:20px}.fund-credit{font-size:10px}}
 </style>
 </head>
 <body>
 <header>
 <div class="identity">
-<img src="./icon-512.png?v=33" class="logo" alt="Emblema del Observatorio Monarca" width="120" height="120">
+<img src="./monarca-512-v34.png" class="logo" alt="Emblema del Observatorio Monarca" width="120" height="120">
 <div class="wordmark">
 <div class="overline">CECA MATOS · JILOTEPEC, VER.</div>
 <h1>Observatorio Monarca</h1>
@@ -3619,7 +3645,7 @@ header .identity p {
 </div>
 <button type="button" id="topHome" aria-label="Inicio" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg> Inicio</button>
 </div>
-<div class="env"><span class="beta">Práctica · Beta 3.3</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
+<div class="fund-credit">Con el apoyo del Fondo para la Mariposa Monarca · Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 3.4</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
 </header>
 <section role="alert" id="storageAlert" hidden><span></span><div class="actions"><button id="recover">Rescatar copia ZIP</button><button id="refresh">Recargar</button></div><p id="emergencyStatus"></p></section>
 <main class="shell" id="app"><div class="card"><h2>Abriendo cuaderno…</h2><p>Verificando los datos de este equipo.</p><noscript>Activa JavaScript para registrar datos.</noscript></div></main>
@@ -3676,7 +3702,7 @@ const empty = () => ({
 });
 // One atomic transaction for the selected session, new audit entries and new photo originals.
 // A revision check inside the write transaction protects against other tabs, even without BroadcastChannel.
-const APP_VERSION = "3.3",
+const APP_VERSION = "3.4",
   DICT_VERSION = "1.0",
   DB_NAME = "CECA_Monarca_Cuaderno";
 let db,
@@ -3764,7 +3790,7 @@ function readBase() {
     tx.onabort = () => reject(tx.error);
   });
 }
-function commitBase(state, rows, events, start, replace, photos, scope) {
+function commitBase(state, rows, events, start, replace, photos, scope, removeMedia = []) {
   return new Promise((resolve, reject) => {
     const tx = disk.transaction(["meta", "sessions", "audit", "media"], "readwrite"),
       meta = tx.objectStore("meta"),
@@ -3788,6 +3814,7 @@ function commitBase(state, rows, events, start, replace, photos, scope) {
         for (const row of rows) sessions.put(row, row.id);
         events.forEach((e, i) => history.put(e, start + i));
         for (const p of photos) media.put(p, scope + "/" + p.id);
+        for (const id of removeMedia) media.delete(scope + "/" + id);
         meta.put({ ...state, scope, rev: revision + 1 }, "state");
       } catch (e) {
         err = e;
@@ -5042,7 +5069,7 @@ function rows(k) {
     ? s[k]
         .map(
           (r) =>
-            `<div class="record"><div class="info"><strong>${E(r.plantId || r.taxon || r.stage || r.id)} · ${E(r.status || r.time || "")}</strong><br><small>${k === "L1" ? codes.map((c) => `${E(c)}: ${E(r[c] ?? "—")}`).join(" · ") : k === "F1" ? `Botones ${E(r.buds || "—")} · Flores ${E(r.flowers || "—")} · Frutos ${E(r.fruit || "—")}` : E((r.behavior || []).join?.(", ") || r.behaviorText || "") + " " + E(r.resource || r.place || "")} · ${E(r.review?.status || "pendiente")}</small></div><div class="actions">${B("Editar / foto", "edit:" + k + ":" + r.id, "small")}</div></div>`,
+            `<div class="record"><div class="info"><strong>${E(r.plantId || r.taxon || r.stage || r.id)} · ${E(r.status || r.time || "")}</strong><br><small>${k === "L1" ? codes.map((c) => `${E(c)}: ${E(r[c] ?? "—")}`).join(" · ") : k === "F1" ? `Botones ${E(r.buds || "—")} · Flores ${E(r.flowers || "—")} · Frutos ${E(r.fruit || "—")}` : E((r.behavior || []).join?.(", ") || r.behaviorText || "") + " " + E(r.resource || r.place || "")} · ${E(r.review?.status || "pendiente")}</small></div><div class="actions">${B("Editar / foto", "edit:" + k + ":" + r.id, "small")}${s.series==="practice"?B("Borrar", "deleteRecord:"+k+":"+r.id, "danger small"):""}</div></div>`,
         )
         .join("")
     : '<p class="muted">No hay registros guardados. Esto no significa que haya cero detecciones.</p>';
@@ -5396,7 +5423,7 @@ function rowFields(k, r) {
       "En la serie se obtiene del catálogo.",
     );
     if (k === "L1")
-      return `<div class="unithead"><div><small>Unidad hospedera · ${panelCoverage(s, k).complete} de ${scientificHosts(s).length} completas del panel</small><h3>${E(r.plantId || "Selecciona unidad")} · ${E(r.species || "")}</h3><small>${E(p?.location || "Ubicación por verificar")}${r.plantId === s.config.reserveHost ? " · Reserva fuera del panel científico" : ""}</small></div></div><details class="referencebox" ${canManual ? "open" : ""}><summary>Identificación de la unidad</summary>${g(selector, species)}</details>${!r.id ? `<div class="quicktiles"><button type="button" id="quickZero" class="quicktile primary">✅<strong>Revisé toda la unidad</strong><small>Sin detecciones</small></button><button type="button" id="quickFound" class="quicktile">🦋<strong>Encontré organismos</strong><small>Abrir conteo</small></button><button type="button" id="quickPartial" class="quicktile">🟡<strong>Inspección parcial</strong><small>Solo una parte</small></button><button type="button" id="quickLoss" class="quicktile">⛔<strong>No pude inspeccionarla</strong><small>Pérdida / acceso imposible</small></button></div>` : ""}<div id="hostDetail" ${!r.id ? "hidden" : ""}>${g(statusTiles("status", "Estado de la inspección", r.status, "host"), f("limitation", "Partes inaccesibles / limitación", r.limitation, "textarea"))}${counts(r)}<details class="plantdetails" ${r.dead || r.other ? "open" : ""}><summary>Otros organismos, áfidos o ejemplares aparentemente muertos</summary>${g(f("dead", "Aparentemente muertos: categoría y cantidad", r.dead, "text", [], "Ejemplo L3:2. No dupliques en conteos vivos."), f("other", "Otros organismos / larvas sin asignar / áfidos", r.other, "textarea"))}</details><details class="plantdetails"><summary>Ayuda visual · huevos y estadios larvarios</summary>${guide()}</details></div>`;
+      return `<div class="unithead"><div><small>Unidad hospedera · ${panelCoverage(s, k).complete} de ${scientificHosts(s).length} completas del panel</small><h3>${E((r.plantId || "Selecciona unidad").replace(/^ENS-/,""))}</h3><div class="speciesline">${E(r.species || "")}</div><small>${E(p?.location || "Ubicación por verificar")}${r.plantId === s.config.reserveHost ? " · Reserva fuera del panel científico" : ""}</small></div></div><details class="referencebox" ${canManual ? "open" : ""}><summary>Identificación de la unidad</summary>${g(selector, species)}</details>${!r.id ? `<div class="quicktiles"><button type="button" id="quickZero" class="quicktile primary"><span class="qicon" aria-hidden="true">✓</span><strong>Sin detecciones</strong><small>Revisé toda la planta</small></button><button type="button" id="quickFound" class="quicktile"><span class="qicon" aria-hidden="true">+</span><strong>Con detecciones</strong><small>Huevos y larvas</small></button><button type="button" id="quickPartial" class="quicktile"><span class="qicon" aria-hidden="true">◐</span><strong>Parcial</strong><small>Solo una parte</small></button><button type="button" id="quickLoss" class="quicktile"><span class="qicon" aria-hidden="true">—</span><strong>No revisada</strong><small>Ausente o inaccesible</small></button></div>` : ""}<div id="hostDetail" ${!r.id ? "hidden" : ""}>${g(statusTiles("status", "Estado de la inspección", r.status, "host"), f("limitation", "Partes inaccesibles / limitación", r.limitation, "textarea"))}${counts(r)}<details class="plantdetails" ${r.dead || r.other ? "open" : ""}><summary>Otros organismos, áfidos o ejemplares aparentemente muertos</summary>${g(f("dead", "Aparentemente muertos: categoría y cantidad", r.dead, "text", [], "Ejemplo L3:2. No dupliques en conteos vivos."), f("other", "Otros organismos / larvas sin asignar / áfidos", r.other, "textarea"))}</details><details class="plantdetails"><summary>Ayuda visual · huevos y estadios larvarios</summary>${guide()}</details></div>`;
     return compactF1(s, r, p, selector, species, canManual);
   }
   function compactF1(s, r, p, selector, species, manual) {
@@ -5545,8 +5572,8 @@ function rowErrors(k, a, r) {
       errs.push("La unidad no pertenece al panel.");
     if (s[k].some((x) => x.id !== r.id && x.plantId === a.plantId))
       errs.push("Ya existe registro de esta unidad. Edita el anterior.");
-    if (!a.status) errs.push("Selecciona estado.");
-    if (a.status !== "C" && !a.limitation) errs.push("Describe la limitación.");
+    if (!a.status) errs.push("Selecciona cómo revisaste la unidad.");
+    if (a.status && a.status !== "C" && !a.limitation) errs.push("Describe la limitación.");
     if (k === "L1") {
       if (codes.some((x) => (a.status === "C" ? !int(a[x]) : a[x] !== "" && a[x] != null && !int(a[x]))))
         errs.push("Introduce cantidades enteras no negativas; deja sin dato las categorías no evaluadas.");
@@ -5617,6 +5644,19 @@ function uncertain(k, r) {
             ? /pendiente|inciert|dud|provisional|\?/i.test([r.species, r.visitor, r.note].join(" "))
             : false;
 }
+function setHostStatus(form, value) {
+  for (const el of form.querySelectorAll('input[type="radio"][name="status"]')) {
+    el.checked = el.value === value;
+  }
+  const checked = form.querySelector('input[name="status"]:checked');
+  if (!checked || checked.value !== value) throw Error("No se pudo seleccionar el estado de inspección.");
+}
+function submitHostZero(form) {
+  const next = document.getElementById("saveNext") || form.querySelector('button[type="submit"]');
+  if (form.dataset.saving === "yes") return;
+  if (typeof form.requestSubmit === "function") form.requestSubmit(next);
+  else next.click();
+}
 function openRow(k, id, plantId, groupCtx = null) {
   let s = S();
   if (!opened(s)) {
@@ -5681,7 +5721,7 @@ function openRow(k, id, plantId, groupCtx = null) {
     r.batchIndex = groupCtx.index;
   }
   editContext = { k, id };
-  modal.innerHTML = `<h2>${id ? "Editar" : "Nuevo registro"} · ${labels[k]}</h2>${r.plantId ? `<p class="recordIdentity"><strong>${E(r.plantId)}</strong> · ${E(r.species || "")}</p>` : ""}${groupCtx ? `<p class="recordIdentity">Avistamiento agrupado · individuo ${groupCtx.index} de ${groupCtx.total}</p>` : ""}${id ? `<p class="muted">Registro ${E(r.id)} · correcciones conservadas</p>` : ""}<form id="rowForm">${rowFields(k, r)}<details class="photo-details"><summary>Fotografías y notas de evidencia</summary>${photoPanel(k, r)}${photoRefs(s, r)}</details>${id ? `<div class="card"><h3>Motivo de corrección</h3>${g(f("correctionReason", "Motivo (obligatorio si cambias datos)", "", "textarea", [], "Se conserva el valor anterior.", true), f("actor", "Persona que corrige", s.recorder, "select", teamOptions(s, s.recorder)))}</div>` : ""}<div id="rowErr" class="err" role="alert"></div><div class="actions sticky"><button type="submit" class="${["L1", "F1"].includes(k) && !id ? "ghost" : "primary"}">Guardar registro</button>${["L1", "F1"].includes(k) && !id ? '<button type="submit" id="saveNext" class="primary">Guardar y siguiente unidad →</button>' : ""}<button type="button" id="closeRow">${draftKey ? "Guardar borrador y salir" : "Volver sin guardar"}</button>${draftKey ? '<button type="button" id="discardRow" class="small">Descartar cambios</button>' : ""}${id ? '<button type="button" id="removeRow" class="danger small">Anular registro</button>' : ""}</div></form>`;
+  modal.innerHTML = `<h2>${id ? "Editar" : "Nuevo registro"} · ${labels[k]}</h2>${r.plantId && !["L1","F1"].includes(k) ? `<p class="recordIdentity"><strong>${E(r.plantId)}</strong> · ${E(r.species || "")}</p>` : ""}${groupCtx ? `<p class="recordIdentity">Avistamiento agrupado · individuo ${groupCtx.index} de ${groupCtx.total}</p>` : ""}${id ? `<p class="muted">Registro ${E(r.id)} · correcciones conservadas</p>` : ""}<form id="rowForm">${rowFields(k, r)}<details class="photo-details"><summary>Fotografías y notas de evidencia</summary>${photoPanel(k, r)}${photoRefs(s, r)}</details>${id ? `<div class="card"><h3>Motivo de corrección</h3>${g(f("correctionReason", "Motivo (obligatorio si cambias datos)", "", "textarea", [], "Se conserva el valor anterior.", true), f("actor", "Persona que corrige", s.recorder, "select", teamOptions(s, s.recorder)))}</div>` : ""}<div id="rowErr" class="err" role="alert"></div><div class="actions sticky"><button type="submit" class="${["L1", "F1"].includes(k) && !id ? "ghost" : "primary"}">Guardar registro</button>${["L1", "F1"].includes(k) && !id ? '<button type="submit" id="saveNext" class="primary">Guardar y siguiente unidad →</button>' : ""}<button type="button" id="closeRow">${draftKey ? "Guardar borrador y salir" : "Volver sin guardar"}</button>${draftKey ? '<button type="button" id="discardRow" class="small">Descartar cambios</button>' : ""}${id ? '<button type="button" id="removeRow" class="danger small">Borrar registro</button>' : ""}</div></form>`;
   modal.showModal();
   let form = document.getElementById("rowForm");
   syncClocks(form, k, "row");
@@ -5864,7 +5904,9 @@ function openRow(k, id, plantId, groupCtx = null) {
     let detail = document.getElementById("hostDetail"),
       show = (st) => {
         detail.hidden = false;
-        for (let el of form.querySelectorAll('[name="status"]')) if (el.value === st) el.checked = true;
+        setHostStatus(form, st);
+        document.getElementById("rowErr").textContent = "";
+        modal.querySelectorAll(".quicktile").forEach(el=>el.classList.toggle("chosen",el.id === (st==="C"?"quickFound":"quickPartial")));
         form.elements.limitation.closest(".field").hidden = st === "C";
         if (st === "C") form.elements.limitation.value = "";
         form.dispatchEvent(new Event("change", { bubbles: true }));
@@ -5910,10 +5952,11 @@ function openRow(k, id, plantId, groupCtx = null) {
           "Hay detecciones registradas; no se pueden borrar con el acceso rápido.";
         return;
       }
-      form.elements.status.value = "C";
+      setHostStatus(form, "C");
+      document.getElementById("rowErr").textContent = "";
       form.elements.limitation.value = "";
       for (let c of codes) form.elements[c].value = "0";
-      form.requestSubmit(document.getElementById("saveNext") || form.querySelector("button[type=submit]"));
+      submitHostZero(form);
     };
   if (k === "L1")
     document.getElementById("zeros").onclick = () => {
@@ -5926,27 +5969,30 @@ function openRow(k, id, plantId, groupCtx = null) {
       form.dispatchEvent(new Event("input", { bubbles: true }));
     };
   if (id) {
-    document.getElementById("removeRow").onclick = () => {
-      let reason = form.elements.correctionReason.value,
-        actor = form.elements.actor.value;
+    document.getElementById("removeRow").onclick = async () => {
+      if(form.dataset.saving==="yes") return;
+      let reason = form.elements.correctionReason.value || (s.series==="practice"?"Registro de prueba borrado":""),
+        actor = form.elements.actor.value || (s.series==="practice"?s.recorder:"");
       if (!reason || !actor) {
         document.getElementById("rowErr").textContent =
           "Para anular, escribe el motivo y código de quien corrige.";
         return;
       }
-      if (!confirm("¿Anular registro? Quedará en la bitácora, pero no contará en los totales.")) return;
+      if (!confirm("¿Borrar este registro de "+(r.plantId||labels[k])+"? Se quitará de los resultados. La bitácora conservará la anulación.")) return;
+      form.dataset.saving="yes";
       audit(s, k, id, original, null, reason, actor);
       s[k] = s[k].filter((x) => x.id !== id);
       if (draftKey && s.fieldDrafts) delete s.fieldDrafts[draftKey];
       invalidate(s);
-      save();
-      modal.close();
-      render();
+      if(!(await save()))return;
+      evidence.dispose();modal.close();modal.oncancel=null;
+      render();toast("Registro borrado");
     };
   }
   form.onsubmit = async (e) => {
     e.preventDefault();
     let a = data(form);
+    if(k==="L1" && !a.status){document.getElementById("rowErr").textContent="Elige Sin detecciones, Con detecciones o Parcial antes de guardar.";return;}
     if (k === "L1" && a.status === "C") {
       if (!confirmCounts(a, form)) return;
       a.limitation = "";
@@ -6089,12 +6135,13 @@ function openLoss(id, plantId) {
     ]),
     f("reason", "Motivo", r.reason, "textarea", [], "", true),
     f("replacement", "ID de sustitución, si ya existe (no reutilizar ID)", r.replacement),
-  )}<div id="lossError" class="err"></div><div class="actions"><button class="primary">Guardar</button><button type="button" id="cancelLoss">Cancelar</button>${id ? '<button type="button" class="danger" id="deleteLoss">Anular</button>' : ""}</div></form>`;
+  )}<div id="lossError" class="err"></div><div class="actions"><button class="primary">Guardar</button><button type="button" id="cancelLoss">Cancelar</button>${id ? '<button type="button" class="danger" id="deleteLoss">Borrar registro</button>' : ""}</div></form>`;
   modal.showModal();
   document.getElementById("cancelLoss").onclick = () => modal.close();
   if (id)
-    document.getElementById("deleteLoss").onclick = () => {
-      let reason = prompt("Motivo de anulación:");
+    document.getElementById("deleteLoss").onclick = async () => {
+      if(!confirm("¿Borrar este registro de unidad no revisada?"))return;
+      let reason = s.series==="practice"?"Registro de prueba borrado":prompt("Motivo de anulación:");
       if (!reason) return;
       audit(s, "losses", id, r, null, reason, s.recorder);
       s.losses = s.losses.filter((x) => x.id !== id);
@@ -7839,6 +7886,31 @@ function canCancel(s) {
     )
   );
 }
+async function deletePracticeSession(id) {
+  const target = db.sessions.find(s=>s.id===id);
+  if (!target || target.series!=="practice" || restoring || !storageOK) return;
+  if (!confirm("¿Borrar la jornada de práctica del "+prettyDate(target.date)+"? Se eliminarán sus registros, borradores y fotos vinculadas de este dispositivo. No se eliminarán otras jornadas."))return;
+  if (!confirm("Confirma el borrado definitivo de "+target.id+". Esta acción no se puede deshacer."))return;
+  restoring=true;
+  try {
+    if(!(await writeQueue)||!storageOK)return;
+    const next={...db,sessions:db.sessions.filter(s=>s.id!==id),audit:db.audit.filter(e=>e.session_id!==id)};
+    const mediaIds=reviewList(target).flatMap(({r})=>(r.photos||[]).map(p=>p.id));
+    await commitBase(stateOf(next),next.sessions,next.audit,0,true,[],mediaScope,mediaIds);
+    db=next;journalCursor=db.audit.length;if(selected===id)selected=null;
+    goHome();toast("Jornada de práctica borrada");
+  } catch(e){storageAlert("No se confirmó el borrado. "+e.message);}
+  finally{restoring=false;}
+}
+async function deletePracticeRecord(k,id){
+ const s=S();if(!s||s.series!=="practice"||!["A1","P1","P2","L1","F1","INC"].includes(k))return;
+ const r=s[k].find(x=>x.id===id);if(!r||!confirm("¿Borrar este registro de prueba? Se excluirá de resultados."))return;
+ audit(s,k,id,r,null,"Registro de prueba borrado",s.recorder);
+ s[k]=s[k].filter(x=>x.id!==id);
+ if(r.plantId&&s.fieldDrafts)delete s.fieldDrafts[k+":"+r.plantId];
+ invalidate(s);
+ if(await save()){render();toast("Registro borrado");}
+}
 function cancelVisit() {
   const s = S();
   if (!s || !canCancel(s)) return;
@@ -8013,7 +8085,7 @@ function showHome() {
               (r.cancelled || r.series !== "practice"
                 ? "<small>Consulta en ZIP</small>"
                 : B("Abrir", "open:" + r.id, "small")) +
-              "</div>",
+              (r.series==="practice"?B("Borrar prueba","deleteSession:"+r.id,"danger small"):"") + "</div>",
           )
           .join("")
       : '<p class="muted">Sin jornadas guardadas.</p>') +
@@ -8340,6 +8412,8 @@ app.addEventListener("click", (e) => {
     !confirm("Hay cambios sin guardar. ¿Salir de esta ficha sin conservarlos?")
   )
     return;
+  if (a === "deleteSession") return deletePracticeSession(k);
+  if (a === "deleteRecord") return deletePracticeRecord(k,id);
   if (a === "intro") return explainModule(k);
   if (a === "history") {
     let list = document.getElementById("history");
@@ -8420,7 +8494,7 @@ async function prepareOffline() {
     await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
     await navigator.serviceWorker.ready;
     const verify = async () => {
-      const key = "ceca-monarca-pages-beta-3.3:" + new URL("./", location.href).pathname;
+      const key = "ceca-monarca-pages-beta-3.4:" + new URL("./", location.href).pathname;
       const found = await caches.match(new URL("./cuaderno.html", location.href).href, { cacheName: key });
       info.classList.toggle("ready", !!found);
       info.textContent = found
