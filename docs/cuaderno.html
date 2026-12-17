@@ -3645,7 +3645,7 @@ button.danger{color:#9f3428!important;background:#fff!important;border:1px solid
 </div>
 <button type="button" id="topHome" aria-label="Inicio" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg> Inicio</button>
 </div>
-<div class="fund-credit">Con el apoyo del Fondo para la Mariposa Monarca · Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 3.4</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
+<div class="fund-credit">Con el apoyo del Fondo para la Mariposa Monarca · Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 3.5</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
 </header>
 <section role="alert" id="storageAlert" hidden><span></span><div class="actions"><button id="recover">Rescatar copia ZIP</button><button id="refresh">Recargar</button></div><p id="emergencyStatus"></p></section>
 <main class="shell" id="app"><div class="card"><h2>Abriendo cuaderno…</h2><p>Verificando los datos de este equipo.</p><noscript>Activa JavaScript para registrar datos.</noscript></div></main>
@@ -3702,7 +3702,7 @@ const empty = () => ({
 });
 // One atomic transaction for the selected session, new audit entries and new photo originals.
 // A revision check inside the write transaction protects against other tabs, even without BroadcastChannel.
-const APP_VERSION = "3.4",
+const APP_VERSION = "3.5",
   DICT_VERSION = "1.0",
   DB_NAME = "CECA_Monarca_Cuaderno";
 let db,
@@ -4317,7 +4317,7 @@ function data(form) {
   return o;
 }
 function isNum(v) {
-  return v !== "" && v != null && Number.isFinite(Number(v));
+  return (typeof v === "number" || (typeof v === "string" && v.trim() !== "")) && Number.isFinite(Number(v));
 }
 function int(v) {
   return isNum(v) && Number(v) >= 0 && Number.isInteger(Number(v));
@@ -4772,13 +4772,13 @@ function invalidate(s) {
   }
 }
 function summary(s) {
-  let complete = s.L1.filter((r) => r.status === "C" && r.plantId !== s.config.reserveHost),
+  let complete = s.L1.filter((r) => r.status === "C" && scientificHosts(s).some(h => h.id === r.plantId) && codes.every(c => int(r[c]))),
     partial = s.L1.filter((r) => r.status === "P" && r.plantId !== s.config.reserveHost),
     tot = (rs, c) => rs.reduce((n, r) => n + num(r[c]), 0),
     larv = (rs) => rs.reduce((n, r) => n + larvaCodes.reduce((n, c) => n + num(r[c]), 0), 0),
     occupied = complete.filter((r) => larvaCodes.some((c) => num(r[c]) > 0)).length,
     zero = complete.filter(
-      (r) => codes.every((c) => r[c] !== "" && num(r[c]) === 0) && !r.dead && !r.other,
+      (r) => codes.every((c) => int(r[c]) && Number(r[c]) === 0) && !r.dead && !r.other,
     ).length,
     adult = s.A1.filter(
       (r) =>
@@ -4803,12 +4803,12 @@ function summary(s) {
     confirmedLarvae: omitted ? null : larv(complete),
     partialLarvae: omitted ? null : larv(partial),
     uncertain: omitted ? null : tot(complete, "D?"),
-    larvaePerUnit: complete.length ? larv(complete) / complete.length : null,
-    occupiedPct: complete.length ? (100 * occupied) / complete.length : null,
+    larvaePerUnit: !omitted && complete.length ? larv(complete) / complete.length : null,
+    occupiedPct: !omitted && complete.length ? (100 * occupied) / complete.length : null,
     adult: s.cancelled ? null : adult,
     pending: s.cancelled ? null : pending,
-    adultKm: num(m.distance) > 0 ? (adult * 1000) / num(m.distance) : null,
-    adultHour: num(m.effective) > 0 ? (adult * 60) / num(m.effective) : null,
+    adultKm: !s.cancelled && num(m.distance) > 0 ? (adult * 1000) / num(m.distance) : null,
+    adultHour: !s.cancelled && num(m.effective) > 0 ? (adult * 60) / num(m.effective) : null,
   };
 }
 function choiceTiles(name, label, v, items, cls = "choicegrid") {
@@ -6314,6 +6314,54 @@ function sessionErrors(s) {
   e.push(...extraSessionErrors(s));
   return [...new Set(e)];
 }
+function panelAudit(s, k) {
+  const hosts = k === "L1";
+  const list = skipReserve(s, k);
+  const ids = new Set(list.map(p => p.id));
+  const rows = s[k].filter(r => !hosts || r.plantId !== s.config.reserveHost);
+  const coverage = panelCoverage(s, k);
+  const invalid = rows.some(r => !ids.has(r.plantId)) ||
+    new Set(rows.map(r => r.plantId)).size !== rows.length ||
+    ids.size !== list.length || list.some(p => !p.id) ||
+    (hosts && s.losses.some(r => ids.has(r.plantId) && rows.some(x => x.plantId === r.plantId && x.status === "C")));
+  let reason = "";
+  if (s.cancelled) reason = "Jornada cancelada";
+  else if (s.type !== "FULL") reason = "Fuera de la visita breve";
+  else if (invalid) reason = "Revisar códigos, duplicados o bajas";
+  else if (!coverage.ready || !coverage.all || s.modules[k].status !== "C")
+    reason = "Cobertura incompleta o módulo sin cerrar";
+  else if (s.series !== "systematic" || s.config.demoPanel) reason = "Solo ejercicio educativo o de práctica";
+  else if (!s.end || !["validated","corrected"].includes(s.review.state)) reason = "Falta cierre o revisión";
+  else if (sessionErrors(s).length) reason = "Corregir observaciones de la jornada";
+  return {reason, coverage, eligible: !reason};
+}
+function evidenceCard(s) {
+  const blocks = ["L1","F1"].map(k => {
+    const {reason,coverage:c} = panelAudit(s,k);
+    const applicable = !s.cancelled && s.type === "FULL";
+    const title = k === "L1" ? "Hospederas" : "Floración";
+    return `<div style="padding:10px 0"><strong>${title} · ${applicable ? c.complete + " de " + c.total : "No evaluable"}</strong>
+      ${applicable ? '<progress style="display:block;width:100%;accent-color:#147565" max="'+Math.max(1,c.total)+'" value="'+c.complete+'"></progress>' : ""}
+      <div>${E(reason || "Apto para el índice del panel")}</div></div>`;
+  });
+  return `<section class="card"><h3>¿Qué podemos concluir?</h3>${blocks.join("")}
+    <p>Una revisión sin hallazgos cuenta solo si se completó. Las visitas parciales quedan en el historial. Los huevos compatibles se presentan aparte de las larvas confirmadas.</p>
+    <p>Los adultos observados aquí no indican por sí mismos procedencia migratoria.</p></section>`;
+}
+function panelEvidence(s) {
+  const h = panelAudit(s,"L1"), f = panelAudit(s,"F1"), q = summary(s);
+  return {
+    session_id:s.id, date:s.date, series:s.series, site:s.site, method_version:s.config.method,
+    host_panel:s.config.panel, flower_panel:s.config.sentinelVersion,
+    L1_decision:h.reason || "Incluir", F1_decision:f.reason || "Incluir",
+    host_units:h.eligible ? q.complete : null,
+    compatible_eggs:h.eligible ? q.eggs : null,
+    confirmed_larvae:h.eligible ? q.confirmedLarvae : null,
+    occupied_units:h.eligible ? q.occupied : null,
+    flower_units:f.eligible ? f.coverage.complete : null,
+    flowering_units:f.eligible ? s.F1.filter(r=>num(r.flowers)>0).length : null,
+  };
+}
 function QA() {
   let s = S(),
     all = reviewList(s),
@@ -6323,7 +6371,7 @@ function QA() {
     minimum = Math.ceil(all.length * 0.1),
     errs = sessionErrors(s),
     q = summary(s);
-  return `<h2>Revisión científica y cierre</h2>${note("Revisar todos los casos inciertos y al menos 10 % de registros. Esta interfaz registra códigos y correcciones, no autentica identidades. Solo personal designado puede validar. No conviertas H* ni D? en Dp sin evidencia.")}
+  return `<h2>Revisión científica y cierre</h2>${evidenceCard(s)}${note("Revisar todos los casos inciertos y al menos 10 % de registros. Esta interfaz registra códigos y correcciones, no autentica identidades. Solo personal designado puede validar. No conviertas H* ni D? en Dp sin evidencia.")}
 <div class="card"><div class="stats"><div class="stat"><div class="big">${all.length}</div><small>Registros</small></div><div class="stat"><div class="big">${done.length}/${minimum}</div><small>Revisados / mínimo</small></div><div class="stat"><div class="big">${uncDone.length}/${unc.length}</div><small>Casos inciertos revisados</small></div></div><h3 style="margin-top:12px">Control de consistencia</h3>${errs.length ? `<div class="note warn">${errs.map((x) => "<p>• " + E(x) + "</p>").join("")}</div>` : "<p>Sin inconsistencias automáticas detectadas. Falta juicio del responsable.</p>"}<p><small>Índices provisionales: ${s.type === "BRIEF" ? "Plantas sin programar" : q.confirmedLarvae + " larvas Dp / " + q.complete + " unidades completas"} · ${q.adult} avistamientos Dp en T1; P1 ${E(s.modules.P1.max || "—")} y P2 ${E(s.modules.P2.max || "—")} (máximos separados).</small></p></div><div class="card"><h3>Registros para revisar</h3>${
     all.length
       ? all
@@ -6677,9 +6725,9 @@ function exportTables(sessions) {
       P2_status: s.modules.P2.status,
       P2_max: s.modules.P2.max,
     });
-    let mk = s.date.slice(0, 7),
+    let mk = JSON.stringify([s.date.slice(0,7),s.series,s.site,s.config.method,s.config.panel,s.config.sentinelVersion]),
       m = (months[mk] ??= {
-        month: mk,
+        month: s.date.slice(0,7), series:s.series, site:s.site, method_version:s.config.method, host_panel:s.config.panel, flower_panel:s.config.sentinelVersion,
         planned_sessions: s.series === "systematic" ? 8 : null,
         planned_full: s.series === "systematic" ? 4 : null,
         planned_brief: s.series === "systematic" ? 4 : null,
@@ -6739,13 +6787,13 @@ function exportTables(sessions) {
       m.complete_T1_min += num(s.modules.A1.effective);
       m.complete_T1_Dp += q.adult;
     }
-    if (["C", "P"].includes(s.modules.L1.status)) {
+    if (s.type === "FULL" && s.modules.L1.status === "C" && panelCoverage(s,"L1").all) {
       m.complete_L1_units += q.complete;
       m.complete_L1_Hstar += q.eggs;
       m.complete_L1_Dp_larvae += q.confirmedLarvae;
       m.complete_L1_occupied += q.occupied;
     }
-    if (["C", "P"].includes(s.modules.F1.status)) {
+    if (s.type === "FULL" && s.modules.F1.status === "C" && panelCoverage(s,"F1").all) {
       m.complete_F1_records += s.F1.filter((r) => r.status === "C").length;
       m.F1_complete_flowering += s.F1.filter((r) => r.status === "C" && num(r.flowers) > 0).length;
     }
@@ -6904,10 +6952,11 @@ function exportTables(sessions) {
     "P2_status",
     "P2_max",
   ]);
+  if (sessions.length) table("panel_eligibility", sessions.map(panelEvidence));
   table("monthly_summary_provisional", Object.values(months));
   return out;
 }
-const dictionary = `OBSERVATORIO MONARCA · CECA MATOS · DICCIONARIO DE DATOS / DATA DICTIONARY v1.0 · App 3.3 · Esquema 1.0-beta.2\n\nFOTOS: category = contenido declarado por el registrador (no es identificación validada); source = acceso cámara/galería solicitado; selectedAt = sello UTC de selección, no fecha EXIF. batchId/batchSize/batchIndex agrupan individuos observados juntos en A1; cada fila se captura por separado y únicamente las filas guardadas cuentan.\n\nRESERVA: con 85 inventariadas, la unidad suplementaria se exporta en supplementary_host_* y queda excluida de los índices y denominadores del panel científico L1. Se puede completar el panel sin revisar la reserva. En visitas breves L1 y F1 quedan NR con scheduled=no. El resumen separa unplanned_modules, not_performed_modules y cancelled_modules. timer_seconds guarda segundos del cronómetro finalizado. nectarContext aclara un recurso observado fuera de la unidad. El campo appVersion identifica la app exportadora y version el esquema. Cada sesión conserva la versión de su protocolo en method_version y la de sus paneles. Un campo vacío indica un método sin configurar. visit_status separa borradores, visitas en curso, cerradas y canceladas. sessions_recorded excluye cancelaciones y borradores. reviewed_sessions incluye solo revisiones que cumplen los controles actuales.\n\nM0: session_pause_minutes = minutos de pausas reales de la sesión; effective_minutes = fin − inicio − pausas. A1: effective = fin − inicio − pauses. Horas locales HH:MM; el rango de captura diario es 08:00–18:00, no sustituye los criterios de observación de adultos.\n\nBase: Monarch_Field_Forms_v1_1_EN.pdf (11 Nov 2026), Monarch_Training_Guide_v2_0_EN.pdf, propuesta definitiva 11 Nov 2026. Adaptación digital piloto. No sustituye calibración ni autorización científica.\n\nORGANIZACIÓN: Las carpetas CECA_serie/, practica/ y escolar/ separan procedencia. Los incidentales de A2 se exportan en tabla independiente. session_id es la llave común; record_id identifica una observación. Las filas no revisadas no son ceros. Las tablas session_indices_provisional y monthly_summary_provisional son ayudas de control, no inferencias ni informe final. La revisión puede contener incertidumbres taxonómicas conservadas. Filtra session_review_status (validated/corrected) y revisa estado del módulo antes de analizar. La meta de 8 sesiones por mes es para CECA, no práctica ni escuela; meses sin sesiones no aparecen.\n\nM0: site (sitio), location (coordenadas/referencia), observer (observador), recorder (registrador), start/end (hora local), effective_minutes (minutos efectivos), method_version, route_version, measured_route_m (longitud medida), reference_550_checked, actual_distance_m (distancia T1 real), host_panel_version, host_unit (plant/planta, stem/tallo), host_definition, hosts_planned, host_complete/partial/unreviewed_or_lost (unidades), sentinel_panel_version, weather start_/finish_ (temp: °C, tempSource: fuente, wind: Beaufort 0–3/>3, sky: clear/partly/overcast/fog, rain: yes/no, note: notas). Las fechas ISO son YYYY-MM-DD, las horas HH:MM locales; sellos de auditoría ISO UTC.\n\nM0_module_effort: status C completo / P parcial / NR no realizado / CA cancelado; zero yes = búsqueda sin detecciones, no = detecciones, NA = no aplica. F1 siempre NA para cero de módulo. reason = motivo; effective = min; distance = m; pauses = min; conditions yes/no; duplicate = duplicados excluidos; max = máximo simultáneo de Dp en punto; pending = D? del punto. Las columnas ajenas a un módulo quedan vacías.\n\nL1: plantId = ID del inventario; species = código/especie hospedera; status = C/P; H* = huevos compatibles con Danaus, no especie confirmada; L1–L5 = larvas vivas D. plexippus por estadio; L? = monarca confirmada con estadio incierto; D? = Danaus especie pendiente, excluida de Dp; dead = categoría:cantidad aparentemente muertos (sin duplicar vivos); other = otros organismos/notas; limitation = partes inaccesibles; photo = ID externo. Conteos enteros por unidad. L1_unreviewed_lost: kind = no revisada/perdida/inaccesible; replacement = nuevo ID, no reciclar IDs.\n\nA1: time, segment, taxon Dp/D?, sex H/M/?, behavior V vuelo / R reposo / C cópula / O oviposición / N néctar floral observado (varios códigos en una fila, firstBehavior = primera conducta observada, para H4). resource = planta/recurso; possibleDuplicate yes/no; photo/note. Una fila por avistamiento aceptado, no por comportamiento.\n\nA2: P1 jardín, P2 bosque; point_id = ubicación fija; time, taxon Dp/D?/other, taxonDetail, behaviorText, resource, photo/note. El máximo simultáneo y pendientes están en M0_module_effort. Incidentals: place, taxon, stage egg/larva/pupa/adult/other, certainty confirmed/pending, behaviorText; no combinar con T1 o L1.\n\nF1: plantId, species, definition (unidad visible), reference (foto de referencia), status C/P/NR; buds/flowers/fruit = 0 ausente tras búsqueda completa, 1 ≤1/3, 2 >1/3 a 2/3, 3 >2/3; sin dato = vacío, no equivale a cero; visitor, behaviorText, time, limitation, management/managementDate, photo/note. No volumen de néctar.\n\nQA: review_status pending/validated/uncertain_retained, reviewer, review_date, review_note. Sesiones draft/pending/validated/corrected. Audit: old_value/new_value JSON, reason, actor, timestamp. Conserva archivos originales de foto (nombre original, identificador, tamaño, tipo y fecha de modificación); la fecha del archivo no sustituye fecha de observación. linked_photo_ids = nombres de copia en respaldo.\n\nÍNDICES: confirmedLarvae suma L1–L5 + L? de unidades C; occupied = C con larvas Dp; larvaePerUnit = Dp / C; occupiedPct = ocupadas / C ×100. partialLarvae se reporta aparte; zero cuenta unidades C sin H*, larvas, D?, muertos u otros organismos registrados. adult = filas Dp T1, pending = D?; adultKm = Dp ×1000 / m reales; adultHour = Dp ×60 / min efectivos; no combinar A2. Comparar recorridos C compatibles; la interfaz no estima supervivencia, prevalencia OE, origen migratorio ni tamaño poblacional.\n\nRESPALDO: El JSON contiene todos los borradores, configuraciones y bitácora. La restauración reemplaza la base local, requiere respaldo previo. Las fotografías originales están en fotos/. No comparte datos automáticamente. Verifica los archivos y exporta al final de cada jornada; conserva copia mensual institucional.\n`;
+const dictionary = `OBSERVATORIO MONARCA · CECA MATOS · DICCIONARIO DE DATOS / DATA DICTIONARY v1.0 · App 3.5 · Esquema 1.0-beta.2\n\npanel_eligibility.csv · Solo Incluir aporta al índice de su panel. Vacío = no evaluable. Sumar conteos y dividir entre la suma de unidades del mismo sitio, mes, método y panel. monthly_summary_provisional es operativo e incluye datos sin validar.\n\nFOTOS: category = contenido declarado por el registrador (no es identificación validada); source = acceso cámara/galería solicitado; selectedAt = sello UTC de selección, no fecha EXIF. batchId/batchSize/batchIndex agrupan individuos observados juntos en A1; cada fila se captura por separado y únicamente las filas guardadas cuentan.\n\nRESERVA: con 85 inventariadas, la unidad suplementaria se exporta en supplementary_host_* y queda excluida de los índices y denominadores del panel científico L1. Se puede completar el panel sin revisar la reserva. En visitas breves L1 y F1 quedan NR con scheduled=no. El resumen separa unplanned_modules, not_performed_modules y cancelled_modules. timer_seconds guarda segundos del cronómetro finalizado. nectarContext aclara un recurso observado fuera de la unidad. El campo appVersion identifica la app exportadora y version el esquema. Cada sesión conserva la versión de su protocolo en method_version y la de sus paneles. Un campo vacío indica un método sin configurar. visit_status separa borradores, visitas en curso, cerradas y canceladas. sessions_recorded excluye cancelaciones y borradores. reviewed_sessions incluye solo revisiones que cumplen los controles actuales.\n\nM0: session_pause_minutes = minutos de pausas reales de la sesión; effective_minutes = fin − inicio − pausas. A1: effective = fin − inicio − pauses. Horas locales HH:MM; el rango de captura diario es 08:00–18:00, no sustituye los criterios de observación de adultos.\n\nBase: Monarch_Field_Forms_v1_1_EN.pdf (11 Nov 2026), Monarch_Training_Guide_v2_0_EN.pdf, propuesta definitiva 11 Nov 2026. Adaptación digital piloto. No sustituye calibración ni autorización científica.\n\nORGANIZACIÓN: Las carpetas CECA_serie/, practica/ y escolar/ separan procedencia. Los incidentales de A2 se exportan en tabla independiente. session_id es la llave común; record_id identifica una observación. Las filas no revisadas no son ceros. Las tablas session_indices_provisional y monthly_summary_provisional son ayudas de control, no inferencias ni informe final. La revisión puede contener incertidumbres taxonómicas conservadas. Filtra session_review_status (validated/corrected) y revisa estado del módulo antes de analizar. La meta de 8 sesiones por mes es para CECA, no práctica ni escuela; meses sin sesiones no aparecen.\n\nM0: site (sitio), location (coordenadas/referencia), observer (observador), recorder (registrador), start/end (hora local), effective_minutes (minutos efectivos), method_version, route_version, measured_route_m (longitud medida), reference_550_checked, actual_distance_m (distancia T1 real), host_panel_version, host_unit (plant/planta, stem/tallo), host_definition, hosts_planned, host_complete/partial/unreviewed_or_lost (unidades), sentinel_panel_version, weather start_/finish_ (temp: °C, tempSource: fuente, wind: Beaufort 0–3/>3, sky: clear/partly/overcast/fog, rain: yes/no, note: notas). Las fechas ISO son YYYY-MM-DD, las horas HH:MM locales; sellos de auditoría ISO UTC.\n\nM0_module_effort: status C completo / P parcial / NR no realizado / CA cancelado; zero yes = búsqueda sin detecciones, no = detecciones, NA = no aplica. F1 siempre NA para cero de módulo. reason = motivo; effective = min; distance = m; pauses = min; conditions yes/no; duplicate = duplicados excluidos; max = máximo simultáneo de Dp en punto; pending = D? del punto. Las columnas ajenas a un módulo quedan vacías.\n\nL1: plantId = ID del inventario; species = código/especie hospedera; status = C/P; H* = huevos compatibles con Danaus, no especie confirmada; L1–L5 = larvas vivas D. plexippus por estadio; L? = monarca confirmada con estadio incierto; D? = Danaus especie pendiente, excluida de Dp; dead = categoría:cantidad aparentemente muertos (sin duplicar vivos); other = otros organismos/notas; limitation = partes inaccesibles; photo = ID externo. Conteos enteros por unidad. L1_unreviewed_lost: kind = no revisada/perdida/inaccesible; replacement = nuevo ID, no reciclar IDs.\n\nA1: time, segment, taxon Dp/D?, sex H/M/?, behavior V vuelo / R reposo / C cópula / O oviposición / N néctar floral observado (varios códigos en una fila, firstBehavior = primera conducta observada, para H4). resource = planta/recurso; possibleDuplicate yes/no; photo/note. Una fila por avistamiento aceptado, no por comportamiento.\n\nA2: P1 jardín, P2 bosque; point_id = ubicación fija; time, taxon Dp/D?/other, taxonDetail, behaviorText, resource, photo/note. El máximo simultáneo y pendientes están en M0_module_effort. Incidentals: place, taxon, stage egg/larva/pupa/adult/other, certainty confirmed/pending, behaviorText; no combinar con T1 o L1.\n\nF1: plantId, species, definition (unidad visible), reference (foto de referencia), status C/P/NR; buds/flowers/fruit = 0 ausente tras búsqueda completa, 1 ≤1/3, 2 >1/3 a 2/3, 3 >2/3; sin dato = vacío, no equivale a cero; visitor, behaviorText, time, limitation, management/managementDate, photo/note. No volumen de néctar.\n\nQA: review_status pending/validated/uncertain_retained, reviewer, review_date, review_note. Sesiones draft/pending/validated/corrected. Audit: old_value/new_value JSON, reason, actor, timestamp. Conserva archivos originales de foto (nombre original, identificador, tamaño, tipo y fecha de modificación); la fecha del archivo no sustituye fecha de observación. linked_photo_ids = nombres de copia en respaldo.\n\nÍNDICES: confirmedLarvae suma L1–L5 + L? de unidades C; occupied = C con larvas Dp; larvaePerUnit = Dp / C; occupiedPct = ocupadas / C ×100. partialLarvae se reporta aparte; zero cuenta unidades C sin H*, larvas, D?, muertos u otros organismos registrados. adult = filas Dp T1, pending = D?; adultKm = Dp ×1000 / m reales; adultHour = Dp ×60 / min efectivos; no combinar A2. Comparar recorridos C compatibles; la interfaz no estima supervivencia, prevalencia OE, origen migratorio ni tamaño poblacional.\n\nRESPALDO: El JSON contiene todos los borradores, configuraciones y bitácora. La restauración reemplaza la base local, requiere respaldo previo. Las fotografías originales están en fotos/. No comparte datos automáticamente. Verifica los archivos y exporta al final de cada jornada; conserva copia mensual institucional.\n`;
 function exportView() {
   app.innerHTML = `<div class="toolbar">${B("← Volver", selected ? "return" : "home")}</div><h2>Exportación y respaldo</h2>${note("Los datos se guardan en este navegador y dispositivo. No hay sincronización ni cuenta de usuario. Antes de limpiar el navegador, cambiar de equipo o actualizar la aplicación, exporta y verifica un respaldo. Usa un equipo institucional protegido.")}<div class="card"><h3>Paquete de datos + evidencias</h3><p>Descarga un ZIP con CSV separados, datos completos JSON, diccionario, correcciones y archivos de foto originales adjuntos. Los archivos externos referenciados deben conservarse aparte.</p>${B("Exportar ZIP completo", "zip", "primary")} ${B("Exportar JSON sin fotos", "json")}<p id="exportStatus" role="status" class="muted"></p></div><div class="card"><h3>Restaurar respaldo</h3><p class="saveInfo" id="capacity">Guardado local · IndexedDB</p><p>Solo en caso de recuperación o traslado de dispositivo. Reemplaza los datos actuales, no fusiona equipos. Antes exporta tu base existente.</p><label for="restoreFile">Archivo JSON o ZIP generado por esta interfaz</label><input type="file" id="restoreFile" accept=".json,.zip"><button id="restoreBtn" style="margin-top:12px">Restaurar copia</button><p id="restoreStatus" role="status" class="muted"></p></div><div class="card"><h3>Exportación por procedencia</h3><p>Esta beta solo captura prácticas. El ZIP conserva por separado los registros previos de otras procedencias. Los registros incidentales tienen su tabla propia. La carpeta CECA_sesiones_revisadas contiene sesiones con revisión de sesión y controles actuales satisfechos; no implica que cada fila individual haya sido revisada. Para MBF, el responsable filtra los datos revisados y aplica el plan analítico aprobado, no envía automáticamente el respaldo bruto.</p></div>`;
   document.getElementById("restoreBtn").onclick = restore;
@@ -8494,7 +8543,7 @@ async function prepareOffline() {
     await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
     await navigator.serviceWorker.ready;
     const verify = async () => {
-      const key = "ceca-monarca-pages-beta-3.4:" + new URL("./", location.href).pathname;
+      const key = "ceca-monarca-pages-beta-3.5:" + new URL("./", location.href).pathname;
       const found = await caches.match(new URL("./cuaderno.html", location.href).href, { cacheName: key });
       info.classList.toggle("ready", !!found);
       info.textContent = found

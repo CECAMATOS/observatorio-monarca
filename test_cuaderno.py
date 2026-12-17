@@ -79,6 +79,32 @@ class NotebookTests(unittest.TestCase):
         other.wait_for_function("!document.getElementById('topHome').disabled")
         self.assertEqual(other.evaluate("db.sessions[0].L1.length"), 1)
 
+    def test_panel_evidence(self):
+        self.start_visit()
+        result = self.page.evaluate("""() => {
+            const s=clone(S());
+            s.type="FULL";
+            s.L1=scientificHosts(s).map(h=>({plantId:h.id,status:'C',
+                       ...Object.fromEntries(codes.map(c=>[c,'0']))}));
+            s.modules.L1.status="C";
+            const zeros=summary(s).zero, practice=panelEvidence(s).host_units;
+            s.L1[0]["H*"]=null;
+            const missing=summary(s).zero;
+            s.L1[0]["H*"]="2";
+            s.L1[1].L2="1";
+            s.modules.L1.status="P";
+            const data=exportTables([s]);
+            const monthly=parseCSV(data["monthly_summary_provisional.csv"]);
+            const partial=monthly[1][monthly[0].indexOf("complete_L1_units")];
+            const q=summary(s);
+            s.cancelled=true;
+            s.modules.A1.distance="550";
+            return [zeros,practice,missing,partial,q.eggs,q.confirmedLarvae,
+                    summary(s).adultKm,summary(s).larvaePerUnit,!!data['panel_eligibility.csv'],
+                    evidenceCard(s).includes('No evaluable')];
+        }""")
+        self.assertEqual(result,[84,None,83,"0",2,1,None,None,True,True])
+
     def test_point_and_reserve(self):
         self.start_visit()
         result = self.page.evaluate("""() => {
