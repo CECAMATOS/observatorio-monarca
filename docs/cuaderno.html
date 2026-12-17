@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#073d58">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Monarca CECA">
-<link rel="manifest" href="./manifest.webmanifest?v=34">
-<link rel="apple-touch-icon" href="./monarca-192-v34.png">
-<link rel="icon" type="image/png" href="./monarca-192-v34.png">
+<link rel="manifest" href="./manifest.webmanifest?v=bosque1">
+<link rel="apple-touch-icon" sizes="180x180" href="./monarca-180-bosque.png">
+<link rel="icon" type="image/png" href="./monarca-192-bosque.png">
 <style>
 :root {
   --ink: #253746;
@@ -3637,7 +3637,7 @@ button.danger{color:#9f3428!important;background:#fff!important;border:1px solid
 <body>
 <header>
 <div class="identity">
-<img src="./monarca-512-v34.png" class="logo" alt="Emblema del Observatorio Monarca" width="120" height="120">
+<img src="./monarca-512-bosque.png" class="logo" alt="Emblema del Observatorio Monarca" width="120" height="120">
 <div class="wordmark">
 <div class="overline">CECA MATOS · JILOTEPEC, VER.</div>
 <h1>Observatorio Monarca</h1>
@@ -8543,7 +8543,7 @@ async function prepareOffline() {
     await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
     await navigator.serviceWorker.ready;
     const verify = async () => {
-      const key = "ceca-monarca-pages-beta-3.5:" + new URL("./", location.href).pathname;
+      const key = "ceca-monarca-pages-beta-3.5-bosque1:" + new URL("./", location.href).pathname;
       const found = await caches.match(new URL("./cuaderno.html", location.href).href, { cacheName: key });
       info.classList.toggle("ready", !!found);
       info.textContent = found
