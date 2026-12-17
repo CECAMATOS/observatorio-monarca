@@ -3633,6 +3633,19 @@ header .identity p {
 button.danger{color:#9f3428!important;background:#fff!important;border:1px solid #e5b7b0!important}
 @media(max-width:420px){#modal{padding:12px}#modal .quicktile{min-height:100px;padding:8px 5px}#modal .quicktile strong{font-size:14px!important}#modal .quicktile small{font-size:11px!important}#modal h2{font-size:20px}.fund-credit{font-size:10px}}
 </style>
+
+<style>
+.f35-context{background:var(--card,#fff);border:1px solid #a9b9ae;border-radius:14px;padding:12px;margin:10px 0}
+.f35-kicker{font-weight:750;letter-spacing:.07em;font-size:.75rem;color:#345443;margin-bottom:7px}
+.f35-scene{display:block;width:100%;height:auto;max-height:110px}
+.f35-hint{margin:6px 0;font-size:.84rem}
+.f35-search{display:grid;gap:7px;margin:10px 0;padding:10px;border:1px solid #c2cec4;border-radius:10px}
+.f35-search input,#f35PlantId{font-size:16px;min-height:44px}
+.f35-search button,[data-f35],.f35-choices button{min-height:44px}
+.f35-choices{display:grid;gap:8px}
+@media(prefers-reduced-motion:reduce){.f35-context *, .f35-choices *{animation:none!important;transition:none!important}}
+</style>
+
 </head>
 <body>
 <header>
@@ -3645,7 +3658,7 @@ button.danger{color:#9f3428!important;background:#fff!important;border:1px solid
 </div>
 <button type="button" id="topHome" aria-label="Inicio" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg> Inicio</button>
 </div>
-<div class="fund-credit">Con el apoyo del Fondo para la Mariposa Monarca · Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 3.4</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
+<div class="fund-credit">Con el apoyo del Fondo para la Mariposa Monarca · Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 3.5</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
 </header>
 <section role="alert" id="storageAlert" hidden><span></span><div class="actions"><button id="recover">Rescatar copia ZIP</button><button id="refresh">Recargar</button></div><p id="emergencyStatus"></p></section>
 <main class="shell" id="app"><div class="card"><h2>Abriendo cuaderno…</h2><p>Verificando los datos de este equipo.</p><noscript>Activa JavaScript para registrar datos.</noscript></div></main>
@@ -3702,7 +3715,7 @@ const empty = () => ({
 });
 // One atomic transaction for the selected session, new audit entries and new photo originals.
 // A revision check inside the write transaction protects against other tabs, even without BroadcastChannel.
-const APP_VERSION = "3.4",
+const APP_VERSION = "3.5-beta",
   DICT_VERSION = "1.0",
   DB_NAME = "CECA_Monarca_Cuaderno";
 let db,
@@ -5078,7 +5091,7 @@ function A1() {
   let s = S(),
     m = s.modules.A1,
     q = summary(s);
-  return `<h2>A1 · Adultos en T1</h2>${clockCard(s, "A1")}${note("Un observador cuenta; el registrador permanece unos 5 m detrás. Banda: 2.5 m a cada lado, 5 m al frente, hasta 5 m de altura. Una fila por avistamiento aceptado; si reconoces al mismo individuo, no lo repitas. Los de fuera de banda van a incidentales.")}<div class="card"><div class="stats"><div class="stat"><div class="big">${q.adult}</div><small>Dp confirmados en campo</small></div><div class="stat"><div class="big">${q.pending}</div><small>D? pendientes</small></div><div class="stat"><div class="big">${m.distance || "—"}</div><small>Metros efectivos</small></div></div><p><small>Índices provisionales, no tamaño poblacional: ${q.adultKm == null ? "—" : fmt(q.adultKm)} Dp/km y ${q.adultHour == null ? "—" : fmt(q.adultHour)} Dp/h. Los recorridos parciales se analizan aparte.</small></p>${B("＋ Añadir avistamiento", "add:A1", "primary")}${rows("A1")}</div>${moduleForm(
+  return `<h2>A1 · Adultos en T1</h2>${clockCard(s, "A1")}${f35Header(s,"A1")}<div class="card"><div class="stats"><div class="stat"><div class="big">${q.adult}</div><small>Dp confirmados en campo</small></div><div class="stat"><div class="big">${q.pending}</div><small>D? pendientes</small></div><div class="stat"><div class="big">${m.distance || "—"}</div><small>Metros efectivos</small></div></div><details><summary>Índices de esfuerzo (revisión)</summary><p><small>Índices provisionales, no tamaño poblacional: ${q.adultKm == null ? "—" : fmt(q.adultKm)} Dp/km y ${q.adultHour == null ? "—" : fmt(q.adultHour)} Dp/h. Los recorridos parciales se analizan aparte.</small></p></details>${B(s.fieldDrafts?.["A1:new"]?"Continuar borrador de adulta":"＋ Adulta dentro de la banda", "add:A1", "primary")}<button type="button" data-f35="inc">Fuera de banda / hallazgo incidental</button><details><summary>Avistamientos guardados (${s.A1.length})</summary>${rows("A1")}</details></div>${moduleForm(
     "A1",
     g(
       f("start", "Inicio T1", m.start, "time"),
@@ -5112,7 +5125,7 @@ function A1() {
 function point(k) {
   let s = S(),
     m = s.modules[k];
-  return `<h2>A2 · ${k === "P1" ? "Punto fijo del jardín" : "Punto fijo del bosque"}</h2>${clockCard(s, k)}<p class="muted">ID: ${E(s.config[k.toLowerCase()] || "Sin configurar")}</p>${note("Permanece 10 minutos en el punto marcado; radio de 5 m. Si ves 1, luego 2 juntas y luego 1, el máximo es 2, no 4. No sumar a T1.")}<div class="card"><h3>Presencia simultánea</h3>${pointSamples(s, k)}<hr class="line"><h3>Observaciones en el punto</h3>${B("＋ Añadir avistamiento / conducta", "add:" + k, "primary")}${rows(k)}</div>${moduleForm(
+  return `<h2>A2 · ${k === "P1" ? "Punto fijo del jardín" : "Punto fijo del bosque"}</h2>${clockCard(s, k)}${f35Header(s,k)}<p class="muted">ID: ${E(s.config[k.toLowerCase()] || "Sin configurar")}</p>${note("Permanece 10 minutos en el punto marcado; radio de 5 m. Si ves 1, luego 2 juntas y luego 1, el máximo es 2, no 4. No sumar a T1.")}<div class="card"><h3>Presencia simultánea</h3>${pointSamples(s, k)}${f35PointStatus(s,k)}<hr class="line"><h3>Observaciones en el punto</h3>${B(s.fieldDrafts?.[k+":new"]?"Continuar borrador":"＋ Añadir avistamiento / conducta", "add:" + k, "primary")}<details><summary>Observaciones guardadas (${s[k].length})</summary>${rows(k)}</details></div>${moduleForm(
     k,
     g(
       f("start", "Inicio", m.start, "time"),
@@ -5152,10 +5165,10 @@ function plantPanel(k) {
         state = r?.status === "C" ? "C" : r?.status === "P" ? "P" : r?.status === "NR" || l ? "NR" : "",
         reserve = k === "L1" && p.id === s.config.reserveHost;
       let action = r ? "edit:" + k + ":" + r.id : l ? "lossedit:" + l.id : "plant:" + k + ":" + p.id;
-      return `<button type="button" class="${k === "L1" ? "unit" : "planttile"} ${state === "C" ? "uc" : state === "P" ? "up" : state === "NR" ? "un" : ""} ${reserve ? "unitreserve" : ""}" data-act="${E(action)}" aria-label="${E(p.id + (reserve ? " · Reserva" : "") + " · " + (state === "C" ? "Completa" : state === "P" ? "Parcial" : state === "NR" ? "No inspeccionada" : "Pendiente"))}" title="${E(p.species + " · " + (p.location || ""))}"><strong>${E(p.id.replace(/^ENS-/, ""))}</strong>${k === "F1" ? `<small>${E(p.species)}</small>` : ""}<span>${state === "C" ? "✓ Completa" : state === "P" ? "Parcial" : state === "NR" ? "No revisada" : "Pendiente"}${reserve ? " · Reserva" : ""}</span></button>`;
+      return `<button type="button" class="${k === "L1" ? "unit" : "planttile"} ${state === "C" ? "uc" : state === "P" ? "up" : state === "NR" ? "un" : ""} ${reserve ? "unitreserve" : ""}" data-act="${E(action)}" data-f35-unit="${E(p.id+" "+p.species+" "+(p.location||""))}" aria-label="${E(p.id + (reserve ? " · Reserva" : "") + " · " + (state === "C" ? "Completa" : state === "P" ? "Parcial" : state === "NR" ? "No inspeccionada" : "Pendiente"))}" title="${E(p.species + " · " + (p.location || ""))}"><strong>${E(p.id.replace(/^ENS-/, ""))}</strong>${k === "F1" ? `<small>${E(p.species)}</small>` : ""}<span>${state === "C" ? "✓ Completa" : state === "P" ? "Parcial" : state === "NR" ? "No revisada" : "Pendiente"}${reserve ? " · Reserva" : ""}</span></button>`;
     })
     .join("");
-  return `<div class="card"><div class="panelhero"><div><span class="eyebrow">${k === "L1" ? "Inventario de hospederas" : "Panel fenológico"}</span><div class="big">${c.complete} / ${c.total || c.required || (k === "L1" ? 85 : 20)}</div><p>Inspecciones completas del panel</p></div>${B("Siguiente pendiente →", "add:" + k, "primary")}</div>${progress(c.complete, c.total || c.required || 1)}<p class="muted">${c.partial} parciales · ${c.absent} no inspeccionadas · ${c.pending} pendientes</p>${k === "L1" ? reserveStatus(s) : ""}${panelLegend()}${!c.ready ? note(panelMessage(s, k), true) : ""}${list.length ? `<p><b>Toca una planta para abrir su registro.</b></p><div class="${k === "L1" ? "unitmatrix" : "plantgrid"}">${tiles}</div>` : note("Primero carga los IDs del inventario en Configuración. No hay observaciones ni unidades reales precargadas.") + B("Configurar catálogo", "config") + (s.series === "practice" && !s.L1.length && !s.F1.length && !s.losses.length ? B("Probar cuadrículas de 85 + 20", "practicePanels", "ghost") : "")}${k === "L1" && s.config.reserveHost ? '<p class="muted">La unidad con borde discontinuo se exporta aparte. Puedes abrirla en la cuadrícula.</p>' : ""}${k === "L1" ? B("Registrar no inspeccionada / pérdida", "loss", "ghost") : ""}<details><summary>Registros y detalles</summary>${k === "L1" ? s.losses.map((r) => `<div class="record"><div>${E(r.plantId)} · ${E(r.reason)}</div>${B("Editar", "lossedit:" + r.id, "small")}</div>`).join("") : ""}${rows(k)}</details></div>`;
+  return `<div class="card"><div class="panelhero"><div><span class="eyebrow">${k === "L1" ? "Inventario de hospederas" : "Panel fenológico"}</span><div class="big">${c.complete} / ${c.total || c.required || (k === "L1" ? 85 : 20)}</div><p>Inspecciones completas del panel</p></div>${B("Siguiente pendiente →", "add:" + k, "primary")}</div>${progress(c.complete, c.total || c.required || 1)}<p class="muted">${c.partial} parciales · ${c.absent} no inspeccionadas · ${c.pending} pendientes</p>${k === "L1" ? reserveStatus(s) : ""}${panelLegend()}${!c.ready ? note(panelMessage(s, k), true) : ""}${list.length ? `<p><b>Toca una planta para abrir su registro.</b></p><div class="f35-search"><label for="f35Filter-${k}">Filtrar por ID, especie o ubicación</label><input id="f35Filter-${k}" type="search" autocomplete="off" placeholder="Buscar en el panel"><small id="f35FilterCount-${k}">${list.length} unidades visibles</small><button type="button" data-f35="find:${k}" class="primary">Abrir por ID o QR</button></div><div class="${k === "L1" ? "unitmatrix" : "plantgrid"}">${tiles}</div>` : note("Primero carga los IDs del inventario en Configuración. No hay observaciones ni unidades reales precargadas.") + B("Configurar catálogo", "config") + (s.series === "practice" && !s.L1.length && !s.F1.length && !s.losses.length ? B("Probar cuadrículas de 85 + 20", "practicePanels", "ghost") : "")}${k === "L1" && s.config.reserveHost ? '<p class="muted">La unidad con borde discontinuo se exporta aparte. Puedes abrirla en la cuadrícula.</p>' : ""}${k === "L1" ? B("Registrar no inspeccionada / pérdida", "loss", "ghost") : ""}<details><summary>Registros y detalles</summary>${k === "L1" ? s.losses.map((r) => `<div class="record"><div>${E(r.plantId)} · ${E(r.reason)}</div>${B("Editar", "lossedit:" + r.id, "small")}</div>`).join("") : ""}${rows(k)}</details></div>`;
 }
 function L1() {
   let s = S(),
@@ -5496,7 +5509,7 @@ function rowFields(k, r) {
             f(
               "sightingCount",
               "¿Cuántos individuos observaste juntos?",
-              "1",
+              String(r.sightingCount || "1"),
               "select",
               Array.from({ length: 21 }, (_, i) => [String(i + 1), String(i + 1)]),
               "Cada individuo se registrará por separado, sin repetir hora y segmento.",
@@ -5504,7 +5517,7 @@ function rowFields(k, r) {
           )
         : ""
     }${g(
-      choiceTiles("segment", "Segmento", r.segment || s.lastSegment, [
+      choiceTiles("segment", "Segmento observado", r.segment, [
         ["Pasto", "Pasto", "♧"],
         ["Ribera", "Ribera", "≈"],
         ["Bosque", "Bosque", "♠"],
@@ -5525,7 +5538,7 @@ function rowFields(k, r) {
         ["yes", "Posible repetición", "?"],
         ["confirmed", "Ya registrado", "×"],
       ]),
-    )}<input type="hidden" name="firstBehavior" value="${E(r.firstBehavior || "")}">${behaviorTiles(r.behavior || [], r.firstBehavior)}<p class="note warn" id="conductConflict" hidden>Revisa sexo y conducta. La oviposición es incompatible con macho.</p><div id="resourceWrap">${g(f("resource", "Planta / recurso (ID o nombre)", r.resource))}</div><details><summary>Ayuda visual y criterios</summary>${guide()}</details>`;
+    )}<input type="hidden" name="firstBehavior" value="${E(r.firstBehavior || "")}">${behaviorTiles(r.behavior || [], r.firstBehavior)}<p class="note warn" id="conductConflict" hidden>Revisa sexo y conducta. La oviposición es incompatible con macho.</p><div id="resourceWrap">${g(f("resource", "Planta / recurso (ID o nombre)", r.resource))}</div>${f35AdultGuide("A1")}`;
   if (k === "P1" || k === "P2")
     return `${rowTime(s, k, r)}${g(
       f("taxon", "Taxón / certeza", r.taxon, "select", [
@@ -5535,7 +5548,7 @@ function rowFields(k, r) {
       ]),
       f("taxonDetail", "Detalle de taxón / certeza", r.taxonDetail),
       f("resource", "Planta / recurso", r.resource),
-    )}${pointBehavior(r)}`;
+    )}${pointBehavior(r)}${f35AdultGuide(k)}`;
   return g(
     f("time", "Hora", r.time, "time"),
     f("place", "Lugar / referencia", r.place),
@@ -5698,7 +5711,7 @@ function openRow(k, id, plantId, groupCtx = null) {
     }
   }
   if (!r) return;
-  let draftKey = ["L1", "F1"].includes(k) ? k + ":" + r.plantId : null;
+  let draftKey = f35DraftKey(k,id,r.plantId,groupCtx);
   const original = id ? clone(r) : null;
   let savedDraft = draftKey && s.fieldDrafts?.[draftKey];
   if (savedDraft) r = { ...r, ...savedDraft };
@@ -5738,6 +5751,7 @@ function openRow(k, id, plantId, groupCtx = null) {
     };
     form.addEventListener("input", remember);
     form.addEventListener("change", remember);
+    if (f35Draftable.has(k)) document.getElementById("closeRow").addEventListener("click",()=>{if(form.dataset.saving!=="yes"&&!evidence.queue.length)remember();},{capture:true});
     document.getElementById("discardRow").onclick = () => {
       if (
         !confirm(
@@ -5843,6 +5857,7 @@ function openRow(k, id, plantId, groupCtx = null) {
         el.setAttribute("aria-pressed", "true");
         let field = form.elements.behaviorText;
         field.value = [field.value, conductLabels[code]].filter(Boolean).join("; ");
+        field.dispatchEvent(new Event("input",{bubbles:true}));
       });
   }
   if (k === "F1") {
@@ -6044,6 +6059,7 @@ function openRow(k, id, plantId, groupCtx = null) {
       review: { status: "pending", reviewer: "", date: "", note: "" },
     };
     if (k === "A1") {
+      delete rr.sightingCount;
       s.lastSegment = rr.segment;
       delete rr.duplicateDecision;
       if (!id && !groupCtx && groupTotal > 1) {
@@ -7579,7 +7595,176 @@ function updateTimers() {
     }
   }
 }
-setInterval(updateTimers, 1000);
+setInterval(()=>{updateTimers();f35Signals();},1000);
+
+
+/* V35: layer of field ergonomics; canonical validators and scientific schema stay unchanged. */
+const f35Adult = new Set(["A1","P1","P2"]);
+const f35Draftable = new Set(["A1","P1","P2","INC"]);
+const f35Signalled = new Set();
+let f35Vibration=false;
+try {f35Vibration=localStorage.getItem("ceca.monarca.v35.vibration")==="yes";}catch{}
+function f35DraftKey(k,id,plant,group){
+  if(["L1","F1"].includes(k))return k+":"+plant;
+  return !id&&!group&&f35Draftable.has(k)?k+":new":null;
+}
+function f35AdultGuide(k){
+ return '<details class="referencebox"><summary>Identificación de adultas y reglas de '+E(k)+'</summary><div class="card"><p><b>Dp:</b> monarca identificada; <b>D?:</b> Danaus pendiente. No fuerces la especie. Macho: manchas androconiales en las alas posteriores; si no se distingue, sexo incierto.</p><p>'+E(k==="A1"?"Solo adultos dentro de la banda de T1. Un observador cuenta y el registrador permanece unos 5 m detrás. Una fila por avistamiento aceptado; individuos reconocidos como repetidos no se cuentan otra vez; fuera de banda, en incidentales.":"Punto fijo: diez minutos continuos, radio de cinco metros. No sumes los instantes; registra el máximo simultáneo.")+'</p><p>Referencia textual; fotografías diagnósticas verificadas pendientes. Nunca manipules ejemplares para identificarlos.</p></div></details>';
+}
+function f35Header(s,k){
+ const m=s.modules[k],t=m.timer||{},active=runningTimer(m);
+ const point=k!=="A1", seconds=Math.floor(durationMs(t)/1000);
+ const phase=t.stopped?"Finalizado":t.pausedAt?"En pausa":active?"Observación activa":"Antes de observar";
+ return '<section class="f35-context"><div class="f35-kicker">'+E(k==="A1"?"T1 · ADULTAS":k==="P1"?"P1 · JARDÍN":"P2 · BOSQUE")+' · '+E(phase)+'</div>'+
+ '<details><summary>Referencia visual y ayudas de campo</summary><svg class="f35-scene" viewBox="0 0 340 92" role="img" aria-label="'+E(point?"Esquema estático del radio de cinco metros":"Esquema estático de la banda de observación")+'"><rect width="340" height="92" rx="12" fill="#e2eadb"/><path d="M0 36Q65 4 120 36T230 24T340 30V92H0Z" fill="#a1b49b"/><path d="M0 55Q70 28 120 57T240 40T340 50V92H0Z" fill="#6c8b71"/>'+
+ (point?'<circle cx="170" cy="48" r="35" fill="#d3e2c4" stroke="#224f3c" stroke-width="2" stroke-dasharray="5 4"/><circle cx="170" cy="48" r="5" fill="#224f3c"/><path d="M170 48H205" stroke="#224f3c"/><text x="187" y="41" font-size="10" fill="#244c3b">5 m</text>':'<path d="M120 92L161 19H179L220 92Z" fill="#d4c09d"/><path d="M50 92L144 19M290 92L196 19" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/><text x="45" y="82" font-size="10" fill="#fff">2.5 m</text><text x="267" y="82" font-size="10" fill="#fff">2.5 m</text>')+
+ '</svg><p class="f35-hint">'+E(point?"Radio de 5 m · 10 minutos continuos · máximo simultáneo.":"Banda: 2.5 m a cada lado, 5 m delante y hasta 5 m de altura. Solo adultas.")+'</p>'+
+ '<p class="f35-hint">Esquema metodológico; no representa ubicación, distancia ni detecciones reales.</p></details>'+
+ (!adultWeather(s)?'<p class="note warn">Condiciones iniciales fuera del criterio de adultos o sin verificar. Revisa M0; no clasifiques como completo un esfuerzo incompatible.</p>':'')+
+ (active&&point&&seconds>=600&&!t.pausedMs?'<p class="note warn">Tiempo cumplido: finaliza el punto antes de nuevos instantes.</p>':'')+
+ '<div class="actions"><button type="button" data-f35="weather:'+k+'">Condiciones incompatibles / interrupción</button><button type="button" data-f35="vibration">'+(f35Vibration?"Vibración activada":"Activar vibración opcional")+'</button></div>'+
+ (point&&(t.pausedMs>0||t.pausedAt)?'<p class="note warn">Este punto tuvo interrupciones; no cumple el criterio de diez minutos continuos.</p>':'')+'</section>';
+}
+function f35Signals(){
+ if(!db||!storageOK||!f35Vibration)return;
+ const s=S();if(!s||s.cancelled)return;
+ for(const k of ["A1","P1","P2"]){
+  const m=s.modules[k],t=m?.timer;
+  if(!runningTimer(m))continue;
+  if(k!=="A1"&&t.pausedMs)continue;
+  if(durationMs(t)<(k==="A1"?2100000:600000))continue;
+  const key=s.id+":"+k+":"+t.started;
+  if(f35Signalled.has(key))continue;
+  f35Signalled.add(key);
+  if(typeof navigator.vibrate==="function")try{navigator.vibrate([140,100,140]);}catch{}
+  toast(k==="A1"?"35 minutos de referencia. Registra el esfuerzo real.":"Punto de diez minutos cumplido; finaliza.");
+ }
+}
+function f35Weather(k){
+ const s=S();if(!s||!opened(s)||!f35Adult.has(k)||s.end)return toast("Abre una jornada activa.");
+ if(app.querySelector('form[data-dirty="yes"]'))return toast("Guarda primero los cambios del módulo.");
+ const text=prompt("Describe el cambio real (lluvia, viento, temperatura u otra interrupción). No se inventarán mediciones.");
+ if(!text?.trim())return;
+ if(!confirm("¿Documentar el cambio de condiciones? Si el cronómetro está activo, se pausará. Un punto fijo interrumpido no puede clasificarse como completo."))return;
+ const m=s.modules[k],before=clone(m),stamp=s.date===date()?time():"hora por verificar";
+ m.note=[m.note,stamp+" · "+text.trim()].filter(Boolean).join("\n");
+ m.conditions="no";
+ if(m.status==="C"){m.status="P";m.reason=[m.reason,text.trim()].filter(Boolean).join("; ");}
+ audit(s,"modules",k,before,m,"Cambio de condiciones declarado",s.recorder);
+ invalidate(s);save();
+ if(runningTimer(m))clockAction(k,"pause");
+ else render();
+ toast("Cambio documentado. Revisa las condiciones y el cierre del módulo.");
+}
+function f35PlantMatch(s,k,raw){
+ let value=String(raw||"").trim();
+ const match=/^CECA:(L1|F1):(.+)$/i.exec(value);
+ if(match){if(match[1].toUpperCase()!==k)return null;value=match[2].trim();}
+ if(!value)return null;
+ const list=k==="L1"?s.config.hosts:s.config.sentinels;
+ return list.find(p=>p.id===value)||null;
+}
+function f35FindPlant(k){
+ const s=S();if(!opened(s)||!["L1","F1"].includes(k)||plantOmitted(s,k)||modal.open)return;
+ let stream=null,interval=null,detecting=false,closed=false;
+ const stop=()=>{closed=true;if(interval)clearInterval(interval);stream?.getTracks().forEach(t=>t.stop());stream=null;};
+ modal.oncancel=()=>stop();
+ modal.addEventListener("close",stop,{once:true});
+ modal.innerHTML='<h2>Localizar unidad · '+E(k)+'</h2><p>Escanea una etiqueta QR compatible o escribe el identificador exacto del catálogo de esta jornada. No se crean unidades automáticamente.</p><label for="f35PlantId">ID de etiqueta</label><input id="f35PlantId" type="text" autocomplete="off" autocapitalize="off" placeholder="ID de la planta / tallo"><div class="actions"><button type="button" id="f35Find" class="primary">Abrir ficha</button><button type="button" id="f35Scan">Escanear QR</button><button type="button" id="f35Close">Volver</button></div><video id="f35Video" playsinline muted hidden style="width:100%;max-height:280px"></video><p id="f35ScanMsg" role="status">Formato: ID exacto o CECA:'+E(k)+':ID. Si la cámara no es compatible, utiliza el ID manual.</p>';
+ modal.showModal();
+ const input=document.getElementById("f35PlantId"),msg=document.getElementById("f35ScanMsg"),video=document.getElementById("f35Video");
+ function open(){
+  const p=f35PlantMatch(s,k,input.value);
+  if(!p){msg.textContent="ID no encontrado en este módulo. Comprueba la etiqueta; no se modificó el catálogo.";return;}
+  stop();modal.close();modal.oncancel=null;
+  const r=s[k].find(x=>x.plantId===p.id),loss=k==="L1"&&s.losses.find(x=>x.plantId===p.id);
+  if(loss)openLoss(loss.id);else openRow(k,r?.id,p.id);
+ }
+ document.getElementById("f35Find").onclick=open;
+ input.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();open();}};
+ document.getElementById("f35Close").onclick=()=>{stop();modal.close();modal.oncancel=null;};
+ document.getElementById("f35Scan").onclick=async()=>{
+  if(stream||closed)return;
+  if(!("BarcodeDetector" in window)||!navigator.mediaDevices?.getUserMedia){msg.textContent="Este navegador no admite el lector QR integrado. Usa el ID manual.";return;}
+  try{
+   if(BarcodeDetector.getSupportedFormats&&!(await BarcodeDetector.getSupportedFormats()).includes("qr_code"))throw Error("QR no compatible");
+   const detector=new BarcodeDetector({formats:["qr_code"]});
+   const camera=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
+   if(closed){camera.getTracks().forEach(t=>t.stop());return;}
+   stream=camera;video.srcObject=stream;video.hidden=false;await video.play();
+   if(closed)return;
+   msg.textContent="Acerca el código QR. Confirma el ID antes de abrir la ficha.";
+   interval=setInterval(async()=>{
+    if(closed||detecting||video.readyState<2)return;
+    detecting=true;
+    try{const codes=await detector.detect(video);if(!closed&&codes.length){input.value=codes[0].rawValue;stop();video.hidden=true;msg.textContent="Código leído. Comprueba el ID y pulsa Abrir ficha.";}}
+    catch{if(!closed){stop();video.hidden=true;msg.textContent="No se pudo leer el QR. Usa el identificador manual.";}}
+    finally{detecting=false;}
+   },300);
+  }catch{stop();video.hidden=true;msg.textContent="Cámara no disponible. Usa el identificador manual.";}
+ };
+}
+const f35Exercises=[
+ ["T1: ves una adulta fuera de la banda. ¿Qué haces?",["La sumo a T1","Registro incidental","La cuento como huevo"],1,"Fuera de banda: incidental, nunca T1."],
+ ["P1: observas 1, luego 3 juntas y luego 2. ¿Cuál es el máximo?",["6","2","3"],2,"El máximo simultáneo es 3, no la suma."],
+ ["L1: solo pudiste revisar parte de una unidad y no viste larvas. ¿Qué registras?",["Completa, todos los ceros","Parcial, categorías no verificadas sin dato","No inspeccionada"],1,"Una inspección parcial no confirma ausencia en toda la unidad."],
+ ["Ves un huevo compatible con Danaus. ¿Qué identificación corresponde?",["H*; especie sin confirmar","Monarca adulta","Dp confirmada por el huevo"],0,"El huevo compatible no confirma especie."],
+ ["P2: una interrupción impide diez minutos continuos. ¿Qué corresponde?",["Completo si sumo 10 minutos","Parcial y motivo","Eliminar todas las observaciones"],1,"Conserva observaciones válidas y documenta la desviación."]
+];
+function f35Training(){
+ if(modal.open)return;
+ modal.oncancel=null;
+ modal.innerHTML='<h2>Entrenamiento metodológico</h2><p>Simulación sin acceso a las jornadas. No crea observaciones ni acredita por sí sola la competencia de un monitor.</p><div id="f35Quiz"></div><div class="actions"><button type="button" id="f35End">Salir</button></div>';
+ let index=0,score=0;
+ const target=document.getElementById("f35Quiz");
+ function question(){
+  if(index===f35Exercises.length){target.innerHTML='<h3>'+score+' / '+f35Exercises.length+' decisiones correctas</h3><p>Resultado formativo de esta sesión; se requiere práctica supervisada.</p><button type="button" id="f35Retry">Repetir</button>';document.getElementById("f35Retry").onclick=()=>{index=score=0;question();};return;}
+  const [q,answers,correct,reason]=f35Exercises[index];
+  target.innerHTML='<p class="muted">Caso '+(index+1)+' / '+f35Exercises.length+'</p><h3>'+E(q)+'</h3><div class="f35-choices">'+answers.map((a,i)=>'<button type="button" data-answer="'+i+'">'+E(a)+'</button>').join("")+'</div><p id="f35Feedback" role="status"></p><button type="button" id="f35Next" hidden>Continuar</button>';
+  target.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{const ok=Number(b.dataset.answer)===correct;if(ok)score++;target.querySelectorAll("[data-answer]").forEach(x=>x.disabled=true);document.getElementById("f35Feedback").textContent=(ok?"Correcto. ":"Revisa el criterio. ")+reason;document.getElementById("f35Next").hidden=false;});
+  document.getElementById("f35Next").onclick=()=>{index++;question();};
+ }
+ document.getElementById("f35End").onclick=()=>modal.close();
+ question();modal.showModal();
+}
+function f35PointStatus(s,k){
+ const m=s.modules[k],a=m.samples||[];
+ const max=a.length?Math.max(...a.map(x=>x.count)):m.max;
+ return max!==""&&max!=null&&Number(max)>0&&!s[k].some(r=>r.taxon==="Dp")?'<p class="note warn">Hay un máximo positivo. Falta una ficha de monarca identificada para conciliar el conteo.</p>':"";
+}
+function f35BindPanel(k){
+ const input=document.getElementById("f35Filter-"+k);if(!input)return;
+ input.addEventListener("input",()=>{
+  const q=input.value.trim().toLowerCase();
+  let count=0;
+  for(const tile of app.querySelectorAll("[data-f35-unit]")){
+   const show=!q||tile.dataset.f35Unit.toLowerCase().includes(q);
+   tile.hidden=!show;tile.style.display=show?"":"none";if(show)count++;
+  }
+  document.getElementById("f35FilterCount-"+k).textContent=count+" unidades visibles";
+ });
+}
+app.addEventListener("click",e=>{
+ const b=e.target.closest("[data-f35]");if(!b||!storageOK||restoring||modal.open)return;
+ e.preventDefault();
+ const [a,k]=b.dataset.f35.split(":");
+ if(a==="train")return f35Training();
+ if(a==="find")return f35FindPlant(k);
+ if(a==="weather")return f35Weather(k);
+ if(a==="vibration"){
+  if(typeof navigator.vibrate!=="function")return toast("Vibración no disponible en este navegador. Se conservan los avisos visuales.");
+  f35Vibration=!f35Vibration;
+  try{localStorage.setItem("ceca.monarca.v35.vibration",f35Vibration?"yes":"no");}catch{}
+  b.textContent=f35Vibration?"Vibración activada":"Activar vibración opcional";
+  if(f35Vibration)try{navigator.vibrate(100);}catch{}
+  return;
+ }
+ if(a==="inc"){
+  if(app.querySelector('form[data-dirty="yes"]'))return toast("Guarda primero los cambios del módulo.");
+  visitTab("INC");render();openRow("INC");
+ }
+});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&db&&storageOK){updateTimers();f35Signals();}});
 
 function showMap() {
   app.innerHTML =
@@ -8057,6 +8242,7 @@ function showHome() {
     B("Respaldos", "export") +
     B("Guía", "guide") +
     "</div>" +
+    '<section class="card"><h3>Entrenamiento de campo</h3><p>Practica decisiones metodológicas sin generar observaciones.</p><button type="button" data-f35="train">Iniciar práctica virtual</button></section>' +
     fieldMenu(s) +
     '<details id="history" class="admin-panel"><summary>Jornadas guardadas (' +
     db.sessions.length +
@@ -8231,6 +8417,7 @@ function bindSection() {
   } else if (tab === "QA") bindQA();
   else if (["A1", "P1", "P2", "L1", "F1"].includes(tab)) {
     bindModule(tab);
+    if (["L1","F1"].includes(tab)) f35BindPanel(tab);
     let f = document.getElementById("moduleForm");
     if (f) {
       syncClocks(f, tab, "module");
@@ -8494,7 +8681,7 @@ async function prepareOffline() {
     await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
     await navigator.serviceWorker.ready;
     const verify = async () => {
-      const key = "ceca-monarca-pages-beta-3.4:" + new URL("./", location.href).pathname;
+      const key = "ceca-monarca-pages-beta-3.5:" + new URL("./", location.href).pathname;
       const found = await caches.match(new URL("./cuaderno.html", location.href).href, { cacheName: key });
       info.classList.toggle("ready", !!found);
       info.textContent = found
