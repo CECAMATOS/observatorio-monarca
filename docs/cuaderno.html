@@ -7581,12 +7581,113 @@ function updateTimers() {
 }
 setInterval(updateTimers, 1000);
 
-function showMap() {
-  app.innerHTML =
-    '<div class="card"><h2>Mapa</h2><p>El plano institucional se configura en una etapa posterior.</p>' +
-    B("Volver", "return") +
-    "</div>";
+
+/* Gemelo piloto: geometría esquemática, no georreferenciada. Sin acceso de la simulación a db ni save(). */
+const twinRoute = Object.freeze([
+  {name:"Acceso",note:"Inicio del recorrido y apertura de jornada.",modules:["A1"],kind:"access"},
+  {name:"Sendero hacia el río de la India",note:"Tramo de tránsito; mantén la banda de observación.",modules:["A1"],kind:"river"},
+  {name:"Bosque mesófilo · P2",note:"Punto fijo: diez minutos continuos, máximo simultáneo.",modules:["A1","P2"],kind:"forest"},
+  {name:"Jardín de polinizadores · P1",note:"Punto fijo e inspecciones del inventario configurado.",modules:["A1","P1","L1","F1"],kind:"garden"}
+]);
+const twinKey="ceca.monarca.expedicion.virtual.piloto.v1";
+let twinMode="field", twinStep=0, twinLook=0, twinError="";
+let twinMemory=[];
+function twinRecords(){
+  try {const a=JSON.parse(localStorage.getItem(twinKey)||"[]");return Array.isArray(a)?a:[];}
+  catch(e){twinError="Almacenamiento virtual no disponible; los registros de esta visita son temporales.";return twinMemory;}
 }
+function twinPersist(a){
+  twinMemory=a;
+  try{localStorage.setItem(twinKey,JSON.stringify(a));twinError="";return true;}
+  catch(e){twinError="No se pudo guardar en este dispositivo. Exporta antes de salir.";return false;}
+}
+function twinPosition(){return Math.min(twinRoute.length-1,Math.floor(twinStep/4));}
+function twinLabel(k){return {A1:"Adultos · T1",P1:"Punto jardín · P1",P2:"Punto bosque · P2",L1:"Hospederas · L1",F1:"Centinelas · F1"}[k];}
+function twinDraw(){
+ const canvas=document.getElementById("twinScene");if(!canvas)return;
+ const ctx=canvas.getContext("2d");if(!ctx)return;
+ const w=canvas.width,h=canvas.height,horizon=h*.40,center=w*.5+twinLook*w*.09;
+ const idx=twinPosition(), stage=twinRoute[idx], step=twinStep%4;
+ let sky=ctx.createLinearGradient(0,0,0,horizon);sky.addColorStop(0,"#b3c8bd");sky.addColorStop(1,"#ecede2");ctx.fillStyle=sky;ctx.fillRect(0,0,w,horizon);
+ function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fill();}
+ poly([[0,horizon],[0,h*.30],[w*.14,h*.18],[w*.28,h*.31],[w*.43,h*.22],[w*.58,h*.30],[w*.75,h*.14],[w,h*.29],[w,horizon]],"#879c8c");
+ poly([[0,horizon],[0,h*.36],[w*.19,h*.26],[w*.37,h*.37],[w*.62,h*.28],[w*.84,h*.35],[w,h*.24],[w,horizon]],"#547965");
+ const g=ctx.createLinearGradient(0,horizon,0,h);g.addColorStop(0,"#71966d");g.addColorStop(1,"#304d38");ctx.fillStyle=g;ctx.fillRect(0,horizon,w,h-horizon);
+ if(stage.kind==="river")poly([[w*.72,horizon],[w*.84,horizon],[w,h*.75],[w,h],[w*.78,h],[w*.89,h*.75]],"#6fa6a8");
+ const van=center+(step-1.5)*w*.017;
+ poly([[van-w*.024,horizon],[van+w*.024,horizon],[w*.83,h],[w*.17,h]],"#c4ad87");
+ poly([[van-w*.024,horizon],[van-w*.016,horizon],[w*.22,h],[w*.17,h]],"#a8926c");
+ poly([[van+w*.016,horizon],[van+w*.024,horizon],[w*.83,h],[w*.78,h]],"#a8926c");
+ const rand=(n)=>{const x=Math.sin(n*78.233+idx*23.7)*43758.5453;return x-Math.floor(x);};
+ function ellipse(x,y,rx,ry,fill){ctx.fillStyle=fill;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();}
+ for(let n=0;n<20;n++){
+   const z=((n/20+step*.045)%1), p=.12+z*z*.88;
+   for(const side of [-1,1]){
+     const x=van+side*(w*.04+p*w*(.29+rand(n+side)*.20)), y=horizon+p*(h-horizon);
+     const ht=p*h*(stage.kind==="forest"?.76:.55), trunk=Math.max(2,ht*.055);
+     ctx.fillStyle="#5c4c3b";ctx.fillRect(x-trunk/2,y-ht*.82,trunk,ht*.82);
+     ellipse(x,y-ht*.8,ht*.32,ht*.23,["#315b46","#426d51","#567f52"][n%3]);
+     ellipse(x-ht*.13,y-ht*.66,ht*.24,ht*.18,"#41664a");
+     if(stage.kind==="garden"){for(let j=0;j<3;j++){const fx=x+(j-1)*p*26;ctx.fillStyle="#40704d";ctx.fillRect(fx,y-p*22,2,p*22);ellipse(fx,y-p*22,p*6,p*4,["#d28a59","#9d77a4","#e1c16e"][j]);}}
+   }
+ }
+ if(idx===2||idx===3){const x=van+w*.14,y=h*.73;ctx.fillStyle="#57483a";ctx.fillRect(x,y-45,7,64);ctx.fillStyle="#e9e4cf";ctx.fillRect(x-25,y-65,59,27);ctx.fillStyle="#244537";ctx.font="bold 18px system-ui";ctx.fillText(idx===2?"P2":"P1",x-9,y-45);}
+ ctx.strokeStyle="#ffffff65";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(w/2-7,h/2);ctx.lineTo(w/2+7,h/2);ctx.moveTo(w/2,h/2-7);ctx.lineTo(w/2,h/2+7);ctx.stroke();
+}
+function twinRender(){
+ const section=document.getElementById("twinContent");if(!section)return;
+ const p=twinPosition(),s=twinRoute[p],session=S(),records=twinRecords();
+ const active=twinMode==="virtual";
+ const keys=s.modules.filter(k=>active||!session||!plantOmitted(session,k));
+ section.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div><small style="letter-spacing:.08em;text-transform:uppercase">Estación '+(p+1)+' / '+twinRoute.length+'</small><h3 style="margin:4px 0">'+E(s.name)+'</h3></div><small>'+ (active?'SIMULACIÓN':'CAMPO · BETA')+'</small></div>'+
+ '<canvas id="twinScene" width="800" height="430" tabindex="0" aria-label="Vista esquemática en primera persona; flechas arriba y abajo para caminar" style="width:100%;height:auto;border-radius:12px;display:block;background:#42644d"></canvas>'+
+ '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">'+twinRoute.map((r,i)=>'<button type="button" data-twin="station:'+i+'" aria-current="'+(i===p?'step':'false')+'" class="'+(i===p?'primary':'small')+'">'+E((i+1)+' · '+r.name)+'</button>').join("")+'</div>'+
+ '<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button type="button" data-twin="look:-1" aria-label="Girar izquierda">↶</button><button type="button" data-twin="move:-1" '+(twinStep===0?'disabled':'')+'>← Retroceder</button><button type="button" class="primary" data-twin="move:1" '+(twinStep===15?'disabled':'')+'>Avanzar →</button><button type="button" data-twin="look:1" aria-label="Girar derecha">↷</button></div>'+
+ '<p class="muted">'+E(s.note)+' '+(active?'Los pasos son virtuales; no equivalen a metros reales.':'Selecciona tu ubicación manualmente. No se han validado GPS ni distancias.')+'</p>'+
+ (active?'<div class="card"><h3>Bitácora virtual</h3><p>Ensayo sin organismos reales. No se incorpora a jornadas, indicadores ni exportaciones científicas.</p><label for="twinModule">Actividad</label><select id="twinModule">'+keys.map(k=>'<option value="'+k+'">'+E(twinLabel(k))+'</option>').join("")+'</select><label for="twinObservation">Observación simulada</label><select id="twinObservation"><option value="">Selecciona un resultado</option><option value="deteccion">Detección simulada</option><option value="sin_deteccion">Sin detección simulada</option><option value="no_revisado">No revisado</option></select><button type="button" data-twin="record" class="primary">Guardar ensayo virtual</button><p>'+records.length+' registros virtuales en este dispositivo</p>'+ (twinError?'<p role="alert">'+E(twinError)+'</p>':'')+
+ '<div style="max-height:160px;overflow:auto">'+records.slice(-6).reverse().map(r=>'<p><small>'+E(r.station+' · '+twinLabel(r.module)+' · '+r.observation.replaceAll("_"," "))+'</small></p>').join("")+'</div><div class="actions"><button type="button" data-twin="export">Exportar solo simulación</button><button type="button" data-twin="reset">Borrar ensayos virtuales</button></div></div>':
+ '<div class="card"><h3>Registrar en el cuaderno</h3><p>'+(!session?'Primero abre una jornada de campo.':!opened(session)?'Completa los datos iniciales antes de registrar.':'Se abrirá la ficha original con sus cronómetros, validación y registros existentes.')+'</p><div class="actions">'+keys.map(k=>'<button type="button" class="primary" data-twin="field:'+k+'">'+E(twinLabel(k))+'</button>').join("")+'</div></div>');
+ twinDraw();
+ document.getElementById("twinScene").addEventListener("keydown",e=>{
+   const a={ArrowUp:"move:1",ArrowDown:"move:-1",ArrowLeft:"look:-1",ArrowRight:"look:1"}[e.key];
+   if(a){e.preventDefault();twinAction(a);document.getElementById("twinScene")?.focus();}
+ });
+}
+function twinAction(action){
+ const [a,b]=action.split(":");
+ if(a==="mode"){twinMode=b==="virtual"?"virtual":"field";showMap();return;}
+ if(a==="move")twinStep=Math.max(0,Math.min(15,twinStep+Number(b)));
+ if(a==="station")twinStep=Math.max(0,Math.min(12,Number(b)*4));
+ if(a==="look")twinLook=Math.max(-2,Math.min(2,twinLook+Number(b)));
+ if(a==="record"&&twinMode==="virtual"){
+   const module=document.getElementById("twinModule").value, observation=document.getElementById("twinObservation").value;
+   if(!twinRoute[twinPosition()].modules.includes(module)||!["deteccion","sin_deteccion","no_revisado"].includes(observation)){toast("Selecciona una observación simulada.");return;}
+   twinPersist([...twinRecords(),{series:"virtual",station:twinRoute[twinPosition()].name,module,observation,createdAt:new Date().toISOString()}]);
+ }
+ if(a==="export"&&twinMode==="virtual"){
+   dl(new Blob([JSON.stringify({series:"virtual",notScientific:true,route:"piloto-esquematico-v1",records:twinRecords()},null,2)],{type:"application/json"}),"CECA_SIMULACION_VIRTUAL_"+date()+".json");return;
+ }
+ if(a==="reset"&&twinMode==="virtual"){if(!confirm("¿Borrar solo los ensayos virtuales de este dispositivo?"))return;twinPersist([]);}
+ if(a==="field"&&twinMode==="field"){
+   if(!twinRoute[twinPosition()].modules.includes(b))return;
+   const s=S();if(!s||s.cancelled||s.end){newSession();return;}
+   visitTab(opened(s)?b:"M0");render();window.scrollTo(0,0);return;
+ }
+ twinRender();
+}
+function showMap(){
+ app.innerHTML='<div class="toolbar">'+B("← Volver","return")+'<span class="eyebrow">Observatorio Monarca · piloto</span></div>'+
+ '<div class="card"><h2>Recorrido del bosque de niebla</h2><p>Vista de integración provisional, no es el modelo original ni un levantamiento topográfico. Referencia del transecto: 550 m; longitud y posición pendientes de calibración.</p>'+
+ '<div class="actions"><button type="button" data-twin="mode:field" class="'+(twinMode==="field"?"primary":"")+'">Monitoreo presencial</button><button type="button" data-twin="mode:virtual" class="'+(twinMode==="virtual"?"primary":"")+'">Expedición virtual</button></div><div id="twinContent"></div>'+
+ '<p><a href="https://ceca-matos-la-canada-3d.poeticmatch4.chatgpt.site" target="_blank" rel="noopener noreferrer">Visor original de referencia (externo)</a></p></div>';
+ twinRender();
+}
+app.addEventListener("click",e=>{
+ const b=e.target.closest("[data-twin]");
+ if(!b||view!=="map"||!storageOK||restoring)return;
+ e.preventDefault();twinAction(b.dataset.twin);
+});
+
 function durationMs(t) {
   return t?.started
     ? Math.max(0, (t.stopped || t.pausedAt || Date.now()) - t.started - (t.pausedMs || 0))
@@ -8057,6 +8158,7 @@ function showHome() {
     B("Respaldos", "export") +
     B("Guía", "guide") +
     "</div>" +
+    '<section class="card"><h3>Explora el territorio</h3><p>El mismo recorrido para campo y simulación, con datos separados.</p>' + B("Entrar al recorrido", "map", "primary") + "</section>" +
     fieldMenu(s) +
     '<details id="history" class="admin-panel"><summary>Jornadas guardadas (' +
     db.sessions.length +
@@ -8187,6 +8289,7 @@ function sessionView() {
         B("Bosque · P2", "tab:P2", tab === "P2" ? "primary" : "") +
         "</div>"
       : "") +
+    '<div class="actions">' + B("Volver al recorrido", "map") + "</div>" +
     fn() +
     (tab === "M0" && m0Phase === "start" && canCancel(s)
       ? '<button type="button" data-act="cancelVisit" class="small cancelVisit">Documentar cancelación sin búsqueda</button>'
