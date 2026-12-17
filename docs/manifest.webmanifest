@@ -10,13 +10,13 @@
   "theme_color": "#073d58",
   "icons": [
     {
-      "src": "./monarca-192-v34.png",
+      "src": "./monarca-192-bosque.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./monarca-512-v34.png",
+      "src": "./monarca-512-bosque.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

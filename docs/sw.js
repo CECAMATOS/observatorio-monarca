@@ -1,12 +1,13 @@
 const BASE = new URL("./", self.location.href);
-const CACHE = "ceca-monarca-pages-beta-3.4:" + BASE.pathname;
+const CACHE = "ceca-monarca-pages-beta-3.4-bosque1:" + BASE.pathname;
 const NOTEBOOK = new URL("cuaderno.html", BASE).href;
 const FILES = [
   "index.html",
   "cuaderno.html",
   "manifest.webmanifest",
-  "monarca-192-v34.png",
-  "monarca-512-v34.png",
+  "monarca-180-bosque.png",
+  "monarca-192-bosque.png",
+  "monarca-512-bosque.png",
   "instituciones.png",
 ].map((f) => new URL(f, BASE).href);
 self.addEventListener("install", (event) =>
