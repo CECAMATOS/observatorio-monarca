@@ -1,5 +1,5 @@
 const BASE = new URL("./", self.location.href);
-const CACHE = "ceca-monarca-pages-beta-3.4-gemelo1:" + BASE.pathname;
+const CACHE = "ceca-monarca-pages-beta-3.4-inicio2:" + BASE.pathname;
 const NOTEBOOK = new URL("cuaderno.html", BASE).href;
 const FILES = [
   "index.html",

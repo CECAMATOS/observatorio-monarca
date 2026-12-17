@@ -3642,7 +3642,43 @@ button.danger{color:#9f3428!important;background:#fff!important;border:1px solid
 .twinGrid button{font-size:12px;display:block;min-width:0;padding:8px 1px;overflow-wrap:anywhere}
 .twinGrid b{font-size:17px;font-variant-numeric:tabular-nums}
 .twin{max-width:680px;margin:auto}
-</style></head>
+</style><style>
+#m0Form.op-sheet{--op-bg:#fffefa;--op-ink:#163c36;--op-sub:#496960;--op-line:#ccdcd4;--op-tint:#edf4ee;--op-on:#145849;--op-picked:#fff;display:block;max-width:650px;margin:10px auto 30px;padding:clamp(13px,3vw,26px);border:1px solid var(--op-line);border-radius:22px;background:var(--op-bg);color:var(--op-ink);font:500 15px/1.35 system-ui,sans-serif;box-shadow:0 8px 30px #163c3609}
+.op-sheet .op-top,.op-sheet summary{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.op-sheet .op-top span{font-size:11px;font-weight:750;letter-spacing:1.45px;color:var(--op-sub)}
+.op-sheet h2,.op-sheet h3{color:var(--op-ink);letter-spacing:-.5px;line-height:1.16}
+.op-sheet h2{font-size:26px;margin:0 0 15px}
+.op-sheet h3{font-size:19px;margin:19px 0 10px;border-top:1px solid var(--op-line);padding-top:16px}
+.op-sheet .op-pair,.op-sheet .op-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.op-sheet label,.op-sheet legend,.op-sheet summary{min-width:0;font-size:14px;font-weight:650;color:var(--op-ink)}
+.op-sheet .op-pair label{display:grid;grid-template-rows:auto 1fr;gap:5px}
+.op-sheet :is(input:not([type=radio]),select,textarea){display:block;min-width:0;max-width:100%;width:100%;min-height:46px;border:1px solid var(--op-line);border-radius:11px;padding:8px;color:var(--op-ink);background:var(--op-bg);font:500 16px system-ui,sans-serif;box-sizing:border-box}
+.op-sheet details{margin:9px 0 0;padding:0;border:none;background:none}
+.op-sheet summary{cursor:pointer;min-height:42px}
+.op-sheet summary span{font-size:13px;color:var(--op-sub);font-weight:500;text-align:right;overflow-wrap:anywhere}
+.op-sheet summary:after{content:"＋";font-size:17px}.op-sheet details[open] summary:after{content:"−"}.op-sheet summary span{margin-left:auto}
+.op-sheet fieldset{margin:13px 0 0;padding:0;border:none;min-width:0}
+.op-sheet legend{padding:0 0 6px}
+.op-sheet .op-picks label{position:relative;cursor:pointer;display:flex;margin:0}
+.op-sheet .op-picks input{position:absolute;width:1px;height:1px;opacity:0}
+.op-sheet .op-picks span{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:44px;background:var(--op-tint);padding:6px 3px;border-radius:11px;flex:1;text-align:center;font-size:13px;line-height:1.2;border:1px solid transparent;overflow-wrap:anywhere}
+.op-sheet .op-picks input:checked+span,.op-sheet button.primary{background:var(--op-on)!important;color:var(--op-picked)!important}
+.op-sheet .op-picks input:focus-visible+span{outline:3px solid #da8828;outline-offset:2px}
+.op-sheet .op-picks small{font:500 12px/1.3 system-ui;color:inherit;margin-top:4px}
+.op-sheet .op-type span{min-height:68px;font-size:15px;padding:9px}
+.op-sheet :is(.op-start_wind,.op-start_rain) .op-picks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.op-sheet .op-start_sky .op-picks{grid-template-columns:repeat(5,minmax(0,1fr))}
+.op-sheet .op-start_wind span{flex-direction:column-reverse;gap:3px}
+.op-sheet .op-start_wind small{margin:0;font-weight:750}
+.op-sheet #opWeather{color:var(--op-sub);font-size:13px;line-height:1.4;margin:6px 0 12px}
+.op-sheet #opWeather.op-alert,.op-sheet #m0Err:not(:empty){border-left:3px solid #df8927;padding:7px 10px;background:var(--op-tint);color:var(--op-ink);margin-bottom:10px}
+.op-sheet button.primary{width:100%;min-height:50px;font-size:16px;border:0;border-radius:14px}
+.op-sheet button.small{border:none!important;background:none!important;box-shadow:none;color:var(--op-sub)!important;font-size:13px;min-height:42px}
+.op-sheet [data-act=cancelVisit]{width:100%;margin-top:4px}
+@media(max-width:535px){.op-sheet .op-start_sky .op-picks{grid-template-columns:repeat(6,minmax(0,1fr))}.op-sheet .op-start_sky label{grid-column:span 2}.op-sheet .op-start_sky label:nth-child(n+4){grid-column:span 3}.op-sheet .op-picks{gap:5px}.op-sheet .op-type span{font-size:14px}}
+@media(prefers-color-scheme:dark){#m0Form.op-sheet{color-scheme:dark;--op-bg:#152723;--op-ink:#ecf5ed;--op-line:#3e5751;--op-sub:#b1ccc0;--op-tint:#243c36;--op-on:#a3e1c2;--op-picked:#10382d}}
+</style>
+</head>
 <body>
 <header>
 <div class="identity">
@@ -5011,7 +5047,7 @@ function bindM0() {
       return;
     }
     let old = { ...s, weather: clone(s.weather) };
-    let weather = {};
+    let weather = { ...s.weather };
     for (let k in a) {
       if (k.startsWith("start_") || k.startsWith("finish_")) {
         weather[k] = a[k];
@@ -8192,9 +8228,70 @@ function render() {
   statusSaved();
   updateTimers();
 }
+function openingScreen(s) {
+  const w = s.weather || {};
+  const picks = (name,title,items,value) => `<fieldset class="op-${name}"><legend>${title}</legend><div class="op-picks">${items.map(([v,label,sub])=>`<label><input type="radio" name="${name}" value="${E(v)}" ${value===v?"checked":""}><span>${E(label)}${sub?"<small>"+E(sub)+"</small>":""}</span></label>`).join("")}</div></fieldset>`;
+  const roster = (name,label)=>`<label>${label}<select name="${name}">${opt(teamOptions(s,s[name]),s[name])}</select></label>`;
+  return `<form id="m0Form" class="op-sheet" novalidate>
+    <div class="op-top"><span>PRÁCTICA · JILOTEPEC</span>${B("Volver","home","small")}</div>
+    <h2>Nueva jornada</h2>
+    <input type="hidden" name="site" value="${E(s.site)}"><input type="hidden" name="location" value="${E(s.location || s.config.location || empty().config.location)}">
+    <div class="op-pair"><label>Fecha<input type="date" name="date" value="${E(s.date)}"></label>
+    <label>Hora de inicio<input type="time" name="start" min="08:00" max="18:00" value="${E(s.start)}"></label></div>
+    <details id="opTeam"><summary>Equipo <span id="opNames"></span></summary><div class="op-pair">${roster("observer","Quién observa")}${roster("recorder","Quién registra")}</div></details>
+    ${picks("type","¿Qué vas a observar?",[["BRIEF","Adultas · 1 h 30","Recorrido y dos puntos"],["FULL","Completa · 2 h 30","Incluye plantas y larvas"]],s.type)}
+    <h3>Clima al inicio</h3>
+    <div class="op-pair"><label>Temperatura (°C)<select name="start_temp">${opt(tempOptions(w.start_temp),w.start_temp).replace("Selecciona / sin dato","Sin dato")}</select></label>
+    <label>Fuente<select name="start_tempSource">${opt(keepOptions(sourceOptions,w.start_tempSource),w.start_tempSource).replace("Selecciona / sin dato","Elegir fuente").replace("Termómetro a la sombra (preferido)","Termómetro a la sombra").replace("Aplicación de clima (estimación externa)","App de clima")}</select></label></div>
+    ${picks("start_rain","Lluvia",[["no","Sin lluvia"],["yes","Llueve"],["NA","Sin evaluar"]],w.start_rain)}
+    ${picks("start_sky","Cielo",[["clear","Despejado"],["partly","Sol y nubes"],["overcast","Nublado"],["fog","Niebla"],["NA","Sin evaluar"]],w.start_sky)}
+    ${picks("start_wind","Viento · escala de Beaufort",[["0","Calma","0"],["1","Brisa leve","1"],["2","Hojas en movimiento","2"],["3","Hojas y ramitas","3"],[">3","Fuerte","Más de 3"],["NA","Sin evaluar"]],w.start_wind)}
+    <details id="opNotes"><summary>Notas de campo <span id="opRequired">Opcionales</span></summary><label><span id="opHint">Anota cualquier incidencia.</span><textarea name="start_note" rows="2">${E(w.start_note||"")}</textarea></label></details>
+    <p id="opWeather" role="status"></p><div id="m0Err" role="alert" tabindex="-1"></div>
+    <button class="primary" type="submit">Guardar e ir al transecto →</button>
+    ${canCancel(s)?B("Registrar visita cancelada","cancelVisit","small"):""}
+    </form>`;
+}
+function setupOpening(form) {
+  const get = id => form.querySelector("#"+id);
+  const team = get("opTeam"), notes = get("opNotes");
+  const check = () => {
+    const a = data(form);
+    get("opNames").textContent = [a.observer || "Elegir",a.recorder || "Elegir"].join(" · ")+"  /  Cambiar";
+    const fromApp = a.start_tempSource === "Aplicación meteorológica";
+    const missing = a.start_tempSource === "No disponible" || [a.start_sky,a.start_wind,a.start_rain].includes("NA");
+    get("opRequired").textContent = missing || fromApp ? "Obligatorias" : "Opcionales";
+    get("opHint").textContent = [fromApp?"Escribe la app, la hora y la localidad.":"",missing?"Explica qué faltó evaluar y por qué.":""].join(" ").trim() || "Anota cualquier incidencia.";
+    if (missing || fromApp) notes.open = true;
+    const outside = a.start && !inRange(a.start,"10:00","14:00");
+    const unsuitable = a.start_rain==="yes" || a.start_wind===">3" || (isNum(a.start_temp) && (+a.start_temp<16 || +a.start_temp>35));
+    const hint = get("opWeather");
+    hint.textContent = (outside || unsuitable || missing ? "Revisa las condiciones antes de contar adultas. " : "")+"Adultas · 10:00–14:00 · 16–35 °C · sin lluvia · viento 0–3.";
+    hint.classList.toggle("op-alert",!!(outside || unsuitable || missing));
+  };
+  const submit = form.onsubmit;
+  form.onsubmit = event => {
+    const a=data(form);
+    if(!a.observer || !a.recorder || a.observer===a.recorder) team.open=true;
+    submit(event);
+    const error=get("m0Err");
+    if(error?.textContent && form.isConnected) error.focus();
+  };
+  form.addEventListener("change",()=>{get("m0Err").textContent="";check()});
+  check();
+}
+
 function sessionView() {
   let s = S();
   if (!s) return goHome();
+  if (tab === "M0" && m0Phase === "start" && !opened(s) && s.series === "practice" && !s.end && !s.cancelled) {
+    app.innerHTML = openingScreen(s);
+    const form = document.getElementById("m0Form");
+    bindM0();
+    bindTemperature(form);
+    setupOpening(form);
+    return;
+  }
   if (mode === "science") {
     scienceSession();
     return;
@@ -8543,7 +8640,7 @@ async function prepareOffline() {
     await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
     await navigator.serviceWorker.ready;
     const verify = async () => {
-      const key = "ceca-monarca-pages-beta-3.4-gemelo1:" + new URL("./", location.href).pathname;
+      const key = "ceca-monarca-pages-beta-3.4-inicio2:" + new URL("./", location.href).pathname;
       const found = await caches.match(new URL("./cuaderno.html", location.href).href, { cacheName: key });
       info.classList.toggle("ready", !!found);
       info.textContent = found
