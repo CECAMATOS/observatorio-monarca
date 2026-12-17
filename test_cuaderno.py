@@ -49,7 +49,11 @@ class NotebookTests(unittest.TestCase):
     def start_visit(self):
         self.action("new")
         page = self.page
+        page.locator("#opNext").click()
         page.select_option("[name=start_temp]", "23")
+        page.locator("#opBack").click()
+        page.locator("#opNext").click()
+        self.assertEqual(page.input_value("[name=start_temp]"), "23")
         page.select_option("[name=start_tempSource]", "Termómetro a la sombra")
         for field, val in (("wind", "1"), ("sky", "clear"), ("rain", "no")):
             page.locator(f'input[name=start_{field}][value="{val}"]').evaluate("x=>x.click()")
