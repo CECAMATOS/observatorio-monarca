@@ -3658,7 +3658,7 @@ button.danger{color:#9f3428!important;background:#fff!important;border:1px solid
 </div>
 <button type="button" id="topHome" aria-label="Inicio" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg> Inicio</button>
 </div>
-<div class="fund-credit">Con el apoyo del Fondo para la Mariposa Monarca · Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 3.4</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
+<div class="fund-credit">Con el apoyo del Fondo para la Mariposa Monarca · Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 3.5</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
 </header>
 <section role="alert" id="storageAlert" hidden><span></span><div class="actions"><button id="recover">Rescatar copia ZIP</button><button id="refresh">Recargar</button></div><p id="emergencyStatus"></p></section>
 <main class="shell" id="app"><div class="card"><h2>Abriendo cuaderno…</h2><p>Verificando los datos de este equipo.</p><noscript>Activa JavaScript para registrar datos.</noscript></div></main>
@@ -3715,7 +3715,7 @@ const empty = () => ({
 });
 // One atomic transaction for the selected session, new audit entries and new photo originals.
 // A revision check inside the write transaction protects against other tabs, even without BroadcastChannel.
-const APP_VERSION = "3.4",
+const APP_VERSION = "3.5-beta",
   DICT_VERSION = "1.0",
   DB_NAME = "CECA_Monarca_Cuaderno";
 let db,
@@ -5091,7 +5091,7 @@ function A1() {
   let s = S(),
     m = s.modules.A1,
     q = summary(s);
-  return `<h2>A1 · Adultos en T1</h2>${f35Header(s,"A1")}${clockCard(s, "A1")}${note("Un observador cuenta; el registrador permanece unos 5 m detrás. Banda: 2.5 m a cada lado, 5 m al frente, hasta 5 m de altura. Una fila por avistamiento aceptado; si reconoces al mismo individuo, no lo repitas. Los de fuera de banda van a incidentales.")}<div class="card"><div class="stats"><div class="stat"><div class="big">${q.adult}</div><small>Dp confirmados en campo</small></div><div class="stat"><div class="big">${q.pending}</div><small>D? pendientes</small></div><div class="stat"><div class="big">${m.distance || "—"}</div><small>Metros efectivos</small></div></div><p><small>Índices provisionales, no tamaño poblacional: ${q.adultKm == null ? "—" : fmt(q.adultKm)} Dp/km y ${q.adultHour == null ? "—" : fmt(q.adultHour)} Dp/h. Los recorridos parciales se analizan aparte.</small></p>${B(s.fieldDrafts?.["A1:new"]?"Continuar borrador de adulta":"＋ Adulta dentro de la banda", "add:A1", "primary")}<button type="button" data-f35="inc">Fuera de banda / hallazgo incidental</button><details><summary>Avistamientos guardados (${s.A1.length})</summary>${rows("A1")}</details></div>${moduleForm(
+  return `<h2>A1 · Adultos en T1</h2>${clockCard(s, "A1")}${f35Header(s,"A1")}<div class="card"><div class="stats"><div class="stat"><div class="big">${q.adult}</div><small>Dp confirmados en campo</small></div><div class="stat"><div class="big">${q.pending}</div><small>D? pendientes</small></div><div class="stat"><div class="big">${m.distance || "—"}</div><small>Metros efectivos</small></div></div><details><summary>Índices de esfuerzo (revisión)</summary><p><small>Índices provisionales, no tamaño poblacional: ${q.adultKm == null ? "—" : fmt(q.adultKm)} Dp/km y ${q.adultHour == null ? "—" : fmt(q.adultHour)} Dp/h. Los recorridos parciales se analizan aparte.</small></p></details>${B(s.fieldDrafts?.["A1:new"]?"Continuar borrador de adulta":"＋ Adulta dentro de la banda", "add:A1", "primary")}<button type="button" data-f35="inc">Fuera de banda / hallazgo incidental</button><details><summary>Avistamientos guardados (${s.A1.length})</summary>${rows("A1")}</details></div>${moduleForm(
     "A1",
     g(
       f("start", "Inicio T1", m.start, "time"),
@@ -5125,7 +5125,7 @@ function A1() {
 function point(k) {
   let s = S(),
     m = s.modules[k];
-  return `<h2>A2 · ${k === "P1" ? "Punto fijo del jardín" : "Punto fijo del bosque"}</h2>${f35Header(s,k)}${clockCard(s, k)}<p class="muted">ID: ${E(s.config[k.toLowerCase()] || "Sin configurar")}</p>${note("Permanece 10 minutos en el punto marcado; radio de 5 m. Si ves 1, luego 2 juntas y luego 1, el máximo es 2, no 4. No sumar a T1.")}<div class="card"><h3>Presencia simultánea</h3>${pointSamples(s, k)}${f35PointStatus(s,k)}<hr class="line"><h3>Observaciones en el punto</h3>${B(s.fieldDrafts?.[k+":new"]?"Continuar borrador":"＋ Añadir avistamiento / conducta", "add:" + k, "primary")}<details><summary>Observaciones guardadas (${s[k].length})</summary>${rows(k)}</details></div>${moduleForm(
+  return `<h2>A2 · ${k === "P1" ? "Punto fijo del jardín" : "Punto fijo del bosque"}</h2>${clockCard(s, k)}${f35Header(s,k)}<p class="muted">ID: ${E(s.config[k.toLowerCase()] || "Sin configurar")}</p>${note("Permanece 10 minutos en el punto marcado; radio de 5 m. Si ves 1, luego 2 juntas y luego 1, el máximo es 2, no 4. No sumar a T1.")}<div class="card"><h3>Presencia simultánea</h3>${pointSamples(s, k)}${f35PointStatus(s,k)}<hr class="line"><h3>Observaciones en el punto</h3>${B(s.fieldDrafts?.[k+":new"]?"Continuar borrador":"＋ Añadir avistamiento / conducta", "add:" + k, "primary")}<details><summary>Observaciones guardadas (${s[k].length})</summary>${rows(k)}</details></div>${moduleForm(
     k,
     g(
       f("start", "Inicio", m.start, "time"),
@@ -5751,7 +5751,7 @@ function openRow(k, id, plantId, groupCtx = null) {
     };
     form.addEventListener("input", remember);
     form.addEventListener("change", remember);
-    if (f35Draftable.has(k)) document.getElementById("closeRow").addEventListener("click",()=>{if(!form.dataset.saving&&savedDraft)remember();},{capture:true});
+    if (f35Draftable.has(k)) document.getElementById("closeRow").addEventListener("click",()=>{if(form.dataset.saving!=="yes"&&!evidence.queue.length)remember();},{capture:true});
     document.getElementById("discardRow").onclick = () => {
       if (
         !confirm(
@@ -7609,21 +7609,21 @@ function f35DraftKey(k,id,plant,group){
   return !id&&!group&&f35Draftable.has(k)?k+":new":null;
 }
 function f35AdultGuide(k){
- return '<details class="referencebox"><summary>Identificación de adultas y reglas de '+E(k)+'</summary><div class="card"><p><b>Dp:</b> monarca identificada; <b>D?:</b> Danaus pendiente. No fuerces la especie. Macho: manchas androconiales en las alas posteriores; si no se distingue, sexo incierto.</p><p>'+E(k==="A1"?"Solo adultos dentro de la banda de T1. Los individuos reconocidos como repetidos no se cuentan otra vez; fuera de banda, en incidentales.":"Punto fijo: diez minutos continuos, radio de cinco metros. No sumes los instantes; registra el máximo simultáneo.")+'</p><p>Referencia textual; fotografías diagnósticas verificadas pendientes. Nunca manipules ejemplares para identificarlos.</p></div></details>';
+ return '<details class="referencebox"><summary>Identificación de adultas y reglas de '+E(k)+'</summary><div class="card"><p><b>Dp:</b> monarca identificada; <b>D?:</b> Danaus pendiente. No fuerces la especie. Macho: manchas androconiales en las alas posteriores; si no se distingue, sexo incierto.</p><p>'+E(k==="A1"?"Solo adultos dentro de la banda de T1. Un observador cuenta y el registrador permanece unos 5 m detrás. Una fila por avistamiento aceptado; individuos reconocidos como repetidos no se cuentan otra vez; fuera de banda, en incidentales.":"Punto fijo: diez minutos continuos, radio de cinco metros. No sumes los instantes; registra el máximo simultáneo.")+'</p><p>Referencia textual; fotografías diagnósticas verificadas pendientes. Nunca manipules ejemplares para identificarlos.</p></div></details>';
 }
 function f35Header(s,k){
  const m=s.modules[k],t=m.timer||{},active=runningTimer(m);
  const point=k!=="A1", seconds=Math.floor(durationMs(t)/1000);
  const phase=t.stopped?"Finalizado":t.pausedAt?"En pausa":active?"Observación activa":"Antes de observar";
  return '<section class="f35-context"><div class="f35-kicker">'+E(k==="A1"?"T1 · ADULTAS":k==="P1"?"P1 · JARDÍN":"P2 · BOSQUE")+' · '+E(phase)+'</div>'+
- '<svg class="f35-scene" viewBox="0 0 340 92" role="img" aria-label="'+E(point?"Esquema estático del radio de cinco metros":"Esquema estático de la banda de observación")+'"><rect width="340" height="92" rx="12" fill="#e2eadb"/><path d="M0 36Q65 4 120 36T230 24T340 30V92H0Z" fill="#a1b49b"/><path d="M0 55Q70 28 120 57T240 40T340 50V92H0Z" fill="#6c8b71"/>'+
+ '<details><summary>Referencia visual y ayudas de campo</summary><svg class="f35-scene" viewBox="0 0 340 92" role="img" aria-label="'+E(point?"Esquema estático del radio de cinco metros":"Esquema estático de la banda de observación")+'"><rect width="340" height="92" rx="12" fill="#e2eadb"/><path d="M0 36Q65 4 120 36T230 24T340 30V92H0Z" fill="#a1b49b"/><path d="M0 55Q70 28 120 57T240 40T340 50V92H0Z" fill="#6c8b71"/>'+
  (point?'<circle cx="170" cy="48" r="35" fill="#d3e2c4" stroke="#224f3c" stroke-width="2" stroke-dasharray="5 4"/><circle cx="170" cy="48" r="5" fill="#224f3c"/><path d="M170 48H205" stroke="#224f3c"/><text x="187" y="41" font-size="10" fill="#244c3b">5 m</text>':'<path d="M120 92L161 19H179L220 92Z" fill="#d4c09d"/><path d="M50 92L144 19M290 92L196 19" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/><text x="45" y="82" font-size="10" fill="#fff">2.5 m</text><text x="267" y="82" font-size="10" fill="#fff">2.5 m</text>')+
  '</svg><p class="f35-hint">'+E(point?"Radio de 5 m · 10 minutos continuos · máximo simultáneo.":"Banda: 2.5 m a cada lado, 5 m delante y hasta 5 m de altura. Solo adultas.")+'</p>'+
- '<p class="f35-hint">Esquema metodológico; no representa ubicación, distancia ni detecciones reales.</p>'+
+ '<p class="f35-hint">Esquema metodológico; no representa ubicación, distancia ni detecciones reales.</p></details>'+
  (!adultWeather(s)?'<p class="note warn">Condiciones iniciales fuera del criterio de adultos o sin verificar. Revisa M0; no clasifiques como completo un esfuerzo incompatible.</p>':'')+
  (active&&point&&seconds>=600&&!t.pausedMs?'<p class="note warn">Tiempo cumplido: finaliza el punto antes de nuevos instantes.</p>':'')+
- '<div class="actions"><button type="button" data-f35="weather:'+k+'">Cambio de condiciones / interrupción</button><button type="button" data-f35="vibration">'+(f35Vibration?"Vibración activada":"Activar vibración opcional")+'</button></div>'+
- (point&&t.pausedMs>0?'<p class="note warn">Este punto tuvo interrupciones; no cumple el criterio de diez minutos continuos.</p>':'')+'</section>';
+ '<div class="actions"><button type="button" data-f35="weather:'+k+'">Condiciones incompatibles / interrupción</button><button type="button" data-f35="vibration">'+(f35Vibration?"Vibración activada":"Activar vibración opcional")+'</button></div>'+
+ (point&&(t.pausedMs>0||t.pausedAt)?'<p class="note warn">Este punto tuvo interrupciones; no cumple el criterio de diez minutos continuos.</p>':'')+'</section>';
 }
 function f35Signals(){
  if(!db||!storageOK||!f35Vibration)return;
@@ -8681,7 +8681,7 @@ async function prepareOffline() {
     await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
     await navigator.serviceWorker.ready;
     const verify = async () => {
-      const key = "ceca-monarca-pages-beta-3.4:" + new URL("./", location.href).pathname;
+      const key = "ceca-monarca-pages-beta-3.5:" + new URL("./", location.href).pathname;
       const found = await caches.match(new URL("./cuaderno.html", location.href).href, { cacheName: key });
       info.classList.toggle("ready", !!found);
       info.textContent = found
