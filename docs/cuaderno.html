@@ -3830,6 +3830,70 @@ body:has(.op-sheet)>header{display:none}
 #modal .adult-entry .tr-behavior label:nth-child(5) i{background-position-y:64.7%!important}
 #modal .adult-entry .tr-behavior label:nth-child(6) span{justify-content:space-between}
 #modal .adult-entry .tr-behavior fieldset>div{gap:5px}
+</style><style>
+/* Compact field dashboard — A1 */
+#app:has(.transect-dashboard){padding-top:7px}
+#app:has(.transect-dashboard)>.field-context{margin:0 0 10px;font-size:11px;line-height:1.25;gap:6px}
+body:has(.transect-dashboard){background:#f4f5ef}
+body:has(.transect-dashboard) header{border-top-color:#174b36;border-bottom-color:#d6ddd3}
+body:has(.transect-dashboard) header .identity{padding:5px 0;gap:9px}
+body:has(.transect-dashboard) header .identity .logo{width:42px;height:42px}
+body:has(.transect-dashboard) header .identity h1{font-size:18px}
+body:has(.transect-dashboard) header .identity p{font-size:13px}
+body:has(.transect-dashboard) header .fund-credit{padding-block:2px;font-size:10px}
+body:has(.transect-dashboard) header .env{padding-block:4px}
+.transect-dashboard{display:grid;gap:10px;color:#183b2c}
+.transect-dashboard *{box-sizing:border-box}
+.transect-dashboard .t1-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.transect-dashboard .t1-heading h2{font:700 27px/1.03 Georgia,serif;letter-spacing:-.6px;margin:0;color:#143d2d}
+.transect-dashboard .t1-heading p{font:500 12px/1.25 system-ui,sans-serif;margin:4px 0 0;color:#586b5e}
+.transect-dashboard .t1-map{margin:0;background:#fff;border:1px solid #c8d5cd;color:#145139;font-size:12px;padding:8px 11px;width:auto;min-height:44px;border-radius:9px;white-space:nowrap}
+.transect-dashboard .t1-clock{background:#153f32;border:1px solid #153f32;border-radius:16px;padding:13px 14px 12px;color:#fff;display:grid;gap:8px;box-shadow:0 2px 8px #173a2b14}
+.transect-dashboard .t1-timer-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font:600 12px/1.25 system-ui,sans-serif;color:#e8f0e5}
+.transect-dashboard .t1-state{background:#285444;border:1px solid #426858;color:#eff7ef;border-radius:7px;padding:4px 7px;font-size:11px;white-space:nowrap}
+.transect-dashboard .t1-state.running:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e5ae55;margin-right:5px;vertical-align:1px}
+.transect-dashboard .t1-timer-main{display:flex;align-items:baseline;gap:7px;line-height:1}
+.transect-dashboard .t1-timer-main strong{font:750 clamp(36px,10vw,48px)/1 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-1.7px;color:white}
+.transect-dashboard .t1-timer-main span{color:#d9e4d7;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+.transect-dashboard .t1-timer-main small{color:#c5d5c7;font-size:11px}
+.transect-dashboard .t1-progress{height:5px;border-radius:4px;background:#416555;overflow:hidden;display:block;width:100%}
+.transect-dashboard .t1-progress i{height:100%;display:block;background:#efb66e;border-radius:4px}
+.transect-dashboard .t1-total{display:flex;align-items:center;gap:5px;font:500 11px/1.2 system-ui;color:#d2ded1}
+.transect-dashboard .t1-total b{margin-left:auto;font-size:14px;color:#fff;font-variant-numeric:tabular-nums}
+.transect-dashboard .t1-total span{white-space:nowrap}
+.transect-dashboard .t1-over{margin:0;padding:4px 0;font:600 11px/1.3 system-ui;color:#ffd6a1}
+.transect-dashboard .t1-clock-actions{display:flex;gap:7px;margin-top:1px}
+.transect-dashboard .t1-clock-actions button{flex:1;margin:0;min-height:44px;padding:7px 8px;font:650 14px system-ui;border:1px solid #789384;border-radius:9px;background:transparent;color:#fff}
+.transect-dashboard .t1-clock-actions button.primary{background:#f5f1e4!important;color:#183b2c!important;border-color:#f5f1e4!important}
+.transect-dashboard .t1-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border:1px solid #dbe1d8;border-radius:12px;padding:10px 0;gap:0}
+.transect-dashboard .t1-stats>div{display:grid;gap:3px;text-align:center;min-width:0;padding:0 3px}
+.transect-dashboard .t1-stats>div+div{border-left:1px solid #e3e7df}
+.transect-dashboard .t1-stats b{font:700 26px/1.05 system-ui;color:#193f2f;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.transect-dashboard .t1-stats b small{font-size:12px;font-weight:500;color:#657568}
+.transect-dashboard .t1-stats span{font:500 11px/1.2 system-ui;color:#506658}
+.transect-dashboard .t1-add{width:100%;margin:0;min-height:50px;color:white!important;background:#145239!important;border-color:#145239!important;font:700 16px system-ui;border-radius:11px;box-shadow:0 3px 9px #173a2b1a}
+.transect-dashboard .t1-records{background:#fff;border:1px solid #dbe1d8;border-radius:12px;padding:0 11px}
+.transect-dashboard .t1-record-title{display:flex;align-items:center;justify-content:space-between;min-height:42px;gap:5px}
+.transect-dashboard .t1-record-title h3{margin:0;font:700 14px system-ui;color:#183b2c}
+.transect-dashboard .t1-record-title>span{background:#e9eee5;color:#183b2c;border-radius:6px;padding:3px 8px;font:700 12px system-ui}
+.transect-dashboard .t1-record{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #e6e9e1}
+.transect-dashboard .t1-record time{font:650 11px system-ui;color:#5e6d60;font-variant-numeric:tabular-nums;white-space:nowrap}
+.transect-dashboard .t1-record-info{min-width:0;display:grid;gap:2px}
+.transect-dashboard .t1-record-info strong{font:650 13px/1.2 system-ui;color:#17392b}
+.transect-dashboard .t1-record-info small{font:500 11px/1.25 system-ui;color:#5d7164;overflow-wrap:anywhere}
+.transect-dashboard .t1-record-actions{display:flex;gap:4px}
+.transect-dashboard .t1-record-actions button{width:auto;min-height:44px;min-width:44px;margin:0;padding:4px 6px;background:white;color:#22533e;border:1px solid #cfdbd1;border-radius:8px;font:600 11px system-ui}
+.transect-dashboard .t1-record-actions button.danger{color:#943c32;border-color:#e7d4cf;background:#fffaf7}
+.transect-dashboard .t1-empty{margin:0 0 12px;color:#657568;font-size:12px;line-height:1.35}
+.transect-dashboard .t1-more{margin:0;border:0;border-top:1px solid #e6e9e1;padding:0;background:white}
+.transect-dashboard :is(.t1-more,.t1-protocol) summary{min-height:44px;cursor:pointer;display:list-item;padding:12px 0;font:650 13px/1.4 system-ui;color:#22533e}
+.transect-dashboard .t1-protocol{margin:0;padding:0 11px;border:1px solid #dbe1d8;background:#fff;border-radius:10px}
+.transect-dashboard .t1-protocol p{font-size:12px;margin:0 0 10px;line-height:1.5;color:#506658;overflow-wrap:anywhere}
+.transect-dashboard .t1-folio{font-size:10px!important}
+#app:has(.transect-dashboard)>.close-panel,#app:has(.transect-dashboard)>.admin-panel{border:1px solid #dbe1d8;border-radius:10px;margin:10px 0;padding:0 11px;background:#fff}
+#app:has(.transect-dashboard)>:is(.close-panel,.admin-panel)>summary{min-height:44px;padding:12px 0;font:650 13px/1.4 system-ui;color:#22533e}
+body:has(.transect-dashboard) .field-bottom .selected-nav{background:#145239;color:#fff}
+@media(max-width:350px){.transect-dashboard .t1-record{gap:4px}.transect-dashboard .t1-record-actions{gap:2px}.transect-dashboard .t1-record-actions button{padding:4px}.transect-dashboard .t1-timer-main small{display:none}.transect-dashboard .t1-stats span{font-size:10px}}
 </style></head>
 <body>
 <header>
@@ -3842,7 +3906,7 @@ body:has(.op-sheet)>header{display:none}
 </div>
 <button type="button" id="topHome" aria-label="Inicio" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg> Inicio</button>
 </div>
-<div class="fund-credit">Con el apoyo del Fondo para la Mariposa Monarca · Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 3.6.1</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
+<div class="fund-credit">Con el apoyo del Fondo para la Mariposa Monarca · Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 3.7</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
 </header>
 <section role="alert" id="storageAlert" hidden><span></span><div class="actions"><button id="recover">Rescatar copia ZIP</button><button id="refresh">Recargar</button></div><p id="emergencyStatus"></p></section>
 <main class="shell" id="app"><div class="card"><h2>Abriendo cuaderno…</h2><p>Verificando los datos de este equipo.</p><noscript>Activa JavaScript para registrar datos.</noscript></div></main>
@@ -3899,7 +3963,7 @@ const empty = () => ({
 });
 // One atomic transaction for the selected session, new audit entries and new photo originals.
 // A revision check inside the write transaction protects against other tabs, even without BroadcastChannel.
-const APP_VERSION = "3.6.1",
+const APP_VERSION = "3.7",
   DICT_VERSION = "1.0",
   DB_NAME = "CECA_Monarca_Cuaderno";
 let db,
@@ -5270,11 +5334,52 @@ function rows(k) {
         .join("")
     : '<p class="muted">No hay registros guardados. Esto no significa que haya cero detecciones.</p>';
 }
+
+function fieldTimerText(ms){
+  const n=Math.floor(Math.max(0,ms)/1000);
+  return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+}
+function transectClock(s){
+  const t=s.modules.A1.timer||{},ms=durationMs(t),running=t.started&&!t.stopped&&!t.pausedAt;
+  const state=t.started?(t.stopped?"Finalizado":t.pausedFor?"En punto "+t.pausedFor:t.pausedAt?"En pausa":"En observación"):"Sin iniciar";
+  return `<section class="t1-clock" aria-label="Cronómetro del transecto">
+    <div class="t1-timer-top"><span>Caminata efectiva</span><span class="t1-state ${running?"running":""}">${E(state)}</span></div>
+    <div class="t1-timer-main"><strong data-timer="A1">${fieldTimerText(ms)}</strong><span> / 35:00 <small>referencia</small></span></div>
+    <div class="t1-progress" role="progressbar" aria-label="Avance de tiempo de referencia" aria-valuemin="0" aria-valuemax="2100" aria-valuenow="${Math.min(2100,Math.floor(ms/1000))}" data-t1-progress><i style="width:${Math.min(100,ms/2100000*100)}%"></i></div>
+    <div class="t1-total">Tiempo total de adultos <b data-total-adults>${fieldTimerText(totalAdultMs(s))}</b><span>/ 55:00</span></div>
+    <p class="t1-over" data-t1-over ${ms<2100000?"hidden":""}>${ms>2100000?"Referencia superada. Conserva el tiempo real.":"Tiempo de referencia cumplido."}</p>
+    <div class="t1-clock-actions">${!t.started||t.stopped?B(t.stopped?"Reiniciar cronómetro":"Iniciar ahora","clock:A1:start","primary") : B(t.pausedAt?"Reanudar":"Pausar","clock:A1:pause") + B("Finalizar","clock:A1:stop","primary")}</div>
+  </section>`;
+}
+function transectRecords(s){
+  const all=s.A1.slice().reverse(),labels={H:"Hembra",M:"Macho","?":"Sexo sin determinar"};
+  const row=r=>{
+    const who=r.taxon==="Dp"?"Monarca":r.taxon==="D?"?"Identificación incierta":r.taxon||"Sin identificación";
+    const behavior=Array.isArray(r.behavior)?r.behavior.map(c=>adultConduct[c]||c).join(", "):r.behaviorText||"";
+    const dup=r.possibleDuplicate==="confirmed"||r.duplicateDecision==="excluded"?"Excluido":r.possibleDuplicate==="yes"&&r.duplicateDecision!=="distinct"?"Posible repetición":"";
+    const review=({pending:"Revisión pendiente",validated:"Validado",corrected:"Corregido",rejected:"Rechazado"})[r.review?.status]||r.review?.status||"";
+    const desc=[labels[r.sex]||"",behavior,r.segment,dup,review].filter(Boolean).join(" · ");
+    return `<div class="t1-record"><time>${E(r.time||"—")}</time><div class="t1-record-info"><strong>${E(who)}</strong><small>${E(desc||"Sin detalle")}</small>${r.resource?`<small>${E(r.resource)}</small>`:""}</div><div class="t1-record-actions">${B("Editar","edit:A1:"+r.id,"small")}${s.series==="practice"?B("Borrar","deleteRecord:A1:"+r.id,"danger small"):""}</div></div>`;
+  };
+  return `<section class="t1-records"><div class="t1-record-title"><h3>Avistamientos guardados</h3><span>${all.length}</span></div>${all.length?all.slice(0,3).map(row).join(""):'<p class="t1-empty">Aún no hay registros. No significa ausencia de mariposas.</p>'}${all.length>3?`<details class="t1-more"><summary>${all.length===4?"Ver registro anterior":`Ver los ${all.length-3} registros anteriores`}</summary>${all.slice(3).map(row).join("")}</details>`:""}</section>`;
+}
 function A1() {
-  let s = S(),
-    m = s.modules.A1,
-    q = summary(s);
-  return `<h2>A1 · Adultos en T1</h2>${clockCard(s, "A1")}${note("Un observador cuenta; el registrador permanece unos 5 m detrás. Banda: 2.5 m a cada lado, 5 m al frente, hasta 5 m de altura. Una fila por avistamiento aceptado; si reconoces al mismo individuo, no lo repitas. Los de fuera de banda van a incidentales.")}<div class="card"><div class="stats"><div class="stat"><div class="big">${q.adult}</div><small>Dp confirmados en campo</small></div><div class="stat"><div class="big">${q.pending}</div><small>D? pendientes</small></div><div class="stat"><div class="big">${m.distance || "—"}</div><small>Metros efectivos</small></div></div><p><small>Índices provisionales, no tamaño poblacional: ${q.adultKm == null ? "—" : fmt(q.adultKm)} Dp/km y ${q.adultHour == null ? "—" : fmt(q.adultHour)} Dp/h. Los recorridos parciales se analizan aparte.</small></p>${B("＋ Añadir avistamiento", "add:A1", "primary")}${rows("A1")}</div>${moduleForm(
+  let s = S(),m=s.modules.A1,q=summary(s);
+  return `<div class="transect-dashboard">
+    <div class="t1-heading"><div><h2>Transecto</h2><p>A1 · 550 m de referencia</p></div>${B("Gemelo digital","map","t1-map small")}</div>
+    ${transectClock(s)}
+    <div class="t1-stats" aria-label="Resumen de avistamientos">
+      <div><b>${q.adult??"—"}</b><span>Confirmadas</span></div>
+      <div><b>${q.pending??"—"}</b><span>Por identificar</span></div>
+      <div><b>${E(m.distance||"—")}${m.distance?"<small> m</small>":""}</b><span>Distancia real</span></div>
+    </div>
+    ${B("＋ Registrar avistamiento","add:A1","primary t1-add")}
+    ${transectRecords(s)}
+    <details class="t1-protocol"><summary>Protocolo e índices</summary>
+    <p>Un observador cuenta; el registrador permanece unos 5 m detrás. Banda: 2.5 m a cada lado, 5 m al frente, hasta 5 m de altura. Una fila por avistamiento aceptado; si reconoces al mismo individuo, no lo repitas. Los de fuera de banda van a incidentales.</p>
+    <p>Índices provisionales, no tamaño poblacional: ${q.adultKm==null?"—":fmt(q.adultKm)} Dp/km y ${q.adultHour==null?"—":fmt(q.adultHour)} Dp/h. Los recorridos parciales se analizan aparte.</p>
+    <p class="t1-folio">Folio: ${E(s.id)}</p></details>
+    </div>${moduleForm(
     "A1",
     g(
       f("start", "Inicio T1", m.start, "time"),
@@ -7735,6 +7840,14 @@ function clockAction(k, action) {
 function updateTimers() {
   let s = S();
   if (!s) return;
+  const t1bar=document.querySelector("[data-t1-progress]");
+  if(t1bar){
+    const ms=durationMs(s.modules.A1.timer),seconds=Math.floor(ms/1000);
+    t1bar.setAttribute("aria-valuenow",String(Math.min(2100,seconds)));
+    t1bar.firstElementChild.style.width=Math.min(100,ms/2100000*100)+"%";
+    const over=document.querySelector("[data-t1-over]");
+    if(over){over.hidden=ms<2100000;over.textContent=ms>2100000?"Referencia superada. Conserva el tiempo real.":"Tiempo de referencia cumplido.";}
+  }
   for (let el of document.querySelectorAll("[data-timer]")) {
     let t = s.modules[el.dataset.timer]?.timer;
     if (!t?.started) {
@@ -8487,9 +8600,8 @@ function sessionView() {
     "/" +
     subset.length +
     ' módulos</span><span id="saveState"></span></div>' +
-    '<div class="folio field-id">' +
-    E(s.id) +
-    "</div>" + B("Gemelo digital","map","small twinOpen") +
+    (tab === "A1" ? "" : '<div class="folio field-id">' + E(s.id) +
+    "</div>" + B("Gemelo digital","map","small twinOpen")) +
     (["P1", "P2"].includes(tab)
       ? '<div class="point-switch">' +
         B("Jardín · P1", "tab:P1", tab === "P1" ? "primary" : "") +
@@ -8805,7 +8917,7 @@ async function prepareOffline() {
     await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
     await navigator.serviceWorker.ready;
     const verify = async () => {
-      const key = "ceca-monarca-pages-beta-3.6.1-contadores:" + new URL("./", location.href).pathname;
+      const key = "ceca-monarca-pages-beta-3.7-panel:" + new URL("./", location.href).pathname;
       const found = await caches.match(new URL("./cuaderno.html", location.href).href, { cacheName: key });
       info.classList.toggle("ready", !!found);
       info.textContent = found
