@@ -3842,7 +3842,7 @@ body:has(.op-sheet)>header{display:none}
 </div>
 <button type="button" id="topHome" aria-label="Inicio" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg> Inicio</button>
 </div>
-<div class="fund-credit">Con el apoyo del Fondo para la Mariposa Monarca · Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 3.6</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
+<div class="fund-credit">Con el apoyo del Fondo para la Mariposa Monarca · Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 3.6.1</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
 </header>
 <section role="alert" id="storageAlert" hidden><span></span><div class="actions"><button id="recover">Rescatar copia ZIP</button><button id="refresh">Recargar</button></div><p id="emergencyStatus"></p></section>
 <main class="shell" id="app"><div class="card"><h2>Abriendo cuaderno…</h2><p>Verificando los datos de este equipo.</p><noscript>Activa JavaScript para registrar datos.</noscript></div></main>
@@ -3899,7 +3899,7 @@ const empty = () => ({
 });
 // One atomic transaction for the selected session, new audit entries and new photo originals.
 // A revision check inside the write transaction protects against other tabs, even without BroadcastChannel.
-const APP_VERSION = "3.6",
+const APP_VERSION = "3.6.1",
   DICT_VERSION = "1.0",
   DB_NAME = "CECA_Monarca_Cuaderno";
 let db,
@@ -5402,7 +5402,7 @@ function adultEntry(s,k,r){
     return `<label><input type="${multi?"checkbox":"radio"}" name="${name}" value="${E(v)}" ${checked?"checked":""}><span>${art}<strong>${label}</strong>${multi?"<small></small>":""}</span></label>`;
   }).join("")}</div></fieldset>`;
   const counts=adultSexes.map(([n,code,label])=>{
-    let value=point&&r.id?legacy?0:num(r[n]):r.id?(r.sex===code?1:0):(code==="?"?1:0);
+    let value=point&&r.id?legacy?0:num(r[n]):r.id?(r.sex===code?1:0):0;
     return `<div class="adult-sex-row"><label for="${n}">${label}</label><button type="button" data-sex="${n}" data-delta="-1" aria-label="Restar ${label}">−</button><input name="${n}" id="${n}" value="${value}" type="number" readonly min="0" max="21" aria-label="Cantidad · ${label}"><button type="button" data-sex="${n}" data-delta="1" aria-label="Sumar ${label}">+</button></div>`;
   }).join("");
   const location=point?(k==="P1"?"P1 · Jardín de polinizadores":"P2 · Bosque mesófilo"):"Transecto · Adultas";
@@ -5411,7 +5411,7 @@ function adultEntry(s,k,r){
     ${!point?pictures("segment","¿Dónde la viste?",["Pasto","Ribera","Bosque","Jardines","Huertos"].map((v,i)=>[v,v,34+i*179])):""}
     ${pictures("taxon","Identificación",[["Dp","Monarca"],["D?","Incierta"],...(point&&r.taxon==="other"?[["other","Otro visitante"]]:[])])}
     ${point&&r.taxon==="other"?f("taxonDetail","Detalle del visitante",r.taxonDetail):""}
-    <div class="adult-count-title"><label>¿Cuántas viste juntas?</label><output id="adultTotal" aria-live="polite">1</output></div>
+    <div class="adult-count-title"><label>¿Cuántas viste juntas?</label><output id="adultTotal" aria-live="polite">0</output></div>
     ${legacy?'<p class="note">Registro anterior sin cantidad ni sexo. Introduce únicamente lo que puedas comprobar; conserva el registro original si no tienes ese dato.</p>':""}
     <div class="adult-sex-counts">${counts}</div>
     <p class="adult-hint" id="adultGroup"></p>
@@ -8805,7 +8805,7 @@ async function prepareOffline() {
     await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
     await navigator.serviceWorker.ready;
     const verify = async () => {
-      const key = "ceca-monarca-pages-beta-3.6-adultas:" + new URL("./", location.href).pathname;
+      const key = "ceca-monarca-pages-beta-3.6.1-contadores:" + new URL("./", location.href).pathname;
       const found = await caches.match(new URL("./cuaderno.html", location.href).href, { cacheName: key });
       info.classList.toggle("ready", !!found);
       info.textContent = found
