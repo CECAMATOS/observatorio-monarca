@@ -4027,7 +4027,7 @@ body:not(:has(.op-sheet)) header .env #offlineStatus{color:#3a604c}
 #app .t1-heading button{font-size:11px}
 }
 @media(min-width:720px){
-#app .field-group:has(.launch-grid){display:inline-block;width:49%;vertical-align:top;margin-right:1%}
+#app .field-group:has(.launch-grid){display:block;width:100%;min-width:0;margin-right:0}
 #app .launch-tile{min-height:114px}
 #app .panel-field .plantgrid{grid-template-columns:repeat(5,1fr)}
 }
@@ -9667,7 +9667,7 @@ async function prepareOffline() {
     await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
     await navigator.serviceWorker.ready;
     const verify = async () => {
-      const key = "ceca-monarca-pages-beta-4.0-campo:" + new URL("./", location.href).pathname;
+      const key = "ceca-monarca-pages-beta-4.0-campo2:" + new URL("./", location.href).pathname;
       const found = await caches.match(new URL("./cuaderno.html", location.href).href, { cacheName: key });
       info.classList.toggle("ready", !!found);
       info.textContent = found
