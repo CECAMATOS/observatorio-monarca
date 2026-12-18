@@ -3807,6 +3807,29 @@ body:has(.op-sheet)>header{display:none}
 #modal #bothSexes[aria-pressed=true]{background:#06462f!important;color:white!important}
 #modal .tr-entry #trGroup:not(:empty){border-left:3px solid #b96113;padding:4px 8px}
 #modal:has(.tr-entry) #rowForm>.actions{grid-template-columns:1.5fr 1fr!important}
+</style><style>
+#modal .adult-context{background:#104b38;color:#fff;padding:11px 13px;border-radius:12px;display:grid;gap:3px;margin:9px 0}
+#modal .adult-context strong{color:white;font:700 16px system-ui}
+#modal .adult-context small{color:#d4e5d8;font:500 12px system-ui}
+#modal .adult-count-title{display:flex;align-items:center;justify-content:space-between;margin:10px 0 6px}
+#modal .adult-count-title label{font:bold 19px Georgia}
+#modal .adult-count-title output{font:bold 30px system-ui;color:#104b38}
+#modal .adult-sex-counts{display:grid;gap:4px}
+#modal .adult-sex-row{display:grid;grid-template-columns:minmax(0,1fr) 43px 40px 43px;align-items:center;gap:6px;background:#efefdf;border-radius:11px;padding:5px 8px}
+#modal .adult-sex-row label{font:650 15px system-ui}
+#modal .adult-sex-row input{font:700 21px system-ui;text-align:center;width:100%;min-width:0;min-height:43px;border:0;background:transparent;padding:0;appearance:textfield;color:#104b38}
+#modal .adult-sex-row input::-webkit-inner-spin-button{appearance:none}
+#modal .adult-sex-row button{font:700 22px system-ui;min-height:43px;min-width:43px;padding:0;background:#104b38!important;border:0;color:#fff!important;border-radius:9px}
+#modal .adult-sex-row button:disabled{opacity:.43}
+#modal .adult-hint{font:12px/1.3 system-ui;color:#476454;margin:4px 0}
+#modal .adult-hint:empty{display:none}
+#modal .adult-entry .tr-behavior i{max-height:87px;aspect-ratio:1.42!important}
+#modal .adult-entry .tr-behavior strong{font-size:13px;white-space:normal}
+#modal .adult-entry .tr-behavior label:last-child i{background-position-y:64.7%}
+#modal .adult-entry .adult-other-art{display:grid;place-items:center;width:100%;aspect-ratio:1.42;max-height:87px;background:#e6e9db;color:#53695a;font:bold 35px Georgia}
+#modal .adult-entry .tr-behavior label:nth-child(5) i{background-position-y:64.7%!important}
+#modal .adult-entry .tr-behavior label:nth-child(6) span{justify-content:space-between}
+#modal .adult-entry .tr-behavior fieldset>div{gap:5px}
 </style></head>
 <body>
 <header>
@@ -3819,7 +3842,7 @@ body:has(.op-sheet)>header{display:none}
 </div>
 <button type="button" id="topHome" aria-label="Inicio" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg> Inicio</button>
 </div>
-<div class="fund-credit">Con el apoyo del Fondo para la Mariposa Monarca · Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 3.4</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
+<div class="fund-credit">Con el apoyo del Fondo para la Mariposa Monarca · Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 3.6</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
 </header>
 <section role="alert" id="storageAlert" hidden><span></span><div class="actions"><button id="recover">Rescatar copia ZIP</button><button id="refresh">Recargar</button></div><p id="emergencyStatus"></p></section>
 <main class="shell" id="app"><div class="card"><h2>Abriendo cuaderno…</h2><p>Verificando los datos de este equipo.</p><noscript>Activa JavaScript para registrar datos.</noscript></div></main>
@@ -3876,7 +3899,7 @@ const empty = () => ({
 });
 // One atomic transaction for the selected session, new audit entries and new photo originals.
 // A revision check inside the write transaction protects against other tabs, even without BroadcastChannel.
-const APP_VERSION = "3.4",
+const APP_VERSION = "3.6",
   DICT_VERSION = "1.0",
   DB_NAME = "CECA_Monarca_Cuaderno";
 let db,
@@ -5365,122 +5388,86 @@ function fieldIcon(k) {
   return `<svg viewBox="0 0 56 48" aria-hidden="true" width="56" height="48" fill="none" stroke-width="1.6">${shapes[k] || shapes.Q}</svg>`;
 }
 const conductLabels = { V: "Vuelo", R: "Reposo", N: "Néctar floral", O: "Oviposición", C: "Cópula" };
-function transectEntry(s,r){
-  const pictures=(name,caption,items)=>`<fieldset class="tr-${name}"><legend>${caption}</legend>
-    <div style="--columns:${items.length}">${items.map(([v,label,x])=>{
-      const multi=name==="behavior", checked=multi?r.behavior?.includes(v):v===(r[name]||(name==="segment"?s.lastSegment:name==="possibleDuplicate"?"no":""));
-      const art=x===undefined?"":multi?fieldArt(x,v==="V"?1028:989,160,v==="V"?113:154):fieldArt(x,392,160,155);
-      return `<label><input type="${multi?"checkbox":"radio"}" name="${name}" value="${E(v)}" ${checked?"checked":""}><span>${art}<strong>${label}</strong>${multi?"<small></small>":""}</span></label>`;
-    }).join("")}</div></fieldset>`;
-  return `<div class="tr-entry">
-    ${rowTime(s,"A1",r)}
-    ${r.id||r.batchId?"":`<div class="tr-counter"><label for="trN">¿Cuántas viste juntas?</label>
-      <button type="button" aria-label="Restar una" data-add="-1">−</button>
-      <input type="number" inputmode="numeric" id="trN" name="sightingCount" min="1" max="21" required value="1">
-      <button type="button" aria-label="Sumar una" data-add="1">+</button></div>
-      <div id="trGroup" role="status"></div>`}
-    ${r.batchId&&!r.id?`<p>Segmento · ${E(r.segment)}</p><input type="hidden" name="segment" value="${E(r.segment)}">`:pictures("segment","¿Dónde la viste?",["Pasto","Ribera","Bosque","Jardines","Huertos"].map((v,i)=>[v,v,34+i*179]))}
-    ${pictures("taxon","Identificación",[["Dp","Monarca"],["D?","Incierta"]])}
-    ${pictures("sex","Sexo visible",[["H","♀ Hembra"],["M","♂ Macho"],["?","Sin determinar"]])}
+
+function adultModule(k){return ["A1","P1","P2"].includes(k)}
+function fixedPoint(k){return k==="P1"||k==="P2"}
+const adultSexes=[["femaleCount","H","♀ Hembra"],["maleCount","M","♂ Macho"],["unknownCount","?","Sin determinar"]];
+const adultConduct={...conductLabels,Q:"Otra / incierta"};
+function adultEntry(s,k,r){
+  const point=fixedPoint(k), legacy=point&&r.id&&!Object.hasOwn(r,"sightingCount");
+  const acts=Array.isArray(r.behavior)?r.behavior:[];
+  const pictures=(name,caption,items)=>`<fieldset class="tr-${name}"><legend>${caption}</legend><div style="--columns:${name==="behavior"?3:items.length}">${items.map(([v,label,x])=>{
+    const multi=name==="behavior", checked=multi?acts.includes(v):v===(r[name]||(name==="segment"?s.lastSegment:name==="possibleDuplicate"?"no":""));
+    const art=x===undefined?(multi?'<div class="adult-other-art">?</div>':""):multi?fieldArt(x,v==="V"?1028:989,160,v==="V"?113:154):fieldArt(x,392,160,155);
+    return `<label><input type="${multi?"checkbox":"radio"}" name="${name}" value="${E(v)}" ${checked?"checked":""}><span>${art}<strong>${label}</strong>${multi?"<small></small>":""}</span></label>`;
+  }).join("")}</div></fieldset>`;
+  const counts=adultSexes.map(([n,code,label])=>{
+    let value=point&&r.id?legacy?0:num(r[n]):r.id?(r.sex===code?1:0):(code==="?"?1:0);
+    return `<div class="adult-sex-row"><label for="${n}">${label}</label><button type="button" data-sex="${n}" data-delta="-1" aria-label="Restar ${label}">−</button><input name="${n}" id="${n}" value="${value}" type="number" readonly min="0" max="21" aria-label="Cantidad · ${label}"><button type="button" data-sex="${n}" data-delta="1" aria-label="Sumar ${label}">+</button></div>`;
+  }).join("");
+  const location=point?(k==="P1"?"P1 · Jardín de polinizadores":"P2 · Bosque mesófilo"):"Transecto · Adultas";
+  return `<div class="tr-entry adult-entry"><div class="adult-context"><small>${point?"Punto fijo · 10 minutos":"Método · Transecto"}</small><strong>${location}</strong>${point&&s.config[k.toLowerCase()]?`<small>${E(s.config[k.toLowerCase()])}</small>`:""}</div>
+    ${rowTime(s,k,r)}
+    ${!point?pictures("segment","¿Dónde la viste?",["Pasto","Ribera","Bosque","Jardines","Huertos"].map((v,i)=>[v,v,34+i*179])):""}
+    ${pictures("taxon","Identificación",[["Dp","Monarca"],["D?","Incierta"],...(point&&r.taxon==="other"?[["other","Otro visitante"]]:[])])}
+    ${point&&r.taxon==="other"?f("taxonDetail","Detalle del visitante",r.taxonDetail):""}
+    <div class="adult-count-title"><label>¿Cuántas viste juntas?</label><output id="adultTotal" aria-live="polite">1</output></div>
+    ${legacy?'<p class="note">Registro anterior sin cantidad ni sexo. Introduce únicamente lo que puedas comprobar; conserva el registro original si no tienes ese dato.</p>':""}
+    <div class="adult-sex-counts">${counts}</div>
+    <p class="adult-hint" id="adultGroup"></p>
     <input type="hidden" name="firstBehavior" value="${E(r.firstBehavior||"")}">
-    ${pictures("behavior","¿Qué hacía?",[["V","Vuelo",34],["R","Reposo",213],["N","Néctar",392],["O","Oviposición",570],["C","Cópula",748]])}
+    ${pictures("behavior","¿Qué hacían?",[["V","Vuelo",34],["R","Reposo",213],["N","Néctar",392],["O","Oviposición",570],["C","Cópula",748],["Q","Otra / incierta"]])}
     <div id="firstStatus" role="status"></div>
-    <p class="note warn" id="conductConflict" hidden>Revisa el sexo y la conducta. La oviposición es incompatible con macho.</p>
-    <div id="resourceWrap">${f("resource","Planta o recurso · ID o nombre",r.resource)}</div>
-    ${pictures("possibleDuplicate","¿Ya la habías registrado?",[["no","Sin indicios"],["yes","Tal vez"],["confirmed","Sí"]])}
+    <p class="note warn" id="conductConflict" hidden>Separa la observación de oviposición de los machos.</p>
+    <div id="resourceWrap">${f("resource","Planta o recurso observado · ID o nombre",r.resource)}</div>
+    <div id="behaviorDetailWrap">${f("behaviorDetail","Detalle de la conducta",r.behaviorDetail||(legacy?r.behaviorText:""),"textarea")}</div>
+    ${pictures("possibleDuplicate","¿Ya las habías registrado?",[["no","Sin indicios"],["yes","Tal vez"],["confirmed","Sí"]])}
+    ${point?'<p class="adult-hint">Una repetición sigue siendo presencia simultánea en el punto; no se suma al transecto.</p>':""}
     </div>`;
 }
-function setupPair(form,update){
-  const n=form.elements.sightingCount;
-  if(!n)return;
-  const primary=form.querySelector(".tr-sex"), legend=primary.querySelector("legend");
-  primary.insertAdjacentHTML("afterend",`<fieldset class="tr-sex" id="mate" hidden>
-    <legend>Mariposa 2</legend><div style="--columns:3">
-    <label><input type="radio" name="mateSex" value="H"><span><strong>♀ Hembra</strong></span></label>
-    <label><input type="radio" name="mateSex" value="M"><span><strong>♂ Macho</strong></span></label>
-    <label><input type="radio" name="mateSex" value="?"><span><strong>Sin determinar</strong></span></label>
-    </div></fieldset>`);
-  primary.insertAdjacentHTML("beforebegin",`<section id="couple" hidden>
-    <label><input type="checkbox" id="separatePair">Registrar por separado</label>
-    <button type="button" id="bothSexes">♀ Hembra + ♂ Macho</button>
-    </section>`);
-  const panel=form.querySelector("#couple"),second=form.querySelector("#mate"),both=form.querySelector("#bothSexes"),separate=form.querySelector("#separatePair");
-  both.onclick=()=>{
-    form.elements.sex.value="H";
-    form.elements.mateSex.value="M";
-    form.dispatchEvent(new Event("change",{bubbles:true}));
-  };
-  function refresh(){
-    form.querySelector("#rowErr").textContent="";
-    const acts=data(form).behavior||[];
-    const together=+n.value===2&&acts.includes("C");
-    const eligible=together&&acts.length===1;
-    panel.hidden=!eligible;
-    const active=eligible&&!separate.checked;
-    second.hidden=both.hidden=!active;
-    second.disabled=!active;
-    for(const input of second.querySelectorAll("input"))input.disabled=!active;
-    legend.textContent=active?"Mariposa 1":"Sexo visible";
-    form.querySelector(".tr-possibleDuplicate legend").textContent=active?"¿Ya habías registrado a la pareja?":"¿Ya la habías registrado?";
-    both.setAttribute("aria-pressed",String(active&&form.elements.sex.value==="H"&&form.elements.mateSex.value==="M"));
-    if(!eligible){form.elements.mateSex.value="";separate.checked=false}
-    update();
-    if(active){
-      form.querySelector("#trGroup").textContent="Una cópula · dos fichas vinculadas. Si no distingues el sexo, elige Sin determinar.";
-      form.querySelector("button[type=submit]").textContent="Guardar pareja · 2 mariposas";
-    }else if(together&&acts.length>1){
-      form.querySelector("#trGroup").textContent="Hay más conductas. Registra cada mariposa por separado para indicar qué hizo cada una.";
-    }
-  }
-  form.addEventListener("change",refresh);
-  n.oninput=refresh;
-  for(const b of form.querySelectorAll("[data-add]"))b.addEventListener("click",refresh);
-  refresh();
-}
-function bindTransect(form,id,group){
-  const title=modal.querySelector("h2"), auto=form.querySelector(".capturedtime");
-  title.innerHTML=`<span>Transecto · Adultas</span>${id?"Editar avistamiento":"Nuevo avistamiento"}`;
-  if(auto){
-    const clock=document.createElement("time");
-    clock.textContent=form.elements.time.value+" h";
-    clock.title="Hora del avistamiento";
-    title.prepend(clock);
-    auto.hidden=true;
-  }
+function adultCounts(a){return adultSexes.map(([n,code])=>({n,code,count:Number(a[n])}));}
+function bindAdult(form,k,id){
+  const title=modal.querySelector("h2");
+  title.textContent=id?"Editar avistamiento":"Nuevo avistamiento";
   const photo=form.querySelector(".photo-details");
   photo.querySelector("summary").textContent="Fotos y notas";
   photo.insertAdjacentHTML("afterend",`<details class="tr-guide"><summary>Guía de identificación</summary>${guide()}</details>`);
-  const n=form.elements.sightingCount, submit=form.querySelector('button[type=submit]');
-  function update(){
-    const count=group?.total||Number(n?.value)||1;
-    const index=group?.index||1;
-    submit.textContent=id?"Guardar cambios":count>1?"Guardar individuo "+index+" de "+count:"Guardar avistamiento";
-    if(n){
-      form.querySelector("#trGroup").textContent=count>1?"Una ficha por individuo. Se conservan la hora y el segmento.":"";
-      for(const b of form.querySelectorAll("[data-add]"))b.disabled=b.dataset.add==="1"?count>=21:count<=1;
-    }
+  const max=k==="A1"&&id?1:21;
+  const first=form.elements.firstBehavior, submit=form.querySelector('button[type=submit]');
+  const checks=[...form.querySelectorAll("[name=behavior]")];
+  function refresh(){
+    const a=data(form),counts=adultCounts(a),total=counts.reduce((n,x)=>n+x.count,0),chosen=checks.filter(x=>x.checked).map(x=>x.value);
+    form.querySelector("#adultTotal").textContent=total;
+    form.querySelector("#adultGroup").textContent=total>1?"Registra juntas solo mariposas de igual identificación y conductas compartidas. Si son distintas, haz otro avistamiento.":"";
+    for(const b of form.querySelectorAll("[data-sex]")) b.disabled=b.dataset.delta==="1"?total>=max:Number(a[b.dataset.sex])<=0;
+    if(!chosen.includes(first.value))first.value=chosen[0]||"";
+    for(const c of checks){const mark=c.closest("label").querySelector("small");mark.classList.toggle("first",c.value===first.value);mark.textContent=c.value===first.value?"1":"";}
+    form.querySelector("#firstStatus").textContent=first.value?"Primera conducta · "+adultConduct[first.value]+". Puedes marcar varias.":"Toca primero la conducta inicial. Puedes marcar varias.";
+    form.querySelector("#resourceWrap").hidden=!chosen.some(x=>["N","O","R"].includes(x))&&!form.elements.resource.value;
+    form.querySelector("#behaviorDetailWrap").hidden=!chosen.includes("Q")&&!form.elements.behaviorDetail.value;
+    form.querySelector("#conductConflict").hidden=!(Number(a.maleCount)>0&&chosen.includes("O"));
+    submit.textContent=id?"Guardar cambios":total>1?"Guardar avistamiento · "+total:"Guardar avistamiento";
+    submit.disabled=total===0;
   }
-  if(n){
-    for(const b of form.querySelectorAll("[data-add]"))b.onclick=()=>{
-      n.value=Math.max(1,Math.min(21,(Number(n.value)||1)+Number(b.dataset.add)));
-      update();
-    };
-    n.oninput=update;
-  }
-  update();
-  setupPair(form,update);
+  for(const b of form.querySelectorAll("[data-sex]"))b.onclick=()=>{const input=form.elements[b.dataset.sex];input.value=Number(input.value)+Number(b.dataset.delta);refresh();};
+  for(const c of checks)c.addEventListener("change",()=>{if(c.checked&&!first.value)first.value=c.value;refresh();});
+  form.addEventListener("change",refresh);
+  refresh();
 }
-function pointBehavior(r) {
-  return `<div class="field full"><label>¿Qué estaba haciendo?</label><div class="conductgrid">${Object.entries(
-    conductLabels,
-  )
-    .map(
-      ([k, l]) =>
-        `<button type="button" class="conducttile" data-point-beh="${k}" aria-pressed="false">${fieldIcon(k)}<strong>${l}</strong></button>`,
-    )
-    .join(
-      "",
-    )}<button type="button" class="conducttile" data-point-beh="Q" aria-pressed="false">${fieldIcon("Q")}<strong>Otra / incierta</strong></button></div>${f("behaviorText", "Conducta / recurso observado", r.behaviorText, "textarea", [], "Puedes añadir detalles o registrar agua, fruta u otro recurso; no son néctar floral.", true)}</div>`;
+function applyPointSighting(s,k,r,previous){
+  // The point sample is linked to the observation, never to T1's individual count.
+  const m=s.modules[k],old=clone(m),samples=(m.samples||[]).filter(x=>!x.rowId||(x.rowId!==r?.id&&x.rowId!==previous?.id));
+  // New confirmed adult groups are simultaneous observations, even when re-sighted.
+  if(r?.taxon==="Dp"&&int(r.sightingCount)&&num(r.sightingCount)>0)
+    samples.push({id:uid(),rowId:r.id,time:r.time,count:num(r.sightingCount),captured_at:now(),source:"sighting"});
+  const changed=JSON.stringify(m.samples||[])!==JSON.stringify(samples);
+  const detection=!!r&&["Dp","D?"].includes(r.taxon);
+  if(changed||(detection&&m.zero==="yes")){
+    if(changed){m.samples=samples;m.max=samples.length?String(Math.max(...samples.map(x=>x.count))):"";}
+    if(m.status==="C")m.status="P";
+    if(detection)m.zero="no";
+    audit(s,"point_samples",k,old,m,"Actualización de instante vinculado al avistamiento",s.recorder);
+  }
 }
 function rowTime(s, k, r) {
   if (
@@ -5755,17 +5742,7 @@ function rowFields(k, r) {
       )}<label class="unknown"><input type="radio" name="${name}" value="" ${v === "" ? "checked" : ""}><span class="phaseicon">❔</span><strong>Sin dato</strong></label></div></div>`;
   }
 
-  if (k === "A1") return transectEntry(s,r);
-  if (k === "P1" || k === "P2")
-    return `${rowTime(s, k, r)}${g(
-      f("taxon", "Taxón / certeza", r.taxon, "select", [
-        ["Dp", "Dp · Monarca identificada"],
-        ["D?", "D? · Identificación pendiente"],
-        ["other", "Otro visitante (describir)"],
-      ]),
-      f("taxonDetail", "Detalle de taxón / certeza", r.taxonDetail),
-      f("resource", "Planta / recurso", r.resource),
-    )}${pointBehavior(r)}`;
+  if (adultModule(k)) return adultEntry(s,k,r);
   return g(
     f("time", "Hora", r.time, "time"),
     f("place", "Lugar / referencia", r.place),
@@ -5839,18 +5816,16 @@ function rowErrors(k, a, r) {
       if (a.management && a.management !== "No se conoce manejo" && !a.managementDate)
         errs.push("Registra fecha del manejo.");
     }
-  } else if (k === "A1") {
-    if (!a.time || !a.segment || !a.taxon || !a.sex || !a.behavior?.length || !a.possibleDuplicate)
-      errs.push("Completa hora, segmento, taxón, sexo, conducta y duplicados.");
+  } else if (adultModule(k)) {
+    if (!a.time || (k==="A1"&&!a.segment) || !a.taxon || !a.behavior?.length || !a.possibleDuplicate)
+      errs.push("Completa hora, ubicación, identificación, conductas y posibles duplicados.");
     if (!a.firstBehavior || !a.behavior?.includes(a.firstBehavior))
-      errs.push("Selecciona la primera conducta entre las conductas registradas.");
-    if (a.behavior?.some((x) => ["N", "O"].includes(x)) && !a.resource?.trim())
-      errs.push("Indica la planta para néctar u oviposición.");
-  } else if (k === "P1" || k === "P2") {
-    if (!a.time || !a.taxon || !a.behaviorText) errs.push("Completa hora, taxón y comportamiento.");
-    if (a.taxon === "other" && !a.taxonDetail) errs.push("Describe otro visitante.");
-    if (/Néctar floral|Oviposición/i.test(a.behaviorText || "") && !a.resource?.trim())
-      errs.push("Identifica la planta donde se observó la alimentación floral u oviposición.");
+      errs.push("Selecciona la primera conducta.");
+    if (a.behavior?.some(x=>["N","O"].includes(x)) && !a.resource?.trim())
+      errs.push("Indica la planta para néctar u oviposición (o sin identificar).");
+    if (a.taxon==="other"&&!a.taxonDetail) errs.push("Describe el visitante.");
+    if (a.behavior?.includes("O")&&Number(a.maleCount)>0)
+      errs.push("Registra la oviposición por separado de los machos.");
   } else if (!a.time || !a.place || !a.taxon || !a.stage || !a.certainty || !a.behaviorText)
     errs.push("Completa hora, sitio, taxón, etapa, certeza y observación.");
   const conflict = observationConflict(k, a);
@@ -6033,50 +6008,7 @@ function openRow(k, id, plantId, groupCtx = null) {
       }
     }
   }
-  if (k === "A1") {
-    bindTransect(form,id,groupCtx);
-    let first = form.elements.firstBehavior;
-    form.addEventListener("change", () => {
-      document.getElementById("conductConflict").hidden = !conflictingA1(data(form));
-    });
-    function updateConduct() {
-      let checks = [...form.querySelectorAll("[name=behavior]")],
-        chosen = checks.filter((x) => x.checked).map((x) => x.value);
-      if (!chosen.includes(first.value)) first.value = chosen[0] || "";
-      for (let el of checks) {
-        let tag = el.closest("label").querySelector("small");
-        tag.classList.toggle("first",el.value===first.value);
-        tag.textContent=el.value===first.value?"1":"";
-      }
-      document.getElementById("firstStatus").textContent = first.value
-        ? "Primera conducta · " + conductLabels[first.value] + (chosen.includes("C")?" · Una ficha por individuo.":" · Puedes marcar más.")
-        : "Toca primero la conducta inicial. Puedes marcar varias.";
-      let rw = document.getElementById("resourceWrap");
-      rw.hidden = !chosen.some((x) => x === "N" || x === "O") && !form.elements.resource.value;
-    }
-    for (let el of form.querySelectorAll("[name=behavior]"))
-      el.addEventListener("change", () => {
-        if (el.checked && !first.value) first.value = el.value;
-        updateConduct();
-      });
-    updateConduct();
-  }
-  if (k === "P1" || k === "P2") {
-    let chosen = [];
-    for (let el of form.querySelectorAll("[data-point-beh]"))
-      el.addEventListener("click", () => {
-        let code = el.dataset.pointBeh;
-        if (code === "Q") {
-          form.elements.behaviorText.focus();
-          return;
-        }
-        if (chosen.includes(code)) return;
-        chosen.push(code);
-        el.setAttribute("aria-pressed", "true");
-        let field = form.elements.behaviorText;
-        field.value = [field.value, conductLabels[code]].filter(Boolean).join("; ");
-      });
-  }
+  if(adultModule(k)) bindAdult(form,k,id);
   if (k === "F1") {
     let activeFields = [
       "buds",
@@ -6214,6 +6146,7 @@ function openRow(k, id, plantId, groupCtx = null) {
       form.dataset.saving="yes";
       audit(s, k, id, original, null, reason, actor);
       s[k] = s[k].filter((x) => x.id !== id);
+      if(fixedPoint(k))applyPointSighting(s,k,null,original);
       if (draftKey && s.fieldDrafts) delete s.fieldDrafts[draftKey];
       invalidate(s);
       if(!(await save()))return;
@@ -6241,24 +6174,26 @@ function openRow(k, id, plantId, groupCtx = null) {
       for (let n of ["buds", "flowers", "fruit", "visitor", "behaviorText", "management", "managementDate"])
         a[n] = "";
     }
-    const pair=k==="A1"&&!id&&!groupCtx&&Number(a.sightingCount)===2&&a.behavior?.length===1&&a.behavior[0]==="C"&&!form.querySelector("#separatePair").checked;
-    const mateSex=a.mateSex;
-    delete a.mateSex;
-    let errs = rowErrors(k, a, r);
-    if(pair&&(!mateSex||!a.sex))errs.push("Elige el sexo de cada mariposa o marca Sin determinar.");
-    if (a.time) {
-      let [lo, hi] = bounds(s, k, true);
-      if (!inRange(a.time, lo, hi)) errs.push("La hora debe estar dentro del intervalo registrado.");
+    let groupTotal=1,individualSexes=[],errs=[];
+    if(adultModule(k)){
+      const counts=adultCounts(a);
+      groupTotal=counts.reduce((n,x)=>n+x.count,0);
+      if(counts.some(x=>!Number.isInteger(x.count)||x.count<0)||groupTotal<1||groupTotal>(k==="A1"&&id?1:21))
+        errs.push("Selecciona cantidades válidas de individuos.");
+      else individualSexes=counts.flatMap(x=>Array(x.count).fill(x.code));
+      a.sex=individualSexes.every(x=>x===individualSexes[0])?individualSexes[0]:"mixed";
+      if(fixedPoint(k)){
+        a.sightingCount=groupTotal;
+        a.behaviorText=[...(a.behavior||[]).map(x=>adultConduct[x]),a.behaviorDetail].filter(Boolean).join("; ");
+      }
+      if(k==="A1"&&individualSexes.length)a.sex=individualSexes[0];
     }
-    let groupTotal = k === "A1" && !id && !groupCtx ? Number(a.sightingCount || 1) : 1;
-    if (
-      k === "A1" &&
-      !id &&
-      !groupCtx &&
-      (!Number.isInteger(groupTotal) || groupTotal < 1 || groupTotal > 21)
-    )
-      errs.push("Selecciona una cantidad de individuos válida.");
-    delete a.sightingCount;
+    errs.push(...rowErrors(k,a,r));
+    if(a.time){
+      let [lo,hi]=bounds(s,k,true);
+      if(!inRange(a.time,lo,hi))errs.push("La hora debe estar dentro del intervalo registrado.");
+    }
+    if(k==="A1")for(const [n] of adultSexes)delete a[n];
     let reason = a.correctionReason,
       actor = a.actor;
     delete a.correctionReason;
@@ -6282,7 +6217,7 @@ function openRow(k, id, plantId, groupCtx = null) {
     if (k === "A1") {
       s.lastSegment = rr.segment;
       delete rr.duplicateDecision;
-      if (!id && !groupCtx && groupTotal > 1) {
+      if (!id && groupTotal > 1) {
         rr.batchId = uid();
         rr.batchSize = groupTotal;
         rr.batchIndex = 1;
@@ -6318,12 +6253,15 @@ function openRow(k, id, plantId, groupCtx = null) {
     } else {
       audit(s, k, rr.id, null, rr, "Captura inicial", s.recorder);
       s[k].push(rr);
-      if(pair){
-        const mate={...clone(rr),id:uid(),batchIndex:2,sex:mateSex,photos:[],photo:""};
-        audit(s,k,mate.id,null,mate,"Segunda mariposa de la pareja en cópula",s.recorder);
-        s[k].push(mate);
+      if(k==="A1"&&groupTotal>1){
+        for(let i=1;i<individualSexes.length;i++){
+          const member={...clone(rr),id:uid(),batchIndex:i+1,sex:individualSexes[i],photos:[],photo:""};
+          audit(s,k,member.id,null,member,"Individuo del avistamiento agrupado",s.recorder);
+          s[k].push(member);
+        }
       }
     }
+    if(fixedPoint(k))applyPointSighting(s,k,rr,original);
     if (draftKey && s.fieldDrafts) delete s.fieldDrafts[draftKey];
     invalidate(s);
     form.inert = true;
@@ -6333,17 +6271,7 @@ function openRow(k, id, plantId, groupCtx = null) {
     modal.close();
     modal.oncancel = null;
     render();
-    toast((pair?"Pareja guardada · 2 mariposas":"Registro guardado") + (staged.length ? " · fotos vinculadas" : ""));
-    if (!pair && k === "A1" && !id && rr.batchId && rr.batchIndex < rr.batchSize) {
-      openRow("A1", undefined, undefined, {
-        batchId: rr.batchId,
-        total: rr.batchSize,
-        index: rr.batchIndex + 1,
-        time: rr.time,
-        segment: rr.segment,
-      });
-      return;
-    }
+    toast((adultModule(k)&&groupTotal>1?"Avistamiento guardado · "+groupTotal+" mariposas":"Registro guardado") + (staged.length ? " · fotos vinculadas" : ""));
     if (next) {
       let list = skipReserve(s, k);
       if (
@@ -6777,6 +6705,7 @@ const rowKeys = {
     "sex",
     "behavior",
     "firstBehavior",
+    "behaviorDetail",
     "resource",
     "possibleDuplicate",
     "duplicateDecision",
@@ -6786,8 +6715,8 @@ const rowKeys = {
     "photo",
     "note",
   ],
-  P1: ["time", "taxon", "taxonDetail", "behaviorText", "resource", "photo", "note"],
-  P2: ["time", "taxon", "taxonDetail", "behaviorText", "resource", "photo", "note"],
+  P1: ["time", "taxon", "taxonDetail", "sightingCount", "femaleCount", "maleCount", "unknownCount", "sex", "behavior", "firstBehavior", "behaviorDetail", "behaviorText", "resource", "possibleDuplicate", "photo", "note"],
+  P2: ["time", "taxon", "taxonDetail", "sightingCount", "femaleCount", "maleCount", "unknownCount", "sex", "behavior", "firstBehavior", "behaviorDetail", "behaviorText", "resource", "possibleDuplicate", "photo", "note"],
   F1: [
     "plantId",
     "species",
@@ -7017,6 +6946,8 @@ function exportTables(sessions) {
     "time",
     "count",
     "captured_at",
+    "rowId",
+    "source",
   ]);
   table("M0_sessions", m0, [
     ...base,
@@ -7677,7 +7608,7 @@ function pointSamples(s, k) {
     t.split(":")[1],
     "select",
     Array.from({ length: 60 }, (_, i) => String(i).padStart(2, "0")),
-  )}${f("ptCount", "Monarcas juntas ahora", "", "select", numOptions(""))}</div><div class="actions">${B("Registrar instante", "pointcount:" + k, "primary")}</div></details><div class="actions">${B("Deshacer último", "undoPoint:" + k, "small")}</div>${
+  )}${f("ptCount", "Monarcas juntas ahora", "", "select", numOptions(""))}</div><div class="actions">${B("Registrar instante", "pointcount:" + k, "primary")}</div></details><div class="actions">${B("Deshacer último instante manual", "undoPoint:" + k, "small")}</div>${
     a.length
       ? `<div class="samplechart">${a
           .slice(-20)
@@ -7726,9 +7657,11 @@ function undoPoint(k) {
   let s = S(),
     m = s.modules[k];
   if (!m.samples?.length) return;
-  if (!confirm("¿Anular el último instante? Se conserva en la bitácora.")) return;
+  const manualIndex=m.samples.findLastIndex(x=>!x.rowId);
+  if(manualIndex<0){toast("Los instantes vinculados se corrigen desde el avistamiento.");return;}
+  if (!confirm("¿Anular el último instante manual? Se conserva en la bitácora.")) return;
   let old = clone(m);
-  m.samples.pop();
+  m.samples.splice(manualIndex,1);
   m.max = m.samples.length ? String(Math.max(...m.samples.map((x) => x.count))) : "";
   if (m.status === "C") m.status = "P";
   invalidate(s);
@@ -7909,7 +7842,7 @@ function pointConflicts(s, k, m) {
   return errs;
 }
 function observationConflict(k, r) {
-  if (k === "A1" && r.sex === "M" && r.behavior?.includes("O"))
+  if (adultModule(k) && (r.sex === "M"||num(r.maleCount)>0) && r.behavior?.includes("O"))
     return "La oviposición es incompatible con macho. Verifica el sexo y la conducta. Si falta evidencia, indica sexo incierto o conserva la observación en notas.";
   if (
     k === "F1" &&
@@ -7974,7 +7907,7 @@ function reserveStatus(s) {
 }
 function checkSavedRows(s) {
   const errors = [];
-  for (const k of ["A1", "F1"])
+  for (const k of ["A1", "P1", "P2", "F1"])
     for (const row of s[k]) {
       const err = observationConflict(k, row);
       if (err) errors.push(k + " · " + (row.plantId || row.time || "") + " · " + err);
@@ -8872,7 +8805,7 @@ async function prepareOffline() {
     await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
     await navigator.serviceWorker.ready;
     const verify = async () => {
-      const key = "ceca-monarca-pages-beta-3.4-transecto1:" + new URL("./", location.href).pathname;
+      const key = "ceca-monarca-pages-beta-3.6-adultas:" + new URL("./", location.href).pathname;
       const found = await caches.match(new URL("./cuaderno.html", location.href).href, { cacheName: key });
       info.classList.toggle("ready", !!found);
       info.textContent = found
