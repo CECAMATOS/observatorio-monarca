@@ -48,7 +48,7 @@
  load();
  let s=null,last=0,dialogType='',dismiss=null,drag=null,aim=null,msg='',toneColor='',until=0,prior=0,generation=read('legacy')||{number:1,patch:[]};
  const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
- const vertical=new Map();let stx=0,sty=0,joyX=0,joyY=0;
+ const vertical=new Map();let stx=0,sty=0,joyX=0,joyY=0,stickRadius=36;
  function clear(){keys.clear();vertical.clear();stick();drag=null;aim=null;$('rise').classList.remove('active');$('sink').classList.remove('active')}
  function close(){
   if(panel.open)panel.close();dialogType='';dismiss=null;last=performance.now();clear();
@@ -232,14 +232,15 @@
    if(!init)Scene.spin((e.clientX-stx)/219);
    stx=e.clientX;return
   }
-  const r=$('stick').getBoundingClientRect();
   if(init){
+    const r=$('stick').getBoundingClientRect();
+    stickRadius=Math.max(1,r.width*.34);
     const cx=r.x+r.width*.5,cy=r.y+r.height*.5;
     aim=Math.hypot(e.clientX-cx,e.clientY-cy)>r.width*.56;
     stx=aim?e.clientX:cx;sty=aim?e.clientY:cy;
     if(!aim)s.aim=null
   }
-  const dx=e.clientX-stx,dy=e.clientY-sty,m=Math.hypot(dx,dy),mag=Math.max(r.width*.34,m);
+  const dx=e.clientX-stx,dy=e.clientY-sty,m=Math.hypot(dx,dy),mag=Math.max(stickRadius,m);
   if(m>6){aim=false;s.aim=null;stick(dx/mag,dy/mag)}
   else stick()
  }
@@ -298,11 +299,42 @@
   if(e.code==='KeyM')map()
  });
  window.addEventListener('keyup',e=>keys.delete(e.code));
- document.addEventListener('visibilitychange',()=>{if(document.hidden){clear();if(s&&!panel.open)pause();suspend()}else last=performance.now()});
- window.addEventListener('blur',()=>{clear();if(s&&!panel.open)pause()});
+ // A transient focus change is common on touch devices. Only the player
+ // opens the pause sheet. Hidden pages suspend the clock independently.
+ let background=document.hidden,raf=null;
+ function schedule(){
+   if(raf===null&&!background&&!document.hidden)raf=requestAnimationFrame(frame)
+ }
+ function sleep(){
+   if(background)return;
+   background=true;
+   if(raf!==null)cancelAnimationFrame(raf);
+   raf=null;last=0;clear();suspend()
+ }
+ function wake(){
+   if(document.hidden)return;
+   if(background){
+     background=false;last=0;
+     if(s&&!panel.open&&!muted&&ctx)audio()
+   }
+   schedule()
+ }
+ document.addEventListener('visibilitychange',()=>document.hidden?sleep():wake());
+ window.addEventListener('pagehide',sleep);
+ window.addEventListener('pageshow',wake);
+ document.addEventListener('freeze',sleep);
+ document.addEventListener('resume',wake);
+ window.addEventListener('blur',()=>{keys.clear();if(document.hidden)sleep()});
+ window.addEventListener('focus',wake);
+ // Safari can interrupt the audio context while switching apps.
+ document.addEventListener('pointerdown',()=>{
+   if(ctx&&ctx.state!=='running'&&!muted&&s&&!panel.open&&!background)audio()
+ },{passive:true,capture:true});
  const down=(a,b)=>keys.has(a)||keys.has(b)?1:0;
  function frame(now){
-  const dt=Math.max(0,Math.min(.13,(now-last)*.001));last=now;
+  raf=null;
+  if(background||document.hidden)return;
+  const dt=last?Math.max(0,Math.min(.13,(now-last)*.001)):0;last=now;
   if(!panel.open&&!document.hidden){
     if(s){
      const input={ax:joyX+down('ArrowRight','KeyD')-down('ArrowLeft','KeyA'),ay:joyY+down('ArrowDown','KeyS')-down('ArrowUp','KeyW'),az:down('KeyE')-down('KeyQ')};
@@ -312,7 +344,7 @@
      if(!panel.open){Scene.render(s);soundtrack(s);if(s.t-prior>.064)ui()}
     }else if(loaded)Scene.menu(now*.001)
   }
-  requestAnimationFrame(frame)
+  schedule()
  }
- requestAnimationFrame(frame)
+ schedule()
 })();
