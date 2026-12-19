@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#104936">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Monarca CECA">
-<link rel="manifest" href="./manifest.webmanifest?v=bosque1">
+<link rel="manifest" href="./manifest.webmanifest?v=41">
 <link rel="apple-touch-icon" sizes="180x180" href="./monarca-180-bosque.png">
 <link rel="icon" type="image/png" href="./monarca-192-bosque.png">
 <style>
@@ -4207,6 +4207,161 @@ input:checked+span .sf-bars .on{background:#f6cc78}
 @media(max-width:360px){#app .tw-leg{gap:6px}#app .tw-leg strong{font-size:14px}.tw-leg .landscape{width:45px}#app .tw-nav button{font-size:13px}.tw-chips span{padding:5px}.tw-maphelp{font-size:11px}}
 
 
+</style>
+<style>
+
+/* Comparación de visitas */
+body:has(.evolving) header .identity,body:has(.evolving) header .fund-credit{display:none}
+body:has(.evolving) #app{max-width:760px;padding-top:6px}
+#app .twin-field .tw-nav{gap:4px;margin:6px 0 8px;padding:3px;border:1px solid #dce3d5;border-radius:14px;background:#fffef9}
+#app .twin-field .tw-nav button{padding:7px 2px;font-size:clamp(12px,3.4vw,14px);min-height:42px;white-space:normal}
+#app .twin-field .tw-nav button[aria-pressed=true]{color:#fff;background:#104936;border-color:#104936}
+#app .evolving .t1-heading{margin:0}
+#app .evolving .t1-heading p{margin:2px 0 3px;font-size:12px}
+#app .evolving .t1-heading h2{font-size:26px}
+#evView{--ink:#103d2e;--gold:#ffcb7d;--bark:#795126;--twig:#d7e0cf;--light:#fffef9;--mint:#e6edde;--ui:system-ui,-apple-system,sans-serif;position:relative;isolation:isolate;overflow-wrap:anywhere}
+#evView *{box-sizing:border-box;min-width:0}
+#evView .ev-defs{position:absolute;pointer-events:none;overflow:hidden}
+#app #evView h3{font-family:Georgia,serif;color:var(--ink);font-weight:700;font-size:20px;letter-spacing:-.42px}
+#app #evView p{font:500 13px/1.42 var(--ui);color:#435b4b}
+#app #evView small{color:#526c56;font:520 12px/1.3 var(--ui)}
+#app #evView button{border-color:#cad7c8;color:var(--ink);font-family:var(--ui);line-height:1.2}
+#app #evView button:focus-visible,#app #evView .ev-date label:focus-within{outline:3px solid #a35312;outline-offset:2px}
+#app #evView .ev-link{background:none;border:0;min-height:38px;padding:5px 6px;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#app #evView .ev-source{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:1px 6px 1px 11px;background:#e6eedf;color:#29543d;font-size:12px;border-radius:10px}
+#app #evView .ev-source.sample{background:#ffebca;color:#783c15}
+#app #evView .ev-source .ev-link{font-size:12px;color:inherit}
+#app #evView .ev-main{background:var(--pine);color:#fff;border:1px solid var(--pine);width:100%;padding:12px;margin:7px 0;font-size:15px;min-height:47px}
+#app #evView .ev-first,#app #evView .ev-intro{border:1px solid var(--twig);background:var(--light);border-radius:16px;padding:18px 14px;text-align:center;margin:10px 0}
+#app #evView .ev-intro .landscape{width:137px;height:110px;margin:0 auto 13px;border-radius:60% 60% 52% 45%;box-shadow:0 0 0 5px #eef1df}
+#app #evView .ev-intro h3{font-size:23px}
+#app #evView .ev-intro p,#app #evView .ev-first p{margin:10px auto;max-width:34em}
+#evView .ev-visits{margin:6px 0 8px}
+#app #evView .ev-date{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:7px}
+#app #evView .ev-date button{font:600 27px/1 Georgia,serif;min-height:44px;background:#fffef9;display:flex;align-items:center;justify-content:center;padding:0 0 4px;color:var(--ink)}
+#app #evView .ev-date label{display:flex;flex-flow:column;position:relative;align-items:center;justify-content:center;text-align:center;gap:1px;margin:0;padding:2px 0;cursor:pointer;border-radius:11px}
+#app #evView .ev-date label strong{font:700 21px/1.12 Georgia,serif;letter-spacing:-.2px;color:var(--ink)}
+#app #evView .ev-date select{position:absolute;inset:0;opacity:0;width:100%;height:100%;max-width:none;min-height:0;cursor:pointer}
+#evView .ev-range{padding:0 4px 1px}
+#app #evView .ev-range input{appearance:auto;-webkit-appearance:auto;display:block;background:none;box-shadow:none;border:0;margin:0;min-height:30px;height:30px;width:100%;padding:0!important;accent-color:var(--pine);cursor:pointer;touch-action:pan-y}
+#evView .ev-range>div{display:flex;justify-content:space-between;align-items:center;margin-top:-3px}
+#app #evView .ev-range small{font-size:11px}
+#app #evView .ev-ref{display:grid;align-items:center;gap:9px;grid-template-columns:auto minmax(0,1fr);font:600 13px/1.2 var(--ui);margin:6px 0;color:#435c48}
+#app #evView .ev-ref select{margin:0;min-height:41px;max-width:none;font-size:16px;padding:5px 8px;width:100%}
+#app #evView :is(.ev-layers,.ev-phases,.ev-filters){display:flex;justify-content:space-between;gap:3px;align-items:stretch}
+#app #evView :is(.ev-layers,.ev-phases,.ev-filters) button{padding:6px 2px;min-height:42px;flex:auto;font-size:clamp(12px,3.25vw,14px);font-weight:670;margin:0;background:#fffefa;border-color:var(--twig);border-radius:10px}
+#app #evView :is(.ev-layers,.ev-phases,.ev-filters) button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+#app #evView .ev-phases{gap:0;margin:1px 0}
+#app #evView .ev-phases button{background:none;border:0;border-radius:0;font-weight:500;color:#49624a;font-size:13px}
+#app #evView .ev-phases button[aria-pressed=true]{color:var(--pine);font-weight:760;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:#ba6928}
+#evView .ev-source-note{margin:4px 0 8px;text-align:center;font:520 11px/1.3 var(--ui);color:#536856}
+#app #evView .ev-sum{background:linear-gradient(119deg,#113a2d,#1a5944);padding:11px 13px 9px;border-radius:16px;color:white;text-align:center;margin:7px 0}
+#app #evView .ev-metrics{display:flex;gap:6px;align-items:center;justify-content:space-around}
+#app #evView .ev-metrics>div{flex:auto;min-width:23%;padding:0 3px}
+#app #evView .ev-metrics b{display:block;font:650 28px/1.05 var(--ui);color:white;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+#app #evView .ev-metrics small{display:block;color:#f1f6ec;font-size:12px;margin:3px 0}
+#app #evView .ev-metrics strong{font-size:18px;font-weight:440;color:#b6d0bd}
+#app #evView .ev-metrics .ev-accent{border-left:1px solid #56816f}
+#app #evView .ev-accent b{color:var(--gold)}
+#evView .ev-basis{padding-top:6px;margin-top:5px;border-top:1px solid #49806a;color:#f5f9ed;font:550 12px/1.4 var(--ui)}
+#evView .ev-finding{font:640 14px/1.35 var(--ui);color:#193e2a;padding:3px 1px 1px}
+#evView .ev-explain{font:510 12px/1.4 var(--ui);color:#526653;margin:4px 0 6px}
+#evView .ev-visual{border-radius:16px;background:#fffef8;border:1px solid var(--twig);margin:10px 0;overflow:hidden}
+#evView .ev-visualtop,#evView .ev-headline{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#evView .ev-visualtop{padding:0 11px;min-height:39px;color:var(--ink);font-size:14px;font-weight:670}
+#evView .ev-land{position:relative;background:#eef1de;max-width:530px;margin:auto}
+#evView .ev-base{width:100%;height:auto;display:block}
+#evView .ev-grid{padding:7px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-height:350px;overflow:auto;background:#f4f5e9;overscroll-behavior:auto}
+#evView .ev-grid.many{grid-template-columns:repeat(auto-fit,minmax(52px,1fr))}
+#app #evView .ev-unit{padding:3px 2px;min-height:51px;border:1px solid #dfe5d7;background:white;border-radius:10px;position:relative;display:flex;align-items:center;justify-content:center;flex-flow:column;font-size:12px;gap:0}
+#app #evView .ev-unit .ev-glyph{width:32px;height:32px;display:block}
+#app #evView .ev-unit span{color:#133c2e;font:700 11px/1.15 var(--ui)}
+#app #evView .ev-unit b,#app #evView .ev-legend i{background:var(--pine);border-radius:100%;font:750 13px/17px var(--ui);width:17px;height:17px;color:white;text-align:center}
+#app #evView .ev-unit b{position:absolute;right:0;top:0}
+#app #evView .ev-unit:is(.out,.less) b,#app #evView .ev-legend span:nth-child(2) i{background:#a24619}
+#app #evView .ev-legend span:nth-child(3) i{background:#e3e6de;color:#405346}
+#app #evView .ev-grid .ev-unit:is(.in,.more){background:#e1f0d9;border-color:#719876}
+#app #evView .ev-grid .ev-unit:is(.out,.less){background:#ffecdc;border-color:#dfac82}
+#app #evView .ev-unit.empty .ev-glyph{opacity:.72}
+#app #evView .ev-land .ev-unit{position:absolute;transform:translate(-50%,-50%);width:9.5%;padding:0;border:0;background:none;min-height:0;aspect-ratio:1;overflow:visible}
+#app #evView .ev-land .ev-unit .ev-glyph{width:86%;height:auto;filter:drop-shadow(0 1px 1px #1e301832)}
+#app #evView .ev-land .ev-unit span{display:block;margin:-4px 0 0;position:relative;border-radius:5px;padding:1px 3px;max-width:125%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:clamp(9px,2.45vw,11px);box-shadow:0 1px 2px #163a2315;background:#fffff2ef}
+#app #evView .ev-land .ev-unit b{right:-2px;top:-4px}
+#app #evView .ev-land .ev-unit:is(:focus-visible,:hover){z-index:4}
+#app #evView .ev-legend{display:flex;justify-content:space-around;align-items:center;padding:10px 5px;gap:5px;flex-wrap:wrap}
+#evView .ev-legend span{display:flex;align-items:center;gap:4px;font-size:11px;color:#364e40}
+#app #evView .ev-visual p{margin:2px 10px 9px;font-size:12px}
+#app #evView .ev-headline{margin:15px 0 8px}
+#app #evView .ev-filters button{font-size:12px;min-height:42px;line-height:1.1}
+#evView .ev-list,#evView .ev-extra,#evView .ev-proof{background:var(--light);border:1px solid var(--twig);border-radius:13px;overflow:hidden;margin:8px 0}
+#app #evView .ev-row{display:grid;grid-template-columns:minmax(42px,.65fr) 2.6fr auto auto;gap:7px;text-align:left;align-items:center;padding:11px 12px;width:100%;border:0;border-bottom:1px solid #e3eadb;border-radius:0;font-size:14px}
+#app #evView .ev-row:last-child{border-bottom:0}
+#app #evView .ev-row small{display:block;margin-top:3px}
+#evView .ev-row em{font:680 17px/1.2 var(--ui);letter-spacing:-.4px}
+#evView .ev-row i{font:24px Georgia}
+#app #evView :is(.ev-list,.ev-extra) summary{font:640 14px/1.3 var(--ui);padding:11px 10px;cursor:pointer}
+#app #evView .ev-list details{margin:0;padding:0;border:0}
+#app #evView .ev-extra{padding:3px 2px}
+#app #evView :is(.ev-extra,.ev-list) p,#app #evView .ev-extra h4{margin:7px 11px 10px}
+#evView .ev-context>b{margin-left:11px;font-size:13px}
+#evView .ev-detail-title{display:flex;gap:9px;align-items:center}
+#evView .ev-detail-title svg{width:49px;height:49px;flex:none}
+#evView .ev-proof{padding:13px}
+#evView .ev-proof>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#app #evView .ev-proof p{margin:6px 0 0}
+#app #evView .ev-quiz{background:#fbe9cb;border-radius:14px;margin:13px 0;padding:13px}
+#app #evView .ev-quiz h3{margin:3px 0 11px}
+#app #evView .ev-quiz p{margin:7px 0}
+#app #evView .ev-title{position:relative;isolation:isolate;overflow:hidden;background:#e4ecd5;border-radius:15px;padding:12px 14px;margin:8px 0}
+#app #evView .ev-title h3{font-size:27px}
+#app #evView .ev-title p{margin:1px 0}
+#evView .ev-title .monarch{position:absolute;right:0;top:0;width:141px;height:100%;mask-image:linear-gradient(90deg,transparent,black 45%);-webkit-mask-image:linear-gradient(90deg,transparent,black 45%);z-index:-1}
+#app #evView .tw-comp small{display:block;font-size:11px}
+#app #evView .ev-habitats{display:grid;gap:4px;margin:8px 0}
+#evView .ev-habitats>div{display:flex;gap:10px;align-items:center;background:var(--light);border-radius:10px;overflow:hidden;border:1px solid #d6dfcd;padding-right:8px}
+#evView .ev-habitats>div>i{width:57px;height:48px}
+#evView .ev-habitats>div>div{flex:1}
+#evView .ev-habitats>div>div span,#evView .ev-habitats>div>div span i{display:block;height:6px;border-radius:6px;margin-top:3px;background:#e8eddf}
+#evView .ev-habitats>div>div span i{background:#367b5e}
+@media(min-width:640px){
+ #evView .ev-grid{grid-template-columns:repeat(10,1fr)}
+ #evView .ev-grid.many{grid-template-columns:repeat(auto-fit,minmax(59px,1fr))}
+ #evView .ev-land{max-width:490px;border-radius:12px}
+}
+@media(max-width:370px){
+ #app #evView .ev-date label strong{font-size:18px}
+ #app #evView .ev-ref{font-size:12px;gap:4px}
+ #app #evView .ev-filters button{font-size:11px}
+ #app #evView .ev-land .ev-unit b{width:14px;height:14px;line-height:14px;font-size:11px}
+ #evView .ev-headline small{max-width:52%;text-align:right}
+}
+
+
+#app #evView .ev-phases button[aria-pressed=true]{background:transparent;color:var(--pine)}
+#app #evView .ev-legend i.ev-unknown{color:#405346;background:#e3e6de}
+#app #evView .ev-source.sample{position:sticky;top:0;z-index:9}
+#app .evolving:has(.ev-source.sample) .tw-nav{display:none}
+#app .evolving:has(.ev-source.sample) .t1-heading{margin-bottom:6px}
+#app #evView .ev-visual:not(.plan) .ev-unit .ev-glyph{flex:none}
+#app #evView .ev-proof small{max-width:43%;text-align:right}
+#app #evView .ev-land .ev-unit{width:8.9%}
+#app #evView .ev-land .ev-unit b{right:-3px;top:-3px}
+#app #evView .ev-row strong{font-variant-numeric:tabular-nums}
+#app #evView .ev-chart{margin:14px 0 12px;background:#fffefa;border:1px solid var(--twig);border-radius:15px;padding:12px}
+#app #evView .ev-chart h3{font-size:18px;letter-spacing:-.2px}
+#app #evView .ev-chart p{font-size:12px;margin:5px 0}
+#app #evView .ev-bars{display:flex;gap:3px;align-items:stretch;justify-content:space-around;margin:9px 0}
+#app #evView .ev-bars button{flex:1 1 0;max-width:60px;padding:4px 0 6px;border:0;min-height:45px;background:none;border-radius:8px;font-size:12px}
+#app #evView .ev-bars button[aria-current=true]{background:#fbe6c5;color:#723e11}
+#app #evView .ev-bars button span{display:flex;width:100%;height:60px;align-items:flex-end;justify-content:center;margin:4px 0 6px;border-bottom:1px solid #b9c8b4}
+#app #evView .ev-bars button span i{background:#428264;border-radius:6px 6px 0 0;display:block;width:69%;max-width:28px}
+#app #evView .ev-bars button[aria-current=true] i{background:#c05a1a}
+#app #evView .ev-bars small{font-size:11px;display:block;color:inherit}
+#app #evView .ev-chart .ev-bars b{font:650 12px/1.3 var(--ui)}
+#app #evView .ev-extra .tw-comp{margin:0 8px 9px}
+@media (max-width:370px){#app #evView .ev-bars small{font-size:10px}#app #evView .ev-bars{gap:1px}#app #evView .ev-chart{padding-inline:7px}}
+
+
 </style></head>
 <body>
 <header>
@@ -4219,7 +4374,7 @@ input:checked+span .sf-bars .on{background:#f6cc78}
 </div>
 <button type="button" id="topHome" aria-label="Inicio" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg> Inicio</button>
 </div>
-<div class="fund-credit">Con el apoyo del Fondo para la Mariposa Monarca · Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 4.0</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
+<div class="fund-credit">Con el apoyo del Fondo para la Mariposa Monarca · Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 4.1</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
 </header>
 <section role="alert" id="storageAlert" hidden><span></span><div class="actions"><button id="recover">Rescatar copia ZIP</button><button id="refresh">Recargar</button></div><p id="emergencyStatus"></p></section>
 <main class="shell" id="app"><div class="card"><h2>Abriendo cuaderno…</h2><p>Verificando los datos de este equipo.</p><noscript>Activa JavaScript para registrar datos.</noscript></div></main>
@@ -4276,7 +4431,7 @@ const empty = () => ({
 });
 // One atomic transaction for the selected session, new audit entries and new photo originals.
 // A revision check inside the write transaction protects against other tabs, even without BroadcastChannel.
-const APP_VERSION = "4.0",
+const APP_VERSION = "4.1",
   DICT_VERSION = "1.0",
   DB_NAME = "CECA_Monarca_Cuaderno";
 let db,
@@ -4531,6 +4686,9 @@ async function boot() {
     });
     const prev = sessionStorage.getItem("monarcaActive");
     selected = db.sessions.some((s) => s.id === prev && s.series === "practice") ? prev : null;
+    if(new URLSearchParams(location.search).get("gemelo")==="ejemplo"){
+      backView="home";view="map";twinPage="evolution";evolution.reset(true);
+    }
     render();
     document.getElementById("topHome").disabled = false;
   } catch (e) {
@@ -7555,7 +7713,7 @@ function exportTables(sessions) {
   table("monthly_summary_provisional", Object.values(months));
   return out;
 }
-const dictionary = `OBSERVATORIO MONARCA · CECA MATOS · DICCIONARIO DE DATOS / DATA DICTIONARY v1.0 · App 4.0 · Esquema 1.0-beta.2\n\nFOTOS: category = contenido declarado por el registrador (no es identificación validada); source = acceso cámara/galería solicitado; selectedAt = sello UTC de selección, no fecha EXIF. batchId/batchSize/batchIndex agrupan individuos observados juntos en A1; cada fila se captura por separado y únicamente las filas guardadas cuentan.\n\nRESERVA: con 85 inventariadas, la unidad suplementaria se exporta en supplementary_host_* y queda excluida de los índices y denominadores del panel científico L1. Se puede completar el panel sin revisar la reserva. En visitas breves L1 y F1 quedan NR con scheduled=no. El resumen separa unplanned_modules, not_performed_modules y cancelled_modules. timer_seconds guarda segundos del cronómetro finalizado. nectarContext aclara un recurso observado fuera de la unidad. El campo appVersion identifica la app exportadora y version el esquema. Cada sesión conserva la versión de su protocolo en method_version y la de sus paneles. Un campo vacío indica un método sin configurar. visit_status separa borradores, visitas en curso, cerradas y canceladas. sessions_recorded excluye cancelaciones y borradores. reviewed_sessions incluye solo revisiones que cumplen los controles actuales.\n\nM0: session_pause_minutes = minutos de pausas reales de la sesión; effective_minutes = fin − inicio − pausas. A1: effective = fin − inicio − pauses. Horas locales HH:MM; el rango de captura diario es 08:00–18:00, no sustituye los criterios de observación de adultos.\n\nBase: Monarch_Field_Forms_v1_1_EN.pdf (11 Nov 2026), Monarch_Training_Guide_v2_0_EN.pdf, propuesta definitiva 11 Nov 2026. Adaptación digital piloto. No sustituye calibración ni autorización científica.\n\nORGANIZACIÓN: Las carpetas CECA_serie/, practica/ y escolar/ separan procedencia. Los incidentales de A2 se exportan en tabla independiente. session_id es la llave común; record_id identifica una observación. Las filas no revisadas no son ceros. Las tablas session_indices_provisional y monthly_summary_provisional son ayudas de control, no inferencias ni informe final. La revisión puede contener incertidumbres taxonómicas conservadas. Filtra session_review_status (validated/corrected) y revisa estado del módulo antes de analizar. La meta de 8 sesiones por mes es para CECA, no práctica ni escuela; meses sin sesiones no aparecen.\n\nM0: site (sitio), location (coordenadas/referencia), observer (observador), recorder (registrador), start/end (hora local), effective_minutes (minutos efectivos), method_version, route_version, measured_route_m (longitud medida), reference_550_checked, actual_distance_m (distancia T1 real), host_panel_version, host_unit (plant/planta, stem/tallo), host_definition, hosts_planned, host_complete/partial/unreviewed_or_lost (unidades), sentinel_panel_version, weather start_/finish_ (temp: °C, tempSource: fuente, wind: Beaufort 0–3/>3, sky: clear/partly/overcast/fog, rain: yes/no, note: notas). Las fechas ISO son YYYY-MM-DD, las horas HH:MM locales; sellos de auditoría ISO UTC.\n\nM0_module_effort: status C completo / P parcial / NR no realizado / CA cancelado; zero yes = búsqueda sin detecciones, no = detecciones, NA = no aplica. F1 siempre NA para cero de módulo. reason = motivo; effective = min; distance = m; pauses = min; conditions yes/no; duplicate = duplicados excluidos; max = máximo simultáneo de Dp en punto; pending = D? del punto. Las columnas ajenas a un módulo quedan vacías.\n\nL1: plantId = ID del inventario; species = código/especie hospedera; status = C/P; H* = huevos compatibles con Danaus, no especie confirmada; L1–L5 = larvas vivas D. plexippus por estadio; L? = monarca confirmada con estadio incierto; D? = Danaus especie pendiente, excluida de Dp; dead = categoría:cantidad aparentemente muertos (sin duplicar vivos); other = otros organismos/notas; limitation = partes inaccesibles; photo = ID externo. Conteos enteros por unidad. L1_unreviewed_lost: kind = no revisada/perdida/inaccesible; replacement = nuevo ID, no reciclar IDs.\n\nA1: time, segment, taxon Dp/D?, sex H/M/?, behavior V vuelo / R reposo / C cópula / O oviposición / N néctar floral observado (varios códigos en una fila, firstBehavior = primera conducta observada, para H4). resource = planta/recurso; possibleDuplicate yes/no; photo/note. Una fila por avistamiento aceptado, no por comportamiento.\n\nA2: P1 jardín, P2 bosque; point_id = ubicación fija; time, taxon Dp/D?/other, taxonDetail, behaviorText, resource, photo/note. El máximo simultáneo y pendientes están en M0_module_effort. Incidentals: place, taxon, stage egg/larva/pupa/adult/other, certainty confirmed/pending, behaviorText; no combinar con T1 o L1.\n\nF1: plantId, species, definition (unidad visible), reference (foto de referencia), status C/P/NR; buds/flowers/fruit = 0 ausente tras búsqueda completa, 1 ≤1/3, 2 >1/3 a 2/3, 3 >2/3; sin dato = vacío, no equivale a cero; visitor, behaviorText, time, limitation, management/managementDate, photo/note. No volumen de néctar.\n\nQA: review_status pending/validated/uncertain_retained, reviewer, review_date, review_note. Sesiones draft/pending/validated/corrected. Audit: old_value/new_value JSON, reason, actor, timestamp. Conserva archivos originales de foto (nombre original, identificador, tamaño, tipo y fecha de modificación); la fecha del archivo no sustituye fecha de observación. linked_photo_ids = nombres de copia en respaldo.\n\nÍNDICES: confirmedLarvae suma L1–L5 + L? de unidades C; occupied = C con larvas Dp; larvaePerUnit = Dp / C; occupiedPct = ocupadas / C ×100. partialLarvae se reporta aparte; zero cuenta unidades C sin H*, larvas, D?, muertos u otros organismos registrados. adult = filas Dp T1, pending = D?; adultKm = Dp ×1000 / m reales; adultHour = Dp ×60 / min efectivos; no combinar A2. Comparar recorridos C compatibles; la interfaz no estima supervivencia, prevalencia OE, origen migratorio ni tamaño poblacional.\n\nRESPALDO: El JSON contiene todos los borradores, configuraciones y bitácora. La restauración reemplaza la base local, requiere respaldo previo. Las fotografías originales están en fotos/. No comparte datos automáticamente. Verifica los archivos y exporta al final de cada jornada; conserva copia mensual institucional.\n`;
+const dictionary = `OBSERVATORIO MONARCA · CECA MATOS · DICCIONARIO DE DATOS / DATA DICTIONARY v1.0 · App 4.1 · Esquema 1.0-beta.2\n\nFOTOS: category = contenido declarado por el registrador (no es identificación validada); source = acceso cámara/galería solicitado; selectedAt = sello UTC de selección, no fecha EXIF. batchId/batchSize/batchIndex agrupan individuos observados juntos en A1; cada fila se captura por separado y únicamente las filas guardadas cuentan.\n\nRESERVA: con 85 inventariadas, la unidad suplementaria se exporta en supplementary_host_* y queda excluida de los índices y denominadores del panel científico L1. Se puede completar el panel sin revisar la reserva. En visitas breves L1 y F1 quedan NR con scheduled=no. El resumen separa unplanned_modules, not_performed_modules y cancelled_modules. timer_seconds guarda segundos del cronómetro finalizado. nectarContext aclara un recurso observado fuera de la unidad. El campo appVersion identifica la app exportadora y version el esquema. Cada sesión conserva la versión de su protocolo en method_version y la de sus paneles. Un campo vacío indica un método sin configurar. visit_status separa borradores, visitas en curso, cerradas y canceladas. sessions_recorded excluye cancelaciones y borradores. reviewed_sessions incluye solo revisiones que cumplen los controles actuales.\n\nM0: session_pause_minutes = minutos de pausas reales de la sesión; effective_minutes = fin − inicio − pausas. A1: effective = fin − inicio − pauses. Horas locales HH:MM; el rango de captura diario es 08:00–18:00, no sustituye los criterios de observación de adultos.\n\nBase: Monarch_Field_Forms_v1_1_EN.pdf (11 Nov 2026), Monarch_Training_Guide_v2_0_EN.pdf, propuesta definitiva 11 Nov 2026. Adaptación digital piloto. No sustituye calibración ni autorización científica.\n\nORGANIZACIÓN: Las carpetas CECA_serie/, practica/ y escolar/ separan procedencia. Los incidentales de A2 se exportan en tabla independiente. session_id es la llave común; record_id identifica una observación. Las filas no revisadas no son ceros. Las tablas session_indices_provisional y monthly_summary_provisional son ayudas de control, no inferencias ni informe final. La revisión puede contener incertidumbres taxonómicas conservadas. Filtra session_review_status (validated/corrected) y revisa estado del módulo antes de analizar. La meta de 8 sesiones por mes es para CECA, no práctica ni escuela; meses sin sesiones no aparecen.\n\nM0: site (sitio), location (coordenadas/referencia), observer (observador), recorder (registrador), start/end (hora local), effective_minutes (minutos efectivos), method_version, route_version, measured_route_m (longitud medida), reference_550_checked, actual_distance_m (distancia T1 real), host_panel_version, host_unit (plant/planta, stem/tallo), host_definition, hosts_planned, host_complete/partial/unreviewed_or_lost (unidades), sentinel_panel_version, weather start_/finish_ (temp: °C, tempSource: fuente, wind: Beaufort 0–3/>3, sky: clear/partly/overcast/fog, rain: yes/no, note: notas). Las fechas ISO son YYYY-MM-DD, las horas HH:MM locales; sellos de auditoría ISO UTC.\n\nM0_module_effort: status C completo / P parcial / NR no realizado / CA cancelado; zero yes = búsqueda sin detecciones, no = detecciones, NA = no aplica. F1 siempre NA para cero de módulo. reason = motivo; effective = min; distance = m; pauses = min; conditions yes/no; duplicate = duplicados excluidos; max = máximo simultáneo de Dp en punto; pending = D? del punto. Las columnas ajenas a un módulo quedan vacías.\n\nL1: plantId = ID del inventario; species = código/especie hospedera; status = C/P; H* = huevos compatibles con Danaus, no especie confirmada; L1–L5 = larvas vivas D. plexippus por estadio; L? = monarca confirmada con estadio incierto; D? = Danaus especie pendiente, excluida de Dp; dead = categoría:cantidad aparentemente muertos (sin duplicar vivos); other = otros organismos/notas; limitation = partes inaccesibles; photo = ID externo. Conteos enteros por unidad. L1_unreviewed_lost: kind = no revisada/perdida/inaccesible; replacement = nuevo ID, no reciclar IDs.\n\nA1: time, segment, taxon Dp/D?, sex H/M/?, behavior V vuelo / R reposo / C cópula / O oviposición / N néctar floral observado (varios códigos en una fila, firstBehavior = primera conducta observada, para H4). resource = planta/recurso; possibleDuplicate yes/no; photo/note. Una fila por avistamiento aceptado, no por comportamiento.\n\nA2: P1 jardín, P2 bosque; point_id = ubicación fija; time, taxon Dp/D?/other, taxonDetail, behaviorText, resource, photo/note. El máximo simultáneo y pendientes están en M0_module_effort. Incidentals: place, taxon, stage egg/larva/pupa/adult/other, certainty confirmed/pending, behaviorText; no combinar con T1 o L1.\n\nF1: plantId, species, definition (unidad visible), reference (foto de referencia), status C/P/NR; buds/flowers/fruit = 0 ausente tras búsqueda completa, 1 ≤1/3, 2 >1/3 a 2/3, 3 >2/3; sin dato = vacío, no equivale a cero; visitor, behaviorText, time, limitation, management/managementDate, photo/note. No volumen de néctar.\n\nQA: review_status pending/validated/uncertain_retained, reviewer, review_date, review_note. Sesiones draft/pending/validated/corrected. Audit: old_value/new_value JSON, reason, actor, timestamp. Conserva archivos originales de foto (nombre original, identificador, tamaño, tipo y fecha de modificación); la fecha del archivo no sustituye fecha de observación. linked_photo_ids = nombres de copia en respaldo.\n\nÍNDICES: confirmedLarvae suma L1–L5 + L? de unidades C; occupied = C con larvas Dp; larvaePerUnit = Dp / C; occupiedPct = ocupadas / C ×100. partialLarvae se reporta aparte; zero cuenta unidades C sin H*, larvas, D?, muertos u otros organismos registrados. adult = filas Dp T1, pending = D?; adultKm = Dp ×1000 / m reales; adultHour = Dp ×60 / min efectivos; no combinar A2. Comparar recorridos C compatibles; la interfaz no estima supervivencia, prevalencia OE, origen migratorio ni tamaño poblacional.\n\nRESPALDO: El JSON contiene todos los borradores, configuraciones y bitácora. La restauración reemplaza la base local, requiere respaldo previo. Las fotografías originales están en fotos/. No comparte datos automáticamente. Verifica los archivos y exporta al final de cada jornada; conserva copia mensual institucional.\n`;
 function exportView() {
   const n=db.sessions.length,media=linkedPhotos(db).length;
   app.innerHTML=`<div class="t1-heading"><div><h2>Respaldos</h2><p>${n} jornadas · ${media} fotos vinculadas</p></div>${B("← Volver",selected?"return":"home","small")}</div>
@@ -8272,7 +8430,7 @@ setInterval(updateTimers, 1000);
 const TWIN_PILOT = "\u003c!doctype html>\u003chtml lang=\"es-MX\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003ctitle>Expedición Monarca | Laboratorio funcional\u003c/title>\u003cstyle>\n*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:#20382e;font:15px system-ui}main{max-width:680px;margin:auto;padding:16px}header{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:1px}h1{font-size:25px;margin:12px 0}h2{font-size:18px;margin:8px 0}p{margin:8px 0}small{color:#536b5c}section{background:white;border:1px solid #d5dfd5;border-radius:14px;padding:14px;margin:12px 0}button,input,select{font:inherit;border:1px solid #a5b6a9;border-radius:8px;background:white;color:#20382e;padding:11px;min-height:44px}button{cursor:pointer;font-weight:600}button:disabled{opacity:.45}button.primary{background:#234c3a;color:white;border-color:#234c3a}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.full{width:100%;margin-top:8px}label{display:block;margin:10px 0;font-weight:600}label input,label select{width:100%;display:block;margin-top:4px}label input[type=checkbox]{display:inline;width:auto;min-height:auto}.big{font-size:29px;font-weight:700;font-variant-numeric:tabular-nums}.warning{background:#fff5de;padding:8px;border-radius:8px;font-size:13px}.error{color:#9d342b}svg{width:100%;height:auto;display:block}svg g[role=button]{cursor:pointer}svg g[role=button]:focus rect,svg g[role=button]:focus circle{stroke:#f7cd66;stroke-width:3}.tabs button[aria-pressed=true]{background:#234c3a;color:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}summary{cursor:pointer}dialog{max-width:min(95vw,560px);width:100%;border:1px solid #b8c7b9;border-radius:14px;padding:18px;max-height:90vh;overflow:auto}dialog::backdrop{background:#172d24aa}.legend{font-size:12px;color:#596c60}.maptag{font-size:11px;fill:white;font-weight:600;pointer-events:none}\n\u003c/style>\u003cmain>\u003cheader>\u003cb>CECA MATOS / OBSERVATORIO\u003c/b>\u003c/header>\u003ch1>Expedición Monarca\u003c/h1>\u003cp class=\"warning\">Simulación · 3 tramos de 10 min y 2 puntos de 10 min. Mapa esquemático.\u003c/p>\u003cdiv id=\"app\">\u003c/div>\u003c/main>\u003cdialog id=\"dlg\">\u003c/dialog>\u003cscript>\n(()=>{'use strict';const app=document.querySelector('#app'),dlg=document.querySelector('#dlg');const segs=['Pasto','Ribera','Bosque','Jardines','Huertos'],hosts=['H-01','H-02','H-03'],sent=['F-01','F-02'],codes=['H*','L1','L2','L3','L4','L5','L?','D?'];let mode='virtual',view='map',selected='Pasto',filter='adult',draft=null;const make=()=>({stage:'ready',active:'',A1:[],P1:{samples:[],rows:[],elapsed:0,interrupted:false,closed:false},P2:{samples:[],rows:[],elapsed:0,interrupted:false,closed:false},L1:{},F1:{},INC:[],excluded:0,elapsed:0,segment:'Pasto'});const db={field:make(),virtual:make()};const S=()=>db[mode],esc=x=>String(x??'').replace(/[&\u003c>\"']/g,a=>({'&':'&amp;','\u003c':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[a])),b=(t,a,c='')=>`\u003cbutton type=\"button\" data-a=\"${a}\" class=\"${c}\">${t}\u003c/button>`,sel=(n,l,o,v='')=>`\u003clabel>${l}\u003cselect name=\"${n}\">\u003coption value=\"\">Seleccionar\u003c/option>${o.map(x=>`\u003coption ${x===v?'selected':''}>${esc(x)}\u003c/option>`).join('')}\u003c/select>\u003c/label>`,inp=(n,l,v='',type='text')=>`\u003clabel>${l}\u003cinput name=\"${n}\" type=\"${type}\" value=\"${esc(v)}\" ${type==='number'?'min=\"0\" step=\"1\"':''}>\u003c/label>`,ck=(n,l)=>`\u003clabel>\u003cinput name=\"${n}\" type=\"checkbox\"> ${l}\u003c/label>`,num=x=>x!==''&&x!=null&&Number.isInteger(+x)&&+x>=0,fmt=n=>`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`,max=k=>S()[k].samples.length?Math.max(...S()[k].samples):null,accepted=()=>S().A1.filter(r=>r.taxon==='Dp'&&r.dup==='Sin indicio').length;let stamp=Date.now();function tick(){const now=Date.now(),d=Math.floor((now-stamp)/1000);if(d>0){stamp+=d*1000;const s=S();if(s.active==='A1')s.elapsed=Math.min(s.P2.status?(s.P1.status?1800:1200):600,s.elapsed+d);else if(['P1','P2'].includes(s.active)&&!s[s.active].closed){s[s.active].elapsed=Math.min(600,s[s.active].elapsed+d);if(s[s.active].elapsed===600)s[s.active].closed=true;}}const w=document.querySelector('#walker');if(w){let pts=[[48,200],[76,143],[142,102],[133,62],[238,52],[222,90],[204,174],[48,200]], t=Math.min(1800,S().elapsed), u=t\u003c600?t/200:t\u003c1200?3+(t-600)/600:4+(t-1200)/200,i=Math.min(6,Math.floor(u)),f=u-i;['cx','cy'].forEach((a,j)=>w.setAttribute(a,pts[i][j]*(1-f)+pts[i+1][j]*f))}const el=document.querySelector('#clock');if(el)el.textContent=fmt(S().active==='A1'?S().elapsed:['P1','P2'].includes(S().active)?S()[S().active].elapsed: S().elapsed);const p=document.querySelector('#pointclock');if(p)p.textContent=fmt(S()[S().active]?.elapsed||0);const stop=document.querySelector('[data-a=\"finishPoint\"]');if(stop)stop.disabled=!S()[S().active]?.closed;}\nfunction node(x,y,name,label,fill='#315b43'){return `\u003cg role=\"button\" tabindex=\"0\" data-a=\"node:${name}\" aria-label=\"${esc(label)}\">\u003crect x=\"${x-31}\" y=\"${y-13}\" width=\"62\" height=\"26\" rx=\"7\" fill=\"${fill}\" stroke=\"white\"/>\u003ctext x=\"${x}\" y=\"${y+4}\" text-anchor=\"middle\" class=\"maptag\">${esc(label)}\u003c/text>\u003c/g>`}\nfunction map(){let s=S();return `\u003csvg viewBox=\"0 0 360 245\" aria-label=\"Mapa conceptual de prueba\">\u003crect width=\"360\" height=\"245\" rx=\"12\" fill=\"#e5ecdf\"/>\u003cpath d=\"M14 48L155 13L345 52L323 212L139 232L15 178Z\" fill=\"#b6c8a3\"/>\u003cpath d=\"M289 10Q233 65 291 109T266 245\" fill=\"none\" stroke=\"#75a9b3\" stroke-width=\"18\"/>${[[36,48],[70,73],[130,35],[172,29],[200,55],[322,85],[321,140],[310,180],[80,188],[112,220],[185,208],[202,149],[50,119]].map(([x,y])=>`\u003ccircle cx=\"${x}\" cy=\"${y}\" r=\"14\" fill=\"#73976d\"/>\u003ccircle cx=\"${x-4}\" cy=\"${y-5}\" r=\"9\" fill=\"#4f7958\"/>`).join('')}\u003cpath d=\"M48 200L76 143L142 102L133 62L238 52L222 90L204 174L48 200\" fill=\"none\" stroke=\"#f7f3df\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>${node(48,200,'Pasto','Pasto',s.segment==='Pasto'?'#a56925':undefined)}${node(76,143,'Ribera','Ribera',s.segment==='Ribera'?'#a56925':undefined)}${node(142,102,'Bosque','Bosque',s.segment==='Bosque'?'#a56925':undefined)}${node(222,90,'Jardines','Jardines',s.segment==='Jardines'?'#a56925':undefined)}${node(204,174,'Huertos','Huertos',s.segment==='Huertos'?'#a56925':undefined)}${node(238,52,'P1','P1 jardín','#1b5368')}${node(133,62,'P2','P2 bosque','#1b5368')}${node(125,159,'L1','L1 panel','#785c37')}${node(228,213,'F1','F1 panel','#785c37')}\u003ccircle id=\"walker\" r=\"7\" fill=\"#f7881c\" stroke=\"white\" stroke-width=\"3\" pointer-events=\"none\"/>\u003c/svg>\u003cp class=\"legend\">Toca un segmento o estación. Posiciones ilustrativas; no representan el predio real.\u003c/p>`}\nfunction render(){const s=S(),k=s.active,p=['P1','P2'].includes(k);app.innerHTML=`\u003csection>\u003cp>\u003csmall>${mode==='virtual'?'Simulación independiente, sin datos de campo.':'Ensayo de captura manual, sin GPS ni organismos ficticios.'}\u003c/small>\u003c/p>\u003cdiv class=\"row\">\u003cspan>${s.stage==='ready'?'Jornada no iniciada':s.stage==='plants'?'Inspección de plantas':s.stage==='done'?'Jornada de ensayo cerrada':k==='A1'?'T1 activo':p?k+' activo · T1 pausado':'En pausa'}\u003c/span>\u003cstrong class=\"big\" id=\"clock\">${fmt(p?s[k].elapsed:s.elapsed)}\u003c/strong>\u003c/div>${s.stage==='ready'?b('Abrir jornada de ejemplo','start','full primary'):`\u003cdiv class=\"row\">\u003cspan>Dp T1: \u003cb>${accepted()}\u003c/b>\u003c/span>\u003cspan>Incidentales: \u003cb>${s.INC.length}\u003c/b>\u003c/span>\u003c/div>`}\u003c/section>${s.stage==='ready'?'':`\u003csection>\u003cdiv class=\"row tabs\">\u003cbutton data-a=\"view:map\" aria-pressed=\"${view==='map'}\">Mapa\u003c/button>\u003cbutton data-a=\"view:quick\" aria-pressed=\"${view==='quick'}\">Captura rápida\u003c/button>\u003c/div>${view==='map'?map():''}${p?`\u003ch2>${k} · punto fijo\u003c/h2>\u003cp>Radio 5 m · diez minutos continuos. T1 permanece pausado.\u003c/p>\u003cdiv class=\"big\" id=\"pointclock\">${fmt(s[k].elapsed)}\u003c/div>\u003cp>Máximo simultáneo: \u003cb>${max(k)??'—'}\u003c/b>\u003c/p>\u003cdiv class=\"count\">${Array.from({length:8},(_,i)=>b(i,'sample:'+i)).join('')}\u003c/div>${b('8 o más','many','full')}${b('Ficha de observación / conducta','pointRow','full')}${b('Simular final de 10 minutos','advance','full')}${b('Documentar interrupción','interrupt','full')}${b('Cerrar punto y reanudar T1','finishPoint','full primary')}`:s.stage==='adults'?`\u003ch2>Transecto T1\u003c/h2>${b(!s.P2.status?'Avanzar a P2 · Bosque':!s.P1.status?'Avanzar a P1 · Jardín':'Volver al acceso','walk','full')}\u003csmall>Avanza y toca el punto para iniciar su observación.\u003c/small>${sel('segment','Segmento seleccionado',segs,s.segment)}${b('＋ Adulta dentro de la banda','adult','full primary')}${b('Observación fuera de banda / incidental','inc','full')}${b('Excluir duplicado reconocido','duplicate','full')}\u003cdiv class=\"row\">${b(k==='A1'?'Pausar T1':'Reanudar T1','pause')}${b('P1','node:P1')}${b('P2','node:P2')}\u003c/div>${mode==='virtual'?b('Simular hallazgo: adulta en vuelo','simulate','full'):''}${b('Cerrar T1 y pasar a plantas','endAdults','full')}`:s.stage==='plants'?`\u003ch2>Inspecciones\u003c/h2>\u003cdiv class=\"row\">${b('Hospederas','node:L1')}${b('Centinelas','node:F1')}\u003c/div>\u003cdiv class=\"grid\">${(filter==='L1'?hosts:sent).map(id=>b(id+' · '+(s[filter]?.[id]?.status||'Pendiente'),'unit:'+id)).join('')}\u003c/div>${b('Revisar jornada','review','full primary')}`:'\u003ch2>Ensayo cerrado\u003c/h2>'}\u003c/section>`}\u003csection>\u003cdetails>\u003csummary>Registros del modo actual\u003c/summary>\u003cp>T1: ${s.A1.length} fichas · ${s.excluded} exclusiones\u003c/p>\u003cp>P1: ${max('P1')??'—'} · P2: ${max('P2')??'—'} (no se suman)\u003c/p>\u003cp>L1: ${Object.keys(s.L1).length} · F1: ${Object.keys(s.F1).length} · INC: ${s.INC.length}\u003c/p>\u003c/details>\u003c/section>`;app.querySelector('select[name=segment]')?.addEventListener('change',e=>{if(e.target.value){s.segment=e.target.value;render()}});tick();}\nfunction modal(title,body,save){dlg.innerHTML=`\u003ch2>${title}\u003c/h2>\u003cform>${body}\u003cp class=\"error\" role=\"alert\">\u003c/p>\u003cbutton class=\"primary full\">Confirmar\u003c/button>\u003c/form>${b('Volver sin confirmar','cancel','full')}`;dlg.querySelector('form').onsubmit=e=>{e.preventDefault();let a=Object.fromEntries(new FormData(e.target));let error=save(a);if(error){dlg.querySelector('.error').textContent=error;return;}draft=null;dlg.close();render()};dlg.showModal()}\nfunction adult(){const s=S();if(s.active!=='A1')return alert('Reanuda T1 antes de capturar una adulta.');const d=draft||{}, observedAt=fmt(s.elapsed);modal('Adulta · '+esc(s.segment),sel('taxon','Identificación',['Dp','D?'],d.taxon)+sel('sex','Sexo',['Hembra','Macho','Incierto'],d.sex)+sel('dup','Duplicación',['Sin indicio','Posible repetición','Ya registrado'],d.dup)+sel('behavior','Primera conducta',['Vuelo','Reposo','Néctar floral','Oviposición','Cópula'],d.behavior)+inp('resource','Planta / recurso',d.resource)+inp('additional','Conductas adicionales / notas',d.additional),a=>{if(!a.taxon||!a.sex||!a.dup||!a.behavior)return 'Completa los campos obligatorios.';if(/Néctar floral|Oviposición/i.test(a.behavior+' '+a.additional)&&!a.resource)return 'Identifica la planta.';if(a.sex==='Macho'&&/Oviposición/i.test(a.behavior+' '+a.additional))return 'Revisa sexo y conducta.';if(a.dup==='Ya registrado')s.excluded++;else s.A1.push({...a,segment:s.segment,time:observedAt});});dlg.querySelector('form').oninput=e=>draft=Object.fromEntries(new FormData(e.currentTarget));}\nfunction pointRow(){let s=S(),k=s.active;modal('Observación '+k,sel('taxon','Identificación',['Dp','D?','Otro visitante'])+inp('detail','Detalle si es otro visitante')+sel('behavior','Conducta',['Vuelo','Reposo','Néctar floral','Oviposición','Cópula','No determinada'])+inp('resource','Planta / recurso'),a=>{if(!a.taxon||!a.behavior||a.taxon==='Otro visitante'&&!a.detail)return 'Completa identificación y conducta.';if(/Néctar floral|Oviposición/.test(a.behavior)&&!a.resource)return 'Identifica la planta.';s[k].rows.push(a);})}\nfunction plant(id){let s=S(),k=filter;modal(id+' · unidad ficticia',sel('status','Inspección',['Completa','Parcial','No inspeccionada'])+inp('reason','Motivo si parcial/no inspeccionada')+(k==='L1'?`\u003cp>Vacío = sin dato. No se asignan ceros automáticamente.\u003c/p>\u003cdiv class=\"grid\">${codes.map(c=>inp(c,c,'','number')).join('')}\u003c/div>`:`\u003cp>0 = ausencia verificada; 1–3 = proporción de la unidad.\u003c/p>${['Botones','Flores','Frutos'].map((l,i)=>sel('f'+i,l,['0','1','2','3'])).join('')}${sel('visitor','Visitantes',['Sin visitantes','Monarca identificada','Danaus pendiente','Otro visitante','No evaluado'])}${inp('behavior','Conducta / nota')}`),a=>{if(!a.status||a.status!=='Completa'&&!a.reason)return 'Indica estado y limitación.';const fields=k==='L1'?codes:['f0','f1','f2'];if(a.status==='Completa'&&fields.some(f=>!num(a[f])))return 'Completa todas las categorías.';if(a.status==='No inspeccionada'&&fields.some(f=>a[f]!==''))return 'No inspeccionada no lleva conteos.';if(k==='F1'&&a.status==='Parcial'&&fields.some(f=>a[f]==='0'))return 'Deja sin dato las fases cuya ausencia no puedas verificar.';if(k==='F1'&&a.status!=='No inspeccionada'&&(!a.visitor||!['Sin visitantes','No evaluado'].includes(a.visitor)&&!a.behavior))return 'Documenta visitantes y conducta.';s[k][id]=a;})}\nfunction action(a){tick();stamp=Date.now();let [x,v]=a.split(':'),s=S(),k=s.active;switch(x){case'mode':if(mode!==v){if(k&& !confirm('Cambiar de modo pausa el ensayo actual.'))return;if(['P1','P2'].includes(k))return alert('Cierra el punto antes de cambiar de modo.');s.active='';mode=v;draft=null;}break;case'view':view=v;break;case'walk':if(k==='A1'){s.elapsed=s.P2.status?(s.P1.status?1800:1200):600;s.segment=s.elapsed===600?'Bosque':s.elapsed===1200?'Jardines':'Pasto'}break;case'start':s.stage='adults';s.active='A1';break;case'node':if(segs.includes(v)){if(s.stage==='adults'&&!['P1','P2'].includes(k)){s.segment=v;}else return alert('Termina la técnica activa.');}else if(['P1','P2'].includes(v)){if((v==='P2'&&s.elapsed\u003c600)||(v==='P1'&&(!s.P2.status||s.elapsed\u003c1200)))return alert('Avanza primero por la ruta P2 → P1.');if(s.stage!=='adults'||['P1','P2'].includes(k)||s[v].closed)return alert('Punto no disponible en este estado.');if(s[v].elapsed>0)return alert('Punto interrumpido: revisa el ensayo antes de reiniciar.');s.active=v;}else{if(s.stage!=='plants')return alert('Las plantas se revisan después de adultas.');filter=v;}break;case'adult':return adult();case'simulate':if(mode==='virtual')return adult();break;case'pause':s.active=k==='A1'?'':'A1';break;case'duplicate':if(k==='A1'&&confirm('¿Individuo reconocido como ya registrado?'))s.excluded++;break;case'inc':return modal('Incidental · no entra a T1',inp('place','Lugar')+inp('taxon','Taxón')+sel('stage','Etapa',['Adulta','Huevo','Larva','Crisálida','Otra'])+sel('certainty','Certeza',['Confirmada','Pendiente'])+inp('behavior','Observación'),a=>{if(Object.values(a).some(v=>!v))return 'Completa la ficha.';s.INC.push(a)});case'sample':if(!s[k].closed)s[k].samples.push(+v);else alert('Punto finalizado: no se agregan instantes.');break;case'many':return modal('Máximo observado en este instante',inp('count','Cantidad (8 o más)','','number'),a=>{if(s[k].closed||!num(a.count)||+a.count\u003c8)return 'Cantidad inválida o punto finalizado.';s[k].samples.push(+a.count)});case'pointRow':return pointRow();case'advance':s[k].elapsed=600;s[k].closed=true;break;case'interrupt':s[k].interrupted=true;s[k].closed=true;break;case'finishPoint':return modal('Cierre '+k,inp('pending','Danaus pendientes','','number')+ck('zero','Confirmo búsqueda sin detecciones de monarca ni Danaus pendientes')+inp('reason','Motivo si interrumpido'),a=>{let m=s[k],dp=m.rows.some(r=>r.taxon==='Dp'),u=m.rows.some(r=>r.taxon==='D?');if(!m.closed)return 'Finaliza los diez minutos o documenta interrupción.';if(!num(a.pending)||(max(k)>0)!==dp||(+a.pending>0)!==u)return 'Concilia máximo y fichas Dp/D?.';if(!dp&&!u&&!a.zero||a.zero&&(dp||u))return 'Confirma correctamente el esfuerzo sin detecciones.';if(m.interrupted&&!a.reason)return 'Documenta la interrupción.';m.status=m.interrupted?'P':'C';m.pending=+a.pending;s.active='A1'});case'endAdults':if(s.elapsed\u003c1800)return alert('Completa los tres tramos.');if(!s.P1.status||!s.P2.status)return alert('Cierra P1 y P2 primero.');return modal('Cierre T1 · ensayo',inp('distance','Distancia recorrida (m)','','number')+sel('conditions','Condiciones mantenidas',['Sí','No'])+ck('zero','Confirmo búsqueda sin detecciones aceptadas ni pendientes')+inp('reason','Motivo si parcial'),a=>{if(!num(a.distance)||!+a.distance||!a.conditions)return 'Declara esfuerzo y condiciones.';if((a.distance!=='550'||a.conditions!=='Sí')&&!a.reason)return 'Documenta la desviación.';if(!s.A1.length&&!a.zero||s.A1.length&&a.zero)return 'Revisa confirmación de cero.';s.active='';s.stage='plants';filter='L1';});case'unit':return plant(v);case'review':return modal('Revisión de cobertura',`\u003cp>L1: ${Object.keys(s.L1).length}/3 · F1: ${Object.keys(s.F1).length}/2. Panel reducido ficticio.\u003c/p>\u003cp>Los módulos incompletos no equivalen a ausencia de organismos.\u003c/p>`+ck('ok','Confirmo que es solo un ensayo'),a=>{if(!a.ok)return 'Confirma el ensayo.';s.stage='done'});case'cancel':dlg.close();return;}render()}\ndocument.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&!el.disabled){tick();action(el.dataset.a);tick()}});document.addEventListener('keydown',e=>{const el=e.target.closest('svg [data-a]');if(el&&['Enter',' '].includes(e.key)){e.preventDefault();action(el.dataset.a)}});setInterval(tick,1000);render();tick();})();\n\u003c/script>\u003c/html>\n";
 
 // El gemelo lee el cuaderno. Las marcas son referencias visuales del equipo, nunca observaciones.
-let twinPage="route", twinLayer="points", twinId="", twinPlacing=false, twinOther="",twinLinks=[];
+let twinPage="evolution", twinLayer="points", twinId="", twinPlacing=false, twinOther="",twinLinks=[];
 const pinShape=[[517,100],[461,114],[332,187],[283,248],[247,259],[160,305],[160,375],[153,389],[153,430],[144,459],[139,505],[133,542],[127,600],[115,650],[150,640],[201,623],[242,592],[322,581],[354,570],[421,408],[442,337],[463,301],[491,239],[502,185],[508,155],[512,118]].map(([x,y])=>[Math.round(680-y),x-66]);
 function inPlot([x,y]){
  let yes=false;
@@ -8413,26 +8571,516 @@ function previousSessions(s){
  return db.sessions.filter(z=>z!==s&&sameStudy(s,z)&&z.end&&z.date<=s.date&&(z.date!==s.date||z.end<=s.start))
  .sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
 }
-function compareSessions(s,t){
- const rows=[];
- const accepted=(x,k)=>x.modules[k].status==="C"&&tabState(x,k)==="done";
- const metric=(label,k,get,ok=true)=>{
-  const value=x=>x&&accepted(x,k)?get(x):"—";
-  rows.push([label,value(t),value(s),ok&&t&&accepted(t,k)&&accepted(s,k)]);
- };
- const match=t&&t.config.route===s.config.route;
- metric("Adultas en T1","A1",x=>summary(x).adult,match&&t.modules.A1.distance===s.modules.A1.distance&&t.modules.A1.effective===s.modules.A1.effective);
- for(const k of ["P2","P1"])metric("Máx. en "+k,k,x=>isNum(x.modules[k].max)?num(x.modules[k].max):"—",match&&t.config[k.toLowerCase()]===s.config[k.toLowerCase()]&&timingOK(s.modules[k])&&timingOK(t.modules[k]));
- if(s.type==="FULL"){
-  const samePanel=k=>t&&t.type==="FULL"&&JSON.stringify(unitsOf(s,k).map(p=>plotKey(s,k,p)).sort())===JSON.stringify(unitsOf(t,k).map(p=>plotKey(t,k,p)).sort());
-  const hostMatch=samePanel("L1");
-  metric("Huevos H*","L1",x=>summary(x).eggs,hostMatch);
-  metric("Larvas","L1",x=>summary(x).confirmedLarvae,hostMatch);
-  metric("Con flor abierta","F1",x=>x.F1.filter(r=>r.status==="C"&&num(r.flowers)>0).length,samePanel("F1"));
+
+// Consultas del gemelo. Las jornadas y el catálogo se leen sin escribir en la base.
+const evolution=(()=>{
+ const layers=[["flowers","Floración","F1"],["eggs","Huevos","L1"],["larvae","Larvas","L1"],["adults","Adultas","A1"]];
+ const unitName={flowers:"con flores",buds:"con botones",fruit:"con frutos",eggs:"huevos H*",larvae:"larvas",adults:"adultas en T1"};
+ const panelFor=v=>v==="adults"?"A1":v==="eggs"||v==="larvae"?"L1":"F1";
+ const isNumCount=x=>typeof x!=="boolean"&&String(x??"").trim()!==""&&int(x);
+ const signed=n=>n>0?"+"+n:String(n);
+ const short=p=>String(p.id).replace(/^ENS-/,"");
+ const day=s=>prettyDate(s.date)+" · "+s.start;
+ const phaseText={buds:"Botones",flowers:"Flores abiertas",fruit:"Frutos"};
+ const phaseHint=["Ausencia observada","Hasta un tercio","Más de un tercio y hasta dos tercios","Más de dos tercios"];
+ const available=x=>x&&!x.cancelled&&opened(x)&&["practice","school","systematic"].includes(x.series);
+ const prior=(x,s)=>x!==s&&x.end&&sameStudy(x,s)&&(x.date<s.date||x.date===s.date&&x.end<=s.start);
+ const idOf=(s,k,p)=>JSON.stringify([plotKey(s,k,p),k==="L1"?[s.config.unit,s.config.definition]:null,s.config.method]);
+ function units(s,k){
+  if(!s||s.type!=="FULL"||!["L1","F1"].includes(k))return [];
+  const list=skipReserve(s,k),seen=new Set(),repeat=new Set(),byId=new Map(),dups=new Set();
+  for(const p of list){if(seen.has(p.id))repeat.add(p.id);seen.add(p.id)}
+  for(const r of s[k]){if(byId.has(r.plantId))dups.add(r.plantId);byId.set(r.plantId,r)}
+  return list.map(p=>{
+   const row=byId.get(p.id),loss=k==="L1"&&s.losses.find(x=>x.plantId===p.id),draft=s.fieldDrafts?.[k+":"+p.id],id=idOf(s,k,p);
+   const blocked=["NR","CA"].includes(s.modules[k]?.status);
+   const valid=row&&(k==="F1"?["buds","flowers","fruit"].every(n=>isNumCount(row[n])&&+row[n]<=3)&&row.visitor&&row.time:codes.every(n=>isNumCount(row[n])));
+   const state=blocked?"Sin muestreo":repeat.has(p.id)||dups.has(p.id)?"ID repetido":row?.review?.status==="rejected"?"Rechazada":loss||row?.status==="NR"?"Sin revisar":!row?draft?"Borrador":"Pendiente":row.status==="P"?"Parcial":row.status==="C"&&valid?"Completa":"Incompleta";
+   const xy=s.series==="example"?p.xy:twinPin(plotKey(s,k,p));
+   return {p,id,state,xy,row,loss,draft:!!draft,valid:state==="Completa"};
+  });
  }
- return `<div class="tw-comp"><div><b>Indicador</b><b>Previa</b><b>Actual</b><b>Cambio</b></div>${rows.map(([label,a,b,ok])=>`<div><span>${label}</span><span>${E(a)}</span><b>${E(b)}</b><span>${ok&&isNum(a)&&isNum(b)?(b>a?"+":"")+(b-a):"—"}</span></div>`).join("")}</div>
- <p class="tw-tip">Datos provisionales de módulos completos. «—» indica dato pendiente o condiciones no comparables. Para calcular cambios se comprueban el recorrido y el esfuerzo o las unidades del panel. Los puntos son máximos independientes.</p>`;
-}
+ function measure(u,key){
+   if(!u?.valid)return null;
+   const r=u.row;
+   return key==="larvae"?larvaCodes.reduce((sum,c)=>sum+Number(r[c]),0):Number(r[key==="eggs"?"H*":key]);
+ }
+ function interveningChanges(s,t,k){
+   const changed=new Set();
+   if(!t||!prior(t,s))return changed;
+   for(const x of s.series==="example"?examples():db.sessions){
+    if(x.type!=="FULL"||!(x.id===s.id||(prior(t,x)&&prior(x,s))))continue;
+    for(const r of x[k])if(r.management==="Reemplazo"&&(!r.managementDate||r.managementDate>=t.date&&r.managementDate<=s.date))changed.add(r.plantId);
+   }
+   return changed;
+ }
+ function paired(s,t,key){
+  const changes=interveningChanges(s,t,panelFor(key));
+  const k=panelFor(key),ph=k==="F1";
+  const all=units(s,k),old=t&&prior(t,s)?units(t,k):[],before=new Map(old.map(o=>[o.id,o]));
+  const rows=all.map((o,index)=>{
+   const prev=before.get(o.id),a=measure(prev,key),b=measure(o,key),replaced=changes.has(o.p.id);
+   const pair=a!==null&&b!==null&&!replaced;
+   const kind=b===null?"missing":!pair?"single":a===b?"same":!a?"in":!b?"out":b>a?"more":"less";
+   const why=b===null?o.state:replaced?"Reemplazo":!t?"Primera lectura":!prev?"Sin coincidencia":!prev.valid?"Previa · "+prev.state:"";
+   return {...o,index,prev,a,b,pair,kind,why};
+  });
+  const pairs=rows.filter(o=>o.pair),valid=rows.filter(o=>o.valid);
+  const sum=(arr,fn)=>arr.length?arr.reduce((n,r)=>n+(ph?+(fn(r)>0):fn(r)),0):null;
+  const now=sum(pairs,r=>r.b),then=sum(pairs,r=>r.a);
+  const changed=pairs.filter(r=>r.a!==r.b),gains=pairs.filter(r=>r.kind==="in"),losses=pairs.filter(r=>r.kind==="out");
+  return {s,t,k,key,rows,old,pairs,valid,now,then,changed,gains,losses,
+   value:sum(valid,r=>r.b),previous:sum(old.filter(x=>x.valid),r=>measure(r,key)),
+   missing:rows.filter(r=>!r.valid),single:rows.filter(r=>r.valid&&!r.pair),prevValid:old.filter(x=>x.valid).length};
+ }
+ function adultMeasure(s,k){
+   if(!s)return null;
+   const m=s.modules[k];if(["NR","CA"].includes(m.status))return null;
+   if(k!=="A1")return isNumCount(m.max)?+m.max:null;
+   const q=summary({...s,A1:s.A1.filter(r=>r.review?.status!=='rejected')});return q.adult>0||m.zero==="yes"&&["C","P"].includes(m.status)&&!s.A1.length?q.adult:null;
+ }
+ function adultReason(s,t,k){
+   if(!t||!prior(t,s))return "Falta una visita previa compatible";
+   const both=[s,t],a=s.modules[k],b=t.modules[k];
+   if(both.some(x=>x.modules[k].status!=="C"||tabState(x,k)!=="done"))return "Falta completar el módulo en una de las visitas";
+   if(both.some(x=>x[k].some(r=>r.review?.status==="rejected")))return "Hay registros rechazados por revisar";
+   if(both.some(x=>adultMeasure(x,k)===null))return "Falta confirmar el conteo o la ausencia";
+   if(!s.config.route||!s.config.method)return "Define el método y la ruta en el catálogo para futuras comparaciones";
+   if(s.config.route!==t.config.route)return "Las rutas son distintas";
+   if(both.some(x=>x.modules[k].conditions!=="yes"||!adultWeather(x)))return "Faltan condiciones válidas de observación";
+   if(both.some(x=>!(x.modules[k].start>="10:00"&&x.modules[k].end&&x.modules[k].end<="14:00"&&x.modules[k].end>x.modules[k].start)))return "Revisa el intervalo de observación de 10 a 14 h";
+   if(k!=="A1"){
+     if(!s.config[k.toLowerCase()]||s.config[k.toLowerCase()]!==t.config[k.toLowerCase()])return "El punto no está definido o cambió de referencia";
+     return timingOK(a)&&timingOK(b)?"":"Se requieren 10 minutos continuos en el punto";
+   }
+   if(both.some(x=>x.A1.some(r=>r.possibleDuplicate==="yes"&&!["distinct","excluded"].includes(r.duplicateDecision))))return "Revisa posibles repeticiones";
+   if(!(+a.distance>0&&+a.distance===+b.distance))return "La distancia falta o cambió";
+   if(!(+a.effective>0&&+a.effective===+b.effective))return "El tiempo efectivo falta o cambió";
+   return "";
+ }
+ const adultOK=(s,t,k)=>!adultReason(s,t,k);
+ // Visitas de ejemplo aisladas en memoria. Ninguna pasa a db, exportación o captura.
+ let samples=null;
+ function examples(){
+  if(samples)return samples;
+  const spots=[[72,85],[126,93],[180,95],[242,109],[302,117],[357,126],[109,151],[163,152],[222,154],[279,157],[334,184],[397,195],[157,222],[216,221],[270,222],[323,250],[381,262],[278,290],[370,334],[450,350]];
+  const catalog=k=>spots.map((xy,i)=>({id:(k==="F1"?"F":"H")+String(i+1).padStart(2,"0"),species:k==="F1"?["Salvia","Lantana","Cardo","Bouvardia"][i%4]:"Hospedera de ejemplo",location:"Sector "+(i<6?"A":i<12?"B":"C"),definition:"Planta completa",reference:"Didáctica",xy}));
+  const config={site:"Jardín de ejemplo",route:"Circuito de ejemplo",method:"Demostración",length:"550",panel:"Ejemplo H",sentinelVersion:"Ejemplo F",unit:"Planta",p1:"Jardín",p2:"Bosque",sentinels:catalog("F1"),hosts:catalog("L1")};
+  samples=Array.from({length:12},(_,m)=>{
+   const d=new Date(2027,2+m,12,12),date=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),"12"].join("-");
+   const s={date,site:config.site,id:"EJ-"+m,config,type:"FULL",observer:"A",recorder:"B",series:"example",start:"10:00",end:"12:30",review:{state:"draft"},weather:{start_tempSource:"Ejemplo",start_temp:String([20,21,24,24,23,23,21,19,18,17,16,19][m]),start_rain:"no",start_sky:"clear",start_wind:"1"},modules:{},losses:[],A1:[],P1:[],P2:[],F1:[],L1:[],INC:[]};
+   for(const k of ["A1","P2","P1","F1","L1"])s.modules[k]={...mod(),status:"C",conditions:"yes",zero:"no",start:"10:00",end:k==="A1"?"10:50":"10:10",distance:"550",effective:"30"};
+   const n=[5,9,12,12,15,11,8,12,16,13,7,4][m];
+   config.sentinels.forEach((p,i)=>{
+    const has=(m===2||m===3)?(m===3&&i===17||i<n&&!(m===3&&i===1)):((i*7+m*3)%20<n);
+    const missing=m===3&&i===6;
+    const r={plantId:p.id,id:"F-"+i,status:missing?"NR":"C",time:"11:"+String(30+i),buds:missing?"":String((i+m)%4),fruit:missing?"":String((i+m*2)%4),flowers:missing?"":has?(m===2||m===3?"1":String(1+(i+m)%3)):"0",visitor:missing?"":has&&(i+m)%4===0?"Abeja":"No evaluado",limitation:missing?"Acceso obstruido":"",photos:[]};
+    if(i===1&&m===3){r.management="Poda";r.managementDate="2027-05-30";r.note="Ejemplo de manejo registrado entre visitas."}
+    if(missing)s.modules.F1.status="P";s.F1.push(r);
+    const h={plantId:config.hosts[i].id,id:"H-"+i,status:"C",time:"11:"+String(i).padStart(2,"0"),photos:[]};
+    codes.forEach(c=>h[c]="0");h["H*"]=(i*3+m)%20<[2,4,7,12,9,6,3,8,14,10,4,1][m]?"1":"0";
+    if((i*7+m)%20<2+m%6)h["L"+(1+i%5)]="1";s.L1.push(h);
+   });
+   for(let i=0;i<[3,5,8,11,9,5,4,9,15,12,6,2][m];i++)s.A1.push({taxon:"Dp",segment:habitatNames[(i*3+m)%5],possibleDuplicate:"no",behavior:["V"]});
+   for(const k of ["P2","P1"]){
+    const q=k==="P1"?1+m%4:1+(m+2)%3;
+    Object.assign(s.modules[k],{max:String(q),pending:"0",start:k==="P2"?"10:10":"10:30",end:k==="P2"?"10:20":"10:40"});
+    s[k].push({taxon:"Dp",sightingCount:q});
+   }
+   return s;
+  });
+  return samples;
+ }
+
+
+ let state;
+ function reset(demo=false){
+  const s=S(),here=view==="session"&&opened(s);
+  const k=here&&tab==="L1"?"eggs":here&&tab==="F1"?"flowers":here&&adultModule(tab)||s?.type==="BRIEF"?"adults":s&&!s.F1.length?(s.L1.length?"eggs":s.A1.length||s.P1.length||s.P2.length?"adults":"flowers"):"flowers";
+  state={demo,key:demo?"flowers":k,active:demo?"EJ-3":S()?.id,ref:"",pick:null,filter:"",visual:"auto",quiz:false};
+ }
+ function visits(){
+   return state.demo?examples():db.sessions.filter(available).slice().sort((x,y)=>(x.date+x.start).localeCompare(y.date+y.start));
+ }
+ function context(){
+   const list=visits(),s=list.find(x=>x.id===state.active)||list.at(-1);
+   if(!s)return {list};
+   if(s.type!=="FULL")state.key="adults";
+   const key=state.key,k=panelFor(key),refs=list.filter(x=>prior(x,s)&&(k==="A1"||x.type==="FULL")).reverse();
+   const t=refs.find(x=>x.id===state.ref)||refs[0];
+   const measurements=k==="A1"?null:paired(s,t,key);
+   return {s,t,list,refs,k,key,measurements};
+ }
+ const b=(action,txt,cls="",etc="")=>`<button type="button" data-ev="${action}" class="${cls}" ${etc}>${txt}</button>`;
+ const fmtN=n=>n==null?"—":String(n);
+ const tag=(x)=>x.series==="example"?"Ejemplo":x.series==="practice"?"Práctica":x.series==="school"?"Escolar":"Serie científica";
+ const dateLabel=x=>E(day(x)+" · "+tag(x)+(x.series==="example"?"":" · "+x.id.slice(-6)));
+ const titleCase=s=>s.charAt(0).toUpperCase()+s.slice(1);
+ const qty=(n,a,c)=>n+" "+(n===1?a:c);
+ function description(o,k){
+  if(!o.pair)return o.why;
+  const phase=panelFor(k)==="F1";
+  if(phase&&o.kind==="in")return k==="flowers"?"Ahora con flores":k==="fruit"?"Ahora con frutos":"Ahora con botones";
+  if(phase&&o.kind==="out")return k==="flowers"?"Ahora sin flores":k==="fruit"?"Ahora sin frutos":"Ahora sin botones";
+  return ({in:"Nueva detección",out:"Ahora sin detección",more:phase?"Subió de categoría":"Aumentó el conteo",less:phase?"Bajó de categoría":"Bajó el conteo",same:"Sin cambio"})[o.kind];
+ }
+ function insight(d){
+   if(!d.valid.length)return d.rows.length?"Aún no hay revisiones completas para este indicador.":"Sin unidades en el catálogo de la visita.";
+   if(!d.t)return "Esta visita sirve de referencia. Podrás comparar las plantas al registrar la siguiente visita compatible.";
+   if(!d.pairs.length)return !d.prevValid?"La visita previa no tiene unidades completas.":"No hay unidades comparables. Revisa las etiquetas, el catálogo o la fecha de referencia.";
+   const diff=d.now-d.then;
+   if(!d.changed.length)return "Sin cambios en "+qty(d.pairs.length,"unidad comparable","unidades comparables")+".";
+   const n=d.changed.length;
+   let result=diff===0?"El total se mantuvo, pero "+(n===1?"cambió una planta.":"cambiaron "+n+" plantas."):qty(n,"planta cambió","plantas cambiaron")+" respecto a la visita previa.";
+   if(d.k==="F1"&&(d.gains.length||d.losses.length)){
+     const indicator={flowers:"flores",buds:"botones",fruit:"frutos"}[d.key];
+     if(d.gains.length===1&&d.losses.length===1)result+=" "+short(d.gains[0].p)+" ahora tiene "+indicator+" y "+short(d.losses[0].p)+" ya no.";
+     else result+=" De ausencia a presencia · "+d.gains.length+". De presencia a ausencia · "+d.losses.length+".";
+   }
+   return result;
+ }
+ const iconMap={flowers:"bloom",buds:"buds",fruit:"seed",eggs:"egg",larvae:"larva",adults:"monarch"};
+ function defs(){
+  return `<svg class="ev-defs" aria-hidden="true" width="0" height="0"><defs>
+  <g id="ev-leaf"><path d="M-1 17Q-5 6-2-10" stroke="#416948" stroke-width="2.4" fill="none"/>
+   <path d="M0 12Q-16 15-21-2Q-5-5 0 12" fill="#528350"/><path d="M0 9Q2-9 20-9Q19 7 0 9" fill="#78a04f"/>
+   <path d="M-15 2L-1 12L14-4" stroke="#d2e7a7" fill="none" stroke-width="1.4"/></g>
+  <g id="ev-bloom"><use href="#ev-leaf"/><g transform="translate(-3 -8)">${Array.from({length:8},(_,n)=>`<ellipse transform="rotate(${n*45})" cy="-8.5" ry="7" rx="4.6" fill="${n%2?"#fa9840":"#eb732d"}" stroke="#b65222" stroke-width="0.7"/>`).join("")}<circle r="6.5" fill="#763c21"/><circle r="4.5" fill="#ffcc51"/></g></g>
+  <g id="ev-buds"><use href="#ev-leaf"/><path d="M-1 4L-11-10M0 6L7-13" stroke="#28694b" stroke-width="2"/>${[[-11,-11],[8,-13],[-3,-17]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="7" fill="#cf6770" stroke="#842649"/>`).join("")}</g>
+  <g id="ev-seed"><use href="#ev-leaf"/><path d="M0 4Q-25-6-11-22Q2-19 0 4M1 4Q-2-19 12-21Q20-6 1 4" stroke="#7f581c" stroke-width="2" fill="#daa347"/></g>
+  <g id="ev-egg"><use href="#ev-leaf"/><ellipse rx="9" ry="12" cy="-5" fill="#fffbea" stroke="#aa7c29" stroke-width="2"/><path d="M0-16V6M-3-15Q-9-2-3 5M3-15Q9-2 3 5" stroke="#dcc681" stroke-width="1.5" fill="none"/></g>
+  <g id="ev-larva"><use href="#ev-leaf"/><path d="M-15 5Q-8-19 7-6L15-12" fill="none" stroke-linecap="round" stroke-width="11" stroke="#152d24"/><path d="M-15 5Q-8-19 7-6L15-12" fill="none" stroke-width="10" stroke="#f3cb4f" stroke-dasharray="4 5"/><path d="M-15 5Q-8-19 7-6L15-12" fill="none" stroke-width="10" stroke="#fffdf1" stroke-dasharray="2 7" stroke-dashoffset="-4"/></g>
+  <g id="ev-monarch" stroke="#2f2920" stroke-width="2.1" stroke-linejoin="round">${[-1,1].map(z=>`<g transform="scale(${z} 1)"><path d="M0-5Q13-24 21-19Q26-6 7 2Q19 3 13 13Q5 20 0 4Z" fill="#ed8528" stroke-width="3"/><path d="M0-3L17-15M1 0L19-6M1 3L12 10M1 1L10 1M0-5L4-14" stroke-width="1.2" fill="none"/><circle cx="19" cy="-15" r="1.6" fill="white" stroke="none"/></g>`).join("")}<path d="M0-6V8"/></g>
+  <g id="ev-missing"><circle r="15" stroke="#818d83" fill="#fff" stroke-width="2" stroke-dasharray="4 4"/><path d="M-7 0H7" stroke="#626d65" stroke-width="3"/></g>
+  </defs></svg>`;
+ }
+ const glyph=(what,cls="")=>`<svg class="ev-glyph ${cls}" viewBox="-25 -25 50 50" aria-hidden="true"><use href="#ev-${what}"/></svg>`;
+ function visual(d){
+  const located=d.rows.filter(o=>o.xy),has=located.length>0,plan=has&&state.visual!=="grid";
+  const marks=plan?located:d.rows;
+  return `<div class="ev-visual ${plan?"plan":""}">
+   <div class="ev-visualtop"><span>${plan?(state.demo?"Jardín ilustrativo":"Ubicaciones del catálogo"):(d.k==="F1"?"Centinelas":"Hospederas")}</span>
+    ${has?b("toggle",plan?"Ver cuadrícula":"Ver plano","ev-link"):`<small>Sin ubicaciones · por código</small>`}</div>
+   ${plan?`<div class="ev-land">${scene(d)}${marks.map(o=>dot(o,d.key,true)).join("")}</div>`:`<div class="ev-grid ${marks.length>25?"many":""}">${marks.map(o=>dot(o,d.key,false)).join("")}</div>`}
+   <div class="ev-legend">${d.pairs.length?`<span><i>+</i>${d.k==="F1"?"Apareció":"Nueva detección"}</span><span><i>−</i>${d.k==="F1"?"Ya no se vio":"Ahora sin detección"}</span>`:""}<span><i class="ev-unknown">○</i>Sin dato</span>${d.changed.some(o=>["more","less"].includes(o.kind))?`<span>↑ ↓ ${d.k==="F1"?"Cambió de categoría":"Cambió el conteo"}</span>`:""}</div>
+   ${plan&&marks.length<d.rows.length?`<p>${d.rows.length-marks.length} sin ubicar. La cuadrícula incluye todas.</p>`:""}
+   ${plan&&!state.demo?'<p>Posiciones manuales actuales, sin GPS. Si hay marcas juntas, usa la cuadrícula.</p>':""}</div>`;
+ }
+ function dot(o,key,plan){
+  const symbol=({in:"+",out:"−",more:"↑",less:"↓"})[o.kind]||"";
+  const pic=glyph(o.b===null?"missing":o.b?iconMap[key]:"leaf");
+  const label=short(o.p);
+  return b("item",pic+`<span>${E(label)}</span>${symbol?`<b>${symbol}</b>`:""}`,"ev-unit "+o.kind+(o.b===0?" empty":""),`data-index="${o.index}" aria-label="${E(o.p.id+" · "+description(o,key)+" · "+fmtN(o.b))}" ${plan?`style="left:${Math.min(95,Math.max(5,o.xy[0]/6.1))}%;top:${Math.min(93,Math.max(7,o.xy[1]/4.9))}%"`:""}`);
+ }
+ function scene(d){
+  const path=pinShape.map(x=>x.join(",")).join(" ");
+  const trees=[[12,285,40],[5,347,42],[50,373,39],[98,398,29],[127,441,49],[175,474,53],[582,12,48],[510,3,35],[592,77,23]];
+  return `<svg class="ev-base" viewBox="0 0 610 490" aria-hidden="true">
+    <defs><linearGradient id="ev-field" x2=".8" y2="1"><stop stop-color="#d2e5b5"/><stop offset=".6" stop-color="#e8ebc4"/><stop offset="1" stop-color="#b7d39d"/></linearGradient>
+    <pattern id="ev-pat" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M6 12l3 5 3-7M22 28l2 3 2-5" stroke="#789767" fill="none" opacity=".25" stroke-width="1.5"/></pattern>
+    <clipPath id="ev-clip"><polygon points="${path}"/></clipPath></defs>
+    <rect width="610" height="490" fill="#eef1de"/>
+    ${Array.from({length:20},(_,i)=>`<path d="M-70 ${-79+i*35}Q120 ${-130+i*37} 350 ${29+i*32}T760 ${93+i*29}" fill="none" stroke="#dfe5cd" stroke-width="1.4"/>`).join("")}
+    <polygon points="${path}" fill="url(#ev-field)" stroke="#fffef4" stroke-width="17" stroke-linejoin="round"/>
+    <g clip-path="url(#ev-clip)"><rect width="610" height="490" fill="url(#ev-pat)"/>
+    ${state.demo?'<path d="M581 452Q471 373 376 389T104 278Q67 228 301 299T375 128Q312 84 140 103" fill="none" stroke="#fff7d8" stroke-width="19" stroke-linecap="round"/><path d="M581 452Q471 373 376 389T104 278Q67 228 301 299T375 128Q312 84 140 103" fill="none" stroke="#c5ab7b" stroke-width="2.3" stroke-dasharray="6 6"/>':""}</g>
+    <polygon points="${path}" fill="none" stroke="#7c9e68" stroke-width="2"/>
+    ${trees.map(([x,y,r])=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="#54825a"/><circle cx="-5" cy="-7" r="${r*.86}" fill="#79a26a"/><circle cx="-12" cy="-12" r="${r*.55}" fill="#96b77a"/><path d="M-20 0Q-15-12-2-14" stroke="#b3cb91" stroke-width="3" fill="none"/></g>`).join("")}
+    <path d="M577 448l-25 14h-52" stroke="#804821" stroke-width="2.5" fill="none"/><circle cx="577" cy="448" r="7" fill="#ac582a"/>
+    <text x="490" y="469" text-anchor="end" fill="#633b1c" font-size="20" font-family="system-ui" font-weight="600">Acceso</text>
+    </svg>`;
+ }
+
+
+ function metricBlock(d){
+  const {s,t,k,key,rows,valid,pairs,changed,now,then,missing,single}=d;
+  const compared=t&&pairs.length;
+  const out=rows.filter(o=>!o.pair),prevOut=d.old.length-pairs.length;
+  const why=out.length>0&&out.length<=3?out.map(o=>short(o.p)+" ("+o.why.toLowerCase()+")").join(" · "):qty(out.length,"unidad actual","unidades actuales");
+  const basis=k==="F1"?"Centinelas "+unitName[key]:titleCase(unitName[key])+" en hospederas";
+  return `<div class="ev-sum"><div class="ev-metrics">
+   ${compared?`<div><b>${then}</b><small>Previa</small></div><strong>→</strong><div><b>${now}</b><small>Elegida</small></div><div class="ev-accent"><b>${changed.length}</b><small>Con cambios</small></div>`:`<div><b>${fmtN(d.value)}</b><small>${E(unitName[key])}</small></div><div><b>${valid.length}/${rows.length}</b><small>Revisadas</small></div>`}
+   </div><div class="ev-basis">${compared?E(basis+" · "+pairs.length+" de "+rows.length+" comparables"):E(qty(missing.length,"unidad sin dato completo","unidades sin dato completo"))}</div></div>
+   <div class="ev-finding">${E(insight(d))}</div>
+   ${t&&(out.length||prevOut)?`<div class="ev-explain">Sin comparar · ${E(why)}${prevOut!==out.length?" · "+prevOut+" de la visita previa":""}.</div>`:"" }`;
+ }
+ function trend(ctx){
+   const {list,s,k,key,measurements:d}=ctx;
+   if(!d||!d.valid.length||list.length<3)return "";
+   const eligible=list.filter(x=>x.type==="FULL"&&(x===s||x.end&&(prior(x,s)||prior(s,x)))&&x[k].length&&x.config[k==="L1"?"panel":"sentinelVersion"]===s.config[k==="L1"?"panel":"sentinelVersion"]);
+   if(eligible.length<3)return "";
+   const start=Math.max(0,eligible.indexOf(s)-11);
+   const points=eligible.slice(start,start+12).map(x=>({x,map:new Map(units(x,k).filter(o=>o.valid).map(o=>[o.id,measure(o,key)]))})).filter(pt=>pt.map.size);
+   if(points.length<3)return "";
+   const first=points[0].x,last=points.at(-1).x,replaced=interveningChanges(last,first,k);
+   const common=d.valid.filter(o=>!replaced.has(o.p.id)&&points.every(pt=>pt.map.has(o.id)));
+   if(!common.length)return '<details class="ev-extra"><summary>Serie de visitas</summary><p>No hay una misma planta con lectura completa en todas las fechas. Usa la comparación de dos visitas.</p></details>';
+   for(const pt of points)pt.n=common.reduce((sum,o)=>sum+(k==="F1"?+(pt.map.get(o.id)>0):pt.map.get(o.id)),0);
+   const max=Math.max(1,...points.map(pt=>pt.n));
+   const months=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+   const uniqueMonths=new Set(points.map(({x})=>x.date.slice(0,7))).size===points.length;
+   const name=k==="F1"?"Centinelas "+unitName[key]:key==="eggs"?"Huevos compatibles (H*)":"Larvas observadas";
+   const bars=points.map(({x,n},i)=>{
+    const label=uniqueMonths?months[+x.date.slice(5,7)-1]:"V"+(i+1);
+    return b("jump",`<b>${n}</b><span><i style="height:${100*n/max}%"></i></span><small>${label}</small>`,"",`data-n="${list.indexOf(x)}" title="${E(day(x))}" aria-label="${E(day(x)+" · "+n+" · "+name.toLowerCase())}" aria-current="${x===s}"`);
+   }).join("");
+   return `<section class="ev-chart"><h3>${E(name)}</h3>
+    <p>${E(prettyDate(first.date))} – ${E(prettyDate(last.date))} · ${points.length} visitas</p>
+    <div class="ev-bars">${bars}</div>
+    <p>${E(qty(common.length,"planta revisada","plantas revisadas"))} en todas las fechas. ${common.length!==d.pairs.length&&d.pairs.length?"La comparación de dos visitas incluye "+d.pairs.length+". ":""}Toca una barra para abrir esa visita.</p></section>`;
+ }
+ function sectors(d){
+  if(!d.t||d.pairs.length<2)return "";
+  const groups=field=>{
+   const groups=new Map();
+   for(const o of d.pairs){
+    const name=o.p[field]?.trim()||"Sin especificar";
+    if(!groups.has(name))groups.set(name,{name,n:0,prev:0,now:0,changed:0});
+    const g=groups.get(name);g.n++;g.prev+=d.k==="F1"?+(o.a>0):o.a;g.now+=d.k==="F1"?+(o.b>0):o.b;g.changed+=+(o.a!==o.b);
+   }
+   if(groups.size<2||groups.size===d.pairs.length||groups.size>24)return "";
+   return `<div class="tw-comp"><div><b>${field==="location"?"Sector":"Especie"}</b><b>Plantas</b><b>Previa</b><b>Elegida</b></div>${Array.from(groups.values(),g=>`<div><span>${E(g.name)}</span><span>${g.n}</span><span>${g.prev}</span><b>${g.now}</b></div>`).join("")}</div>`;
+  };
+  const where=groups("location"),what=groups("species");
+  if(!where&&!what)return "";
+  return `<details class="ev-extra"><summary>Comparar por ${where&&what?"sector y especie":where?"sector":"especie"}</summary><p>${E(d.k==="F1"?"Centinelas "+unitName[d.key]:titleCase(unitName[d.key]))} en la visita previa y la elegida. Solo se incluyen plantas comparables.</p>${where+what}</details>`;
+ }
+
+ function waitingList(d){
+   const grouped={changes:d.changed,missing:d.missing,single:d.single,all:d.rows};
+   const choices=[...(d.t?[["changes","Cambios"],["missing","Sin dato"],...(d.single.length?[["single","Sin par"]]:[])]:[["missing","Sin dato"]]),["all","Todas"]];
+   const current=choices.some(x=>state.filter===x[0])?state.filter:d.changed.length?"changes":d.missing.length?"missing":d.single.length&&d.t?"single":"all";
+   const list=grouped[current];
+   const row=o=>b("item",`<strong>${E(short(o.p))}</strong><span>${E(description(o,d.key))}<small>${E(o.p.species)}${o.draft&&o.row?" · Borrador aparte":""}${o.row?.photos?.length?" · Foto":""}</small></span><em>${o.pair?o.a+" → ":""}${fmtN(o.b)}</em><i>›</i>`,"ev-row",`data-index="${o.index}"`);
+   return `<div class="ev-headline"><h3>Por planta</h3><small>Abre una ficha para comparar</small></div>
+    <div class="ev-filters">${choices.map(([id,name])=>b("filter",name+" "+grouped[id].length,"",`data-id="${id}" aria-pressed="${current===id}"`)).join("")}</div>
+    <section class="ev-list">${list.slice(0,6).map(row).join("")||'<p>Sin unidades en este grupo.</p>'}
+    ${list.length>6?`<details><summary>Ver ${list.length-6} más</summary>${list.slice(6).map(row).join("")}</details>`:""}</section>`;
+ }
+ const adultNames={A1:"Transecto",P2:"Bosque · P2",P1:"Jardín · P1"};
+ function adultBoard(s,t){
+  const list=["A1","P2","P1"],accepted={...s,A1:s.A1.filter(r=>r.review?.status!=="rejected")},q=summary(accepted);
+  const rows=list.map(k=>{
+   const m=s.modules[k],a=adultMeasure(t,k),v=adultMeasure(s,k),ok=adultOK(s,t,k);
+   return `<div><div><b>${adultNames[k]}</b><small>${k==="A1"?E((m.distance||"—")+" m · "+(m.effective||"—")+" min"):"Máximo simultáneo"}</small></div><span>${fmtN(a)}</span><b>${fmtN(v)}</b><span>${ok?signed(v-a):"—"}</span></div>`;
+  }).join("");
+  const habitat=habitatNames.map(h=>[h,butterflyZone(accepted,h)]);
+  const reasons=new Map();
+  if(t)for(const k of list){
+    const reason=adultReason(s,t,k);if(!reason)continue;
+    if(!reasons.has(reason))reasons.set(reason,[]);
+    reasons.get(reason).push(k==="A1"?"T1":k);
+  }
+  return `<section class="ev-adults"><div class="ev-title"><div><small>Transecto · T1</small><h3>${fmtN(adultMeasure(s,"A1"))} adultas</h3><p>${q.pending} por identificar</p></div><i class="landscape monarch"></i></div>
+   <div class="tw-comp"><div><b>Método</b><b>Previa</b><b>Elegida</b><b>Cambio</b></div>${rows}</div>
+   ${reasons.size?`<details class="ev-extra"><summary>¿Por qué falta el cambio?</summary>${Array.from(reasons,([reason,ks])=>`<p><strong>${ks.join(" · ")}</strong> · ${E(reason)}.</p>`).join("")}</details>`:""}
+   <p>${!t?"Aún no hay una jornada previa compatible.":reasons.size?"El guion indica falta de datos o de condiciones comparables.":"Comparación con el mismo método y esfuerzo registrado."} Los máximos de cada punto se mantienen separados del transecto.</p>
+   <h3>Avistamientos por ambiente</h3>
+   <div class="ev-habitats">${habitat.map(([h,a],i)=>`<div><i class="landscape ${["meadow","river","forest","garden","orchard"][i]}"></i><div><b>${h}</b><span><i style="width:${100*a.value/Math.max(1,q.adult)}%"></i></span></div><span>${a.count?a.value:"—"}</span><small>${a.pending?a.pending+" ?":""}</small></div>`).join("")}</div>
+   <p>Solo adultas del transecto. «?» indica identificación pendiente. Sin esfuerzo por ambiente no se infiere preferencia. Los avistamientos no tienen posición individual.</p>
+   ${s===S()?b("adultOpen","Abrir registros de T1","ev-main"):""}</section>`;
+ }
+ function contextCard(s,t,d){
+   const weather=x=>{
+    const w=x.weather||{},rain={no:"Sin lluvia",drizzle:"Llovizna",light:"Lluvia ligera",moderate:"Lluvia moderada",heavy:"Lluvia intensa",yes:"Lluvia"};
+    return [isNum(w.start_temp)?w.start_temp+" °C":"Temp. sin dato",rain[w.start_rain]||"Lluvia sin dato",w.start_wind&&w.start_wind!=="NA"?"Beaufort "+w.start_wind:""].filter(Boolean).join(" · ");
+   };
+   const actions=(s.F1||[]).filter(r=>r.management&&r.management!=="No se conoce manejo"&&r.review?.status!=="rejected");
+   return `<details class="ev-extra"><summary>Clima, manejo y visitas florales</summary>
+    ${[s,t].filter(Boolean).map(x=>`<div class="ev-context"><b>${E(prettyDate(x.date))}</b><p>${E(weather(x))}</p>${x.management?`<p>Manejo · ${E(x.management)}</p>`:""}</div>`).join("")}
+    ${actions.length?`<h4>Manejo anotado en esta visita</h4>${actions.map(r=>`<p>${E([r.plantId,r.management,r.managementDate].filter(Boolean).join(" · "))}</p>`).join("")}`:""}
+    ${s.type==="FULL"?`<h4>Visitantes de centinelas</h4>${visitors(s)}`:""}
+    <p>El clima corresponde al inicio de la visita. La coincidencia entre una intervención y un cambio no demuestra su causa.</p>
+    </details>`;
+ }
+ function visitors(x){
+  const valid=units(x,"F1").filter(o=>o.valid&&o.row.visitor!==visitorNA),observed=valid.filter(o=>o.row.visitor!==visitorNone);
+  const nectar=observed.filter(o=>o.row.behaviorText==="Néctar floral observado"&&+o.row.flowers>0);
+  const grouped=new Map();
+  for(const o of observed)grouped.set(o.row.visitor,(grouped.get(o.row.visitor)||0)+1);
+  return valid.length?`<p>En ${observed.length} de ${valid.length} plantas evaluadas para visitantes hubo observaciones. En ${nectar.length} se anotó néctar con flores abiertas.</p><p>${E([...grouped].map(([v,n])=>v+" · "+n).join(" / "))}</p>`:"<p>Sin inspecciones completas con visitantes evaluados.</p>";
+ }
+ function noteGuide(d){
+   if(!d)return "Los totales del transecto excluyen identificaciones pendientes y posibles repeticiones sin resolver. El cálculo de cambios exige método y ruta definidos, módulos completos y esfuerzo comparable. Se conserva el máximo de cada punto.";
+   const type=d.k==="F1"?"En el resumen se cuentan plantas con presencia. En las fichas, 0 indica ausencia observada, 1 hasta un tercio, 2 más de un tercio y hasta dos tercios y 3 más de dos tercios. Las flechas también indican cambios de categoría.":d.key==="eggs"?"H* identifica huevos compatibles con Danaus. No confirma la especie.":"Se suman L1 a L5 y larvas de monarca de estadio incierto (L?). Se excluyen los registros sin identificación de especie (D?).";
+   return type+" Solo se comparan fichas completas de la misma unidad, sitio, método, versión y serie. Se excluyen las reservas, revisiones parciales, fichas rechazadas y unidades reemplazadas en el intervalo. Los borradores no modifican los valores guardados.";
+ }
+ function evidence(o,x,key){
+   const row=o?.row;
+   return `<article class="ev-proof"><div><strong>${E(day(x))}</strong><small>${E(o?.state||"Sin coincidencia")}</small></div>
+     ${row?`<p>${E(fieldUnitText(panelFor(key),row))}</p>
+      ${o.valid&&phaseText[key]?`<p>${phaseText[key]} · ${phaseHint[measure(o,key)]}</p>`:""}
+      ${[row.time?"Inspección · "+row.time:"",row.status!=="NR"?row.limitation:"",row.visitor?["Visitantes",row.visitor,![visitorNone,visitorNA].includes(row.visitor)?row.behaviorText:"",row.nectarContext].filter(Boolean).join(" · "):"",[row.management,row.managementDate].filter(Boolean).join(" · "),row.note,row.photo?"Referencia externa · "+row.photo:""].filter(Boolean).map(v=>`<p>${E(v)}</p>`).join("")}
+      ${row.photos?.length?`<div class="tw-photos">${row.photos.map((photo,i)=>`<button class="tw-photo" data-evidence="${E(photo.id)}" aria-label="Ver foto ${i+1} del ${E(x.date)}">Foto ${i+1}</button>`).join("")}</div>`:""}`:""}
+     ${o?.loss?`<p>${E(o.loss.reason)}</p>`:""}${o?.draft?"<p>Borrador pendiente de confirmación.</p>":""}
+    </article>`;
+ }
+ function detail(ctx,o){
+  const {s,t,k,key,refs}=ctx;
+  const history=refs.map(x=>[x,units(x,k).find(p=>p.id===o.id)]).filter(([x,y])=>y&&(y.row||y.loss)&&x!==t);
+  return `<section class="ev-detail">${b("back","‹ Volver a los cambios","ev-link")}
+   <div class="ev-detail-title">${glyph(o.b==null?"missing":o.b?iconMap[key]:"leaf")}<div><h3>${E(o.p.id)} · ${E(description(o,key))}</h3><p>${E([o.p.species,o.p.location].filter(Boolean).join(" · "))}</p></div></div>
+   ${!o.pair&&t?'<p>Esta unidad no se incluye en la comparación.</p>':""}
+   ${evidence(o,s,key)}${t?evidence(o.prev,t,key):""}
+   ${history.length?`<details class="ev-extra"><summary>Otras visitas anteriores · ${history.length}</summary>${history.map(([x,y])=>evidence(y,x,key)).join("")}</details>`:""}
+   ${s===S()&&s.series==="practice"?`<div class="tw-buttons">${b("locate",o.xy?"Ver ubicación":"Ubicar en plano")}${b("inspect",o.row||o.loss?"Abrir ficha":o.draft?"Retomar borrador":"Inspeccionar","primary")}</div>`:""}
+   <p class="ev-explain">${E(noteGuide(ctx.measurements))}</p></section>`;
+ }
+
+
+ function visitsBar(ctx){
+  const {s,list,t,refs}=ctx;
+  const idx=list.indexOf(s);
+  return `<div class="ev-visits"><div class="ev-date">
+    ${b("prev","‹","",`aria-label="Visita anterior" ${idx===0?"disabled":""}`)}
+    <label><select id="evDate" aria-label="Jornada a explorar">${list.map((x,i)=>`<option value="${i}" ${x===s?"selected":""}>${dateLabel(x)}</option>`).join("")}</select><strong>${E(prettyDate(s.date))} ▾</strong>
+    <small>${E(s.start)} · ${s.type==="FULL"?"Integral":"Breve"} · ${idx+1}/${list.length}</small></label>
+    ${b("next","›","",`aria-label="Siguiente visita" ${idx===list.length-1?"disabled":""}`)}</div>
+    ${list.length>1?`<div class="ev-range"><input type="range" step="1" min="0" max="${list.length-1}" value="${idx}" aria-label="Desplazar por visitas" aria-valuetext="${E(day(s))}" id="evSlider"><div><small>${E(prettyDate(list[0].date))}</small><small>${E(prettyDate(list.at(-1).date))}</small></div></div>`:""}
+    ${refs.length?`<label class="ev-ref">Comparar con<select id="evRef" aria-label="Visita de referencia">${refs.map((x,i)=>`<option value="${i}" ${x===t?"selected":""}>${E(day(x)+(state.demo?"":" · "+x.id.slice(-5)))}</option>`).join("")}</select></label>`:""}
+    </div>`;
+ }
+ function diagram(ctx){
+  const {s,k,key,measurements:d}=ctx;
+  const groups=k==="F1"?layers[0][0]:key;
+  const options=layers.filter(l=>s.type==="FULL"||l[2]==="A1");
+  const btn=(id,name)=>b("layer",name,"",`data-key="${id}" aria-pressed="${id===groups}"`);
+  return `<div class="ev-controls">${options.length>1?`<div class="ev-layers">${options.map(([id,name])=>btn(id,name)).join("")}</div>`:"<p>Visita breve · solo adultas</p>"}
+   ${k==="F1"?`<div class="ev-phases">${Object.entries(phaseText).map(([id,name])=>b("layer",name,"",`data-key="${id}" aria-pressed="${id===key}"`)).join("")}</div>`:""}</div>`;
+ }
+ function lesson(ctx){
+  const d=ctx.measurements;
+  if(!state.demo||!d||d.key!=="flowers"||d.s.id!=="EJ-3"||d.t?.id!=="EJ-2")return "";
+  return `<section class="ev-quiz"><small>Reto para el grupo</small><h3>Si el total se mantiene, ¿qué cambió en el jardín?</h3>
+  <div class="tw-buttons">${b("wrong","Nada cambió")}${b("correct","Cambió qué plantas florecieron")}</div>
+  ${state.quiz?`<p role="status">${state.quiz==="correct"?"Exacto.":"Mira F02 y F18."} F02 dejó de mostrar flores y F18 ahora las tiene. F07 quedó fuera porque no se pudo inspeccionar.</p>`:""}</section>`;
+ }
+ function board(ctx){
+   const {s,t,k,key,measurements:d}=ctx;
+   if(!s)return `<section class="ev-intro"><i class="landscape garden"></i><h3>El jardín a través del tiempo</h3><p>Explora un año de ejemplo. Desliza las fechas y toca una planta para ver qué cambió.</p>${b("sample","Explorar 12 meses de ejemplo","ev-main")}<p>Los datos del ejemplo son ficticios y se mantienen separados del cuaderno.</p>${B(S()?"Completar apertura":"Iniciar jornada",S()?"tab:M0":"new")}</section>`;
+   if(d&&state.pick!==null&&d.rows[state.pick])return detail(ctx,d.rows[state.pick]);
+   const draftNote=s.series==="example"?"":`<div class="ev-source-note">${E(tag(s)+" · "+s.site+" · "+reviewLabel(s)+(s===S()?"":" · Solo lectura"))}${s.end?"":" · En vivo, datos provisionales"}</div>`;
+   const resume=s===S()&&!s.end&&s.series==="practice"&&d&& !["NR","CA"].includes(s.modules[k].status)?(d.missing.find(o=>o.state==="Borrador")||d.missing.find(o=>o.state==="Pendiente")):null;
+   const blank=d&&!d.valid.length&&!d.rows.some(o=>o.row||o.loss||o.draft);
+   return `${diagram(ctx)}${draftNote}
+    ${k==="A1"?adultBoard(s,t):blank?`<div class="ev-first"><h3>${k==="F1"?"Centinelas":"Hospederas"} por inspeccionar</h3>
+    <p>Todavía no hay fichas de este panel en la visita elegida.${t?" Ya hay una visita previa para comparar.":""}</p>
+    ${s===S()?b("startPanel","Abrir "+fieldNames[k].toLowerCase(),"ev-main"):""}${b("sample","Explorar 12 meses de ejemplo","ev-link")}</div>`:
+     `${metricBlock(d)}
+      ${resume?b("resume",E((resume.draft?"Retomar borrador · ":"Continuar inspección · ")+short(resume.p))+" →","ev-link",`data-index="${resume.index}"`):""}
+      ${visual(d)}${waitingList(d)}
+      ${s===S()&&!state.demo?`<div class="tw-buttons">${b("startPanel","Ver panel")}${b("map","Ubicar plantas")}</div>`:""}`}
+    ${lesson(ctx)}${d&&!blank?trend(ctx)+sectors(d):""}${contextCard(s,t,d)}
+    <details class="ev-extra"><summary>Cómo se hizo la comparación</summary><p>${E(noteGuide(d))}</p>
+    ${d?`<p>Todos los datos completos · ${E(fmtN(d.value))} ${E(unitName[key])} en ${d.valid.length} unidades actuales. ${t?`En la previa, ${fmtN(d.previous)} en ${d.prevValid} unidades. El resumen superior usa solo las unidades comunes cuando hay pares.`:""}</p>`:""}
+    <p>Selecciona otra fecha para revisar registros anteriores del dispositivo. El análisis no altera las fichas, el orden ni el esfuerzo de campo.</p></details>
+    ${!state.demo&&s!==S()&&s.series==="practice"?B("Abrir la jornada elegida","open:"+s.id,"ev-main"):""}
+    ${!state.demo?b("export","Descargar informe de la comparación","ev-main"):""}
+    `;
+ }
+ function report(ctx){
+  const {s,t,k,key,measurements:d}=ctx;
+  if(!s||state.demo||s.series==="example")return;
+  const lines=["Observatorio Monarca del Bosque de Niebla · CECA Matos","Gemelo digital · Lectura descriptiva · "+tag(s),s.site,
+  "Visita elegida · "+day(s)+" · "+s.id+" · "+reviewLabel(s),"Referencia · "+(t?day(t)+" · "+t.id+" · "+reviewLabel(t):"Sin referencia"),
+  "Indicador · "+(phaseText[key]||unitName[key]),""];
+  for(const x of [t,s].filter(Boolean)){
+    const w=x.weather||{};
+    lines.push([prettyDate(x.date),isNum(w.start_temp)?w.start_temp+" °C":"Temperatura sin dato",x.management?"Manejo · "+x.management:""].filter(Boolean).join(" · "));
+  }
+  lines.push("");
+  if(d){
+   lines.push("Inspecciones completas · "+d.valid.length+"/"+d.rows.length+" · "+fmtN(d.value)+" "+unitName[key],
+    "Unidades comparables · "+d.pairs.length,"Solo pares · "+fmtN(d.then)+" → "+fmtN(d.now),insight(d),
+    "Cambios · "+d.changed.length+" · Sin dato completo · "+d.missing.length+" · Sin par · "+d.single.length,"");
+   for(const o of d.rows){
+    lines.push([o.p.id,o.p.species,o.p.location,description(o,key),o.pair?o.a+" → "+o.b:"Elegida · "+fmtN(o.b),o.loss?.reason,o.row?.limitation,o.row?.management,o.row?.managementDate,o.row?.visitor,o.row?.visitor&&![visitorNA,visitorNone].includes(o.row.visitor)?o.row.behaviorText:"",o.row?.note,o.row?.photos?.length?o.row.photos.length+" fotos":""].filter(Boolean).join(" · "));
+   }
+  }else for(const k of ["A1","P2","P1"]){
+    const v=adultMeasure(s,k),old=adultMeasure(t,k);lines.push(adultNames[k]+" · "+fmtN(old)+" → "+fmtN(v)+" · Cambio "+(adultOK(s,t,k)?signed(v-old):adultReason(s,t,k)));
+  }
+  lines.push("",noteGuide(d),"El informe es descriptivo y no acredita causas ni sustituye la revisión científica.");
+  dl(new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/plain;charset=utf-8"}),"CECA_gemelo_"+key+"_"+s.date+".txt");
+ }
+ function bar(){
+  if(!state)reset();
+  return `<div class="ev-source ${state.demo?"sample":""}"><b>${state.demo?"Ejemplo · datos ficticios":"Jornadas de este equipo"}</b>${b(state.demo?"real":"sample",state.demo?"Mis jornadas":"Probar ejemplo","ev-link")}</div>`;
+ }
+ function viewHTML(){
+  if(!state)reset();
+  const ctx=context();
+  return `<div id="evView">${defs()}${bar()}<div id="evDates">${ctx.s&&state.pick===null?visitsBar(ctx):""}</div><div id="evBody">${board(ctx)}</div></div>`;
+ }
+ function bind(redraw){
+   const wrap=document.getElementById("evView");if(!wrap)return;
+   const ctx=context();
+   if(state.pick!==null)loadTwinImages();
+   const switchVisit=(n,drag=false)=>{
+     const s=ctx.list[n];if(!s)return;
+     state.active=s.id;state.ref="";state.pick=null;state.filter="";state.quiz=false;
+     if(!drag){redraw();return}
+     const next=context();
+     const old=wrap.querySelector("#evSlider");
+     const temp=document.createElement("div");temp.innerHTML=visitsBar(next);
+     wrap.querySelector(".ev-date").replaceWith(temp.querySelector(".ev-date"));
+     const ref=wrap.querySelector(".ev-ref"),rev=temp.querySelector(".ev-ref");
+     if(ref)ref.remove();if(rev)wrap.querySelector(".ev-visits").appendChild(rev);
+     old.setAttribute("aria-valuetext",day(s));wrap.querySelector("#evBody").innerHTML=board(next);
+   };
+   wrap.oninput=e=>{if(e.target.id==="evSlider")switchVisit(+e.target.value,true)};
+   wrap.onchange=e=>{
+     if(e.target.id==="evSlider")return;
+     if(e.target.id==="evDate")switchVisit(+e.target.value);
+     if(e.target.id==="evRef"){state.ref=context().refs[+e.target.value]?.id||"";state.filter="";state.quiz=false;redraw()}
+   };
+   wrap.onclick=e=>{
+     const button=e.target.closest("[data-ev]");if(!button||!storageOK||restoring)return;
+     const {list,s,k,key,measurements:d}=context(),index=list.indexOf(s);
+     const act=button.dataset.ev;let scroll=null;
+     switch(act){
+      case "jump":switchVisit(+button.dataset.n);window.scrollTo(0,0);return;
+      case "prev":return switchVisit(index-1);
+      case "next":return switchVisit(index+1);
+      case "real":case "sample":reset(act==="sample");scroll=0;
+       if(act==="real"){const u=new URL(location.href);if(u.searchParams.has("gemelo")){u.searchParams.delete("gemelo");history.replaceState(history.state,"",u)}}break;
+      case "layer":state.key=button.dataset.key;state.filter="";state.pick=null;break;
+      case "filter":state.filter=button.dataset.id;break;
+      case "toggle":state.visual=state.visual==="grid"?"plan":"grid";break;
+      case "item":state.pick=+button.dataset.index;state.y=window.scrollY;scroll=0;break;
+      case "back":state.pick=null;scroll=state.y||0;break;
+      case "correct":case "wrong":state.quiz=act;break;
+      case "export":return report(context());
+      case "resume":case "inspect":case "locate":case "map":case "startPanel":case "adultOpen":{
+        if(state.demo||!s||s!==S()||s.series!=="practice")return;
+        const item=d?.rows[act==="resume"?+button.dataset.index:state.pick];
+        if(act==="locate"||act==="map"){
+         twinPage="plot";twinLayer=k;twinId=item?.p.id||"";twinPlacing=false;scroll=0;break;
+        }
+        mode="field";visitTab(k);render();window.scrollTo(0,0);
+        if((act==="inspect"||act==="resume")&&item){if(item.loss)openLoss(item.loss.id);else openRow(k,item.row?.id,item.p.id)}return;
+      }
+      default:return;
+     }
+     redraw();if(scroll!==null)window.scrollTo(0,scroll);
+   };
+ }
+ function summaryTable(s,t){
+   const body=[];
+   for(const k of ["A1","P2","P1"]){
+    const a=adultMeasure(t,k),v=adultMeasure(s,k);
+    body.push([k==="A1"?"Adultas T1":"Máx. "+k,a,v,adultOK(s,t,k)?signed(v-a):null]);
+   }
+   if(s.type==="FULL")for(const key of ["eggs","larvae","flowers"]){
+    const d=paired(s,t,key);
+    body.push([titleCase(unitName[key])+" · "+d.pairs.length+" pares",d.then,d.now,d.pairs.length?signed(d.now-d.then):null]);
+   }
+   return `<div class="tw-comp"><div><b>Indicador</b><b>Previa</b><b>Actual</b><b>Cambio</b></div>${body.map(([name,a,v,c])=>`<div><span>${E(name)}</span><span>${fmtN(a)}</span><b>${fmtN(v)}</b><span>${fmtN(c)}</span></div>`).join("")}</div><p class="tw-tip">Los indicadores de plantas usan las mismas unidades completas en las dos visitas. «—» indica dato pendiente o sin comparación. Consulta Evolución para identificar qué plantas cambiaron.</p>`;
+ }
+ return {reset,viewHTML,bind,summaryTable,usingExample:()=>state?.demo,paired};
+})();
+
+
+function compareSessions(s,t){return evolution.summaryTable(s,t)}
 function unitTimeline(s,other){
  const k=twinLayer==="L1"?"L1":"F1", list=unitsOf(s,k);
  const p=list.find(x=>x.id===twinId)||list[0];if(!p)return "";
@@ -8475,12 +9123,13 @@ async function loadTwinImages(){
 function showMap(){
  const s=S(),live=opened(s),past=db.sessions.filter(x=>x.series==="practice"&&opened(x)).reverse();
  const byId=id=>document.getElementById(id),reload=()=>{releaseTwinImages();showMap();updateTimers()};
- app.innerHTML=`<section class="twin-field">
- <div class="t1-heading"><div><h2>Gemelo digital</h2><p>${live?E(prettyDate(s.date))+" · "+(s.type==="FULL"?"Completa":"Breve")+" · "+E(reviewLabel(s)):"CECA Matos · Práctica"}</p></div>${B("← Volver","return","small")}</div>
- <div class="tw-nav" role="group" aria-label="Secciones del gemelo">${[["route","Recorrido"],["plot","Plano"],["history","Historial"]].map(([id,label])=>`<button data-twin="${id}" aria-pressed="${id===twinPage}">${label}</button>`).join("")}</div>
- ${twinPage==="route"?twinRoute(s):!live?`<div class="tw-intro"><i class="landscape forest"></i><h3>${twinPage==="plot"?"Ubica puntos y plantas":"Consulta las visitas"}</h3><p>Abre una jornada para ver su catálogo y sus fichas de campo.</p>${B(s?"Completar apertura":"Iniciar jornada",s?"tab:M0":"new","primary")}${past.length?`<h3>Jornadas guardadas</h3>${past.map(x=>B(prettyDate(x.date)+" · "+x.start+" · "+reviewLabel(x),"open:"+x.id)).join("")}`:""}</div>`:twinPage==="plot"?pinLayer(s):twinHistory(s)}
+ app.innerHTML=`<section class="twin-field ${twinPage==="evolution"?"evolving":""}">
+ <div class="t1-heading"><div><h2>Gemelo digital</h2><p>${twinPage==="evolution"?"Observatorio Monarca · CECA Matos":live?E(prettyDate(s.date))+" · "+(s.type==="FULL"?"Completa":"Breve")+" · "+E(reviewLabel(s)):"CECA Matos · Práctica"}</p></div>${B("← Volver","return","small")}</div>
+ <div class="tw-nav" role="group" aria-label="Secciones del gemelo">${[["evolution","Evolución"],["plot","Plano"],["history","Historial"],["route","Ruta"]].map(([id,label])=>`<button data-twin="${id}" aria-pressed="${id===twinPage}">${label}</button>`).join("")}</div>
+ ${twinPage==="evolution"?evolution.viewHTML():twinPage==="route"?twinRoute(s):!live?`<div class="tw-intro"><i class="landscape forest"></i><h3>${twinPage==="plot"?"Ubica puntos y plantas":"Consulta las visitas"}</h3><p>Abre una jornada para ver su catálogo y sus fichas de campo.</p>${B(s?"Completar apertura":"Iniciar jornada",s?"tab:M0":"new","primary")}${past.length?`<h3>Jornadas guardadas</h3>${past.map(x=>B(prettyDate(x.date)+" · "+x.start+" · "+reviewLabel(x),"open:"+x.id)).join("")}`:""}</div>`:twinPage==="plot"?pinLayer(s):twinHistory(s)}
  </section>`;
  for(const b of app.querySelectorAll("[data-twin]"))b.onclick=()=>{twinPage=b.dataset.twin;twinPlacing=false;reload();window.scrollTo(0,0)};
+ if(twinPage==="evolution"){evolution.bind(reload);return}
  if(!live)return;
  if(twinPage==="history"){
   if(byId("histType"))byId("histType").onchange=e=>{twinLayer=e.target.value;twinId="";reload()};
@@ -9127,7 +9776,7 @@ function showHome() {
     B("Respaldos", "export") +
     B("Guía", "guide") +
     "</div>" +
-    `<button class="field-atlas" data-act="map"><i class="landscape forest" aria-hidden="true"></i><span><strong>Gemelo digital</strong><small>Recorrido, mapa e historia</small></span><b aria-hidden="true">›</b></button>` +
+    `<button class="field-atlas" data-act="map"><i class="landscape forest" aria-hidden="true"></i><span><strong>Gemelo digital</strong><small>Evolución del jardín y recorrido</small></span><b aria-hidden="true">›</b></button>` +
     fieldMenu(s) +
     '<details id="history" class="admin-panel"><summary>Jornadas guardadas (' +
     db.sessions.length +
@@ -9630,7 +10279,7 @@ app.addEventListener("click", (e) => {
   else if (a === "home") return goHome();
   else if (a === "return") view = backView === "session" && selected ? "session" : "home";
   else if (["config", "guide", "map", "export"].includes(a)) {
-    if(a==="map"){twinPage="route";twinPlacing=false;twinOther="";twinLayer=view==="session"&&["L1","F1"].includes(tab)?tab:"points";twinId=""}
+    if(a==="map"){evolution.reset(false);twinPage="evolution";twinPlacing=false;twinOther="";twinLayer=view==="session"&&["L1","F1"].includes(tab)?tab:"points";twinId=""}
     backView = view;
     view = a;
   } else if (a === "tab") visitTab(k);
@@ -9667,7 +10316,7 @@ async function prepareOffline() {
     await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
     await navigator.serviceWorker.ready;
     const verify = async () => {
-      const key = "ceca-monarca-pages-beta-4.0-campo2:" + new URL("./", location.href).pathname;
+      const key = "ceca-monarca-pages-beta-4.1-evolucion:" + new URL("./", location.href).pathname;
       const found = await caches.match(new URL("./cuaderno.html", location.href).href, { cacheName: key });
       info.classList.toggle("ready", !!found);
       info.textContent = found
