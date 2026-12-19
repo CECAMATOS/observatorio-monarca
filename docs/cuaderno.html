@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#124e3e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Monarca CECA">
-<link rel="manifest" href="./manifest.webmanifest?v=42">
+<link rel="manifest" href="./manifest.webmanifest?v=43">
 <link rel="apple-touch-icon" sizes="180x180" href="./monarca-180-bosque.png">
 <link rel="icon" type="image/png" href="./monarca-192-bosque.png">
 <style>
@@ -4329,6 +4329,150 @@ body.is-home #topHome{display:none}
 @media(min-width:700px){#app .fb-cover .fb-canopy{width:min(54%,419px)}}
 
 
+
+/* Recorrido continuo · CECA Matos */
+#app .walk-tile{display:flex;align-items:center;text-align:left;gap:12px;padding:0 12px 0 0;min-height:94px;overflow:hidden;color:var(--forest);background:#fffefa;border:1px solid var(--rule);box-shadow:0 2px 4px #143e2210;border-radius:15px;width:100%;margin:0}
+#app .walk-picture{align-self:stretch;flex:0 0 30%;height:auto;max-width:186px;min-height:96px}
+#app .walk-picture i.river{background-size:575% auto;background-position:27% 26.3%}
+#app .walk-caption{flex:1;display:grid;gap:5px;align-items:center;padding-block:9px}
+#app .walk-caption strong{font:700 clamp(18px,4.9vw,24px)/1.1 var(--heading);letter-spacing:-.35px}
+#app .walk-caption small{font:520 12.5px/1.4 var(--ui);color:#486255}
+#app .op-sheet .meta{grid-template-columns:1fr 1fr;gap:4px 9px}
+#app .op-sheet .meta label{display:flex;align-items:center;flex-direction:row;gap:5px;min-width:0;font-size:12px}
+#app .op-sheet .meta .walk-device{grid-column:1 / -1;padding:0 9px;margin:0;background:#ebf1e6;border:0;border-radius:10px;color:var(--pine)}
+#app .walk-device summary{min-height:43px;display:flex;align-items:center;gap:5px;list-style:none;padding:4px 0;font:500 12px/1.2 var(--ui);color:var(--pine);cursor:pointer}
+#app .walk-device summary::-webkit-details-marker{display:none}
+#app .walk-device summary::after{content:"";display:block;width:6px;height:6px;margin:-2px 3px 0 4px;flex:none;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+#app .walk-device[open] summary::after{transform:rotate(225deg);margin-top:4px}
+#app .op-sheet .walk-when{font:670 clamp(12px,3.35vw,14px)/1.2 var(--ui);font-variant-numeric:tabular-nums}
+#app .walk-origin{font:500 11px/1.2 var(--ui);color:#406450;margin-left:auto;text-align:right}
+#app .walk-device>div{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-bottom:7px}
+#app .op-sheet .meta .walk-device label{flex-direction:column;align-items:flex-start}
+#app .op-sheet .meta select{flex:1;min-width:0}
+#app .op-sheet .meta .walk-device button[hidden],#app .op-sheet #saveOnly[hidden]{display:none!important}
+#app .op-sheet #saveOnly,#app .op-sheet button[data-act="cancelVisit"]{font-size:13px;min-height:42px;padding:5px}
+#app .op-sheet #saveOnly{color:var(--pine)!important}
+#app .op-sheet button[data-act="cancelVisit"]{font-weight:530;color:#87552b!important}
+#app .op-sheet #opSave{min-height:48px;font-size:16px}
+#app .walk-shell{display:grid;gap:10px;margin:0 0 10px;grid-template-columns:minmax(0,1fr)}
+#app .walk-head,#app .walk-context,#app .walk-digits,#app .walk-next,#app .walk-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#app .walk-head{margin:-4px 0}
+#app .walk-head h2{font:700 clamp(21px,6.2vw,30px)/1.08 var(--heading);color:var(--forest);letter-spacing:-.72px;margin:0}
+#app .walk-head button.walk-sound{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;flex:none;width:auto;background:transparent;border:none;color:var(--pine);font:630 12px/1.25 var(--ui);padding:6px 3px 6px 7px;margin:0}
+#app .walk-sound[aria-pressed="false"]{color:#805221!important}
+#app .walk-clock{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(117deg,#103d32,#155745);border-radius:18px;padding:14px 16px 13px;color:#f5f6ed;box-shadow:0 3px 7px #0b3d240d}
+#app .walk-clock.at-point{background:linear-gradient(117deg,#123c39,#225951)}
+#app .walk-clock.is-held{background:#434f44}
+#app .walk-context{color:#e2ecd9;font:560 12.5px/1.23 var(--ui)}
+#app .walk-context span{display:flex;align-items:center;gap:5px}
+#app .walk-context span:first-child{font-weight:670;color:#ffe0a7}
+#app .walk-context svg,#app .walk-plan svg,#app .walk-reviews svg{width:18px;height:18px;flex:none}
+#app .walk-clock h3{margin:9px 0 6px;color:#fffcec;font:700 clamp(22px,6.25vw,30px)/1.07 var(--heading);letter-spacing:-.42px}
+#app .walk-digits{justify-content:flex-start;gap:7px;color:#fff;align-items:baseline;font-variant-numeric:tabular-nums}
+#app .walk-digits strong{color:white;font:730 clamp(39px,10.6vw,50px)/1.12 var(--ui);letter-spacing:-1.6px;font-variant-numeric:tabular-nums}
+#app .walk-digits>span{color:#d9e8d9;font:500 15px/1.23 var(--ui);font-variant-numeric:tabular-nums}
+#app .walk-rem{margin-left:auto;align-self:center;display:grid;gap:2px;text-align:right}
+#app .walk-rem b{font:690 23px/1 var(--ui);font-variant-numeric:tabular-nums;letter-spacing:-.4px;color:var(--ochre)}
+#app .walk-rem small{font:530 11px/1.22 var(--ui);color:#dfeddf}
+#app .walk-track{height:5px;background:#ffffff3b;border-radius:6px;margin:10px 0;overflow:hidden}
+#app .walk-track span{display:block;width:100%;height:100%;transform-origin:left center;transform:scaleX(0);background:#ffc26f;border-radius:inherit}
+#app .walk-next{justify-content:flex-start;font:540 13px/1.26 var(--ui);color:#f5f7eb;gap:5px}
+#app .walk-next svg{color:#ffc471}
+#app .walk-controls{margin-top:11px}
+#app .walk-controls button{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;width:auto;margin:0;padding:6px 9px;color:white;font:660 14px/1.2 var(--ui);background:#ffffff0a;border:1px solid #a6bfad;border-radius:11px}
+#app .walk-controls button.arrive{background:#ffc471;color:var(--forest);border-color:transparent;font-size:16px;flex:1.55}
+#app .walk-controls button.late{color:#ffe6b5;background:#fbbd680a;border-color:#e9c58d}
+#app .walk-controls button.quit{color:#68351a;background:#fff1db}
+#app .walk-strip{padding:0;margin:2px 0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#app .walk-strip li{position:relative;isolation:isolate;display:flex;margin:0;padding:0;align-items:center;flex-direction:column;color:#4d6659}
+#app .walk-strip li:not(:last-child)::after{content:"";position:absolute;left:50%;width:100%;top:13px;height:2px;background:#d7e2d4;z-index:-1}
+#app .walk-strip li.done::after{background:#28664f}
+#app .walk-strip li span{display:grid;place-items:center;width:28px;height:28px;background:#f2f4ed;border:1px solid #cdd9cd;color:#4a6154;font:620 13px/1 var(--ui);border-radius:50%;margin-bottom:4px}
+#app .walk-strip li.done span{background:var(--pine);border-color:var(--pine);color:#fff}
+#app .walk-strip li.now span{background:#ffd08a;border-color:#dd9643;color:#583012;box-shadow:0 0 0 3px #fff2dc}
+#app .walk-strip li.interrupted span{background:#f7ddd2;border-color:#dc9869;color:#74391a}
+#app .walk-strip li strong{font:670 12px/1.25 var(--ui);letter-spacing:-.18px}
+#app .walk-strip li.now strong{color:#8f3e02}
+#app .walk-strip li small{font:480 10.5px/1.2 var(--ui);margin-top:2px}
+#app .walk-shell .t1-add{margin:0}
+#app .walk-shell p.walk-note,#app .op-sheet p.walk-note{color:#475f50;font:500 12px/1.4 var(--ui);padding:0 2px;margin:0}
+#app .walk-shell .walk-totals{margin:0}
+#app .walk-shell .walk-plan>div{display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:9px 0;font:580 13px/1.25 var(--ui);border-top:1px solid var(--rule);color:var(--pine)}
+#app .walk-shell .walk-plan b{margin-left:auto;font:660 12px/1.3 var(--ui);font-variant-numeric:tabular-nums;color:var(--moss)}
+#app .walk-shell .walk-link{border:1px solid var(--rule);background:transparent;color:var(--pine);min-height:44px;font-size:13px}
+#app .walk-report{padding:10px 12px;margin:12px 0 0;border-radius:14px;border:1px solid var(--rule);background:var(--surface)}
+#app .walk-report button{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:3px 0 8px;width:100%;background:none;color:var(--pine);border:0;min-height:44px;gap:5px;font:660 16px/1.2 var(--ui)}
+#app .walk-report button span{font:620 13px var(--ui);color:var(--moss)}
+#app .walk-report .walk-totals{display:grid;grid-template-columns:repeat(3,1fr);background:var(--pale);color:var(--pine);padding:9px 2px;border-radius:10px}
+#app .walk-report .walk-totals div{display:grid;text-align:center}
+#app .walk-report .walk-totals b{font:720 23px/1.22 var(--ui)}
+#app .walk-report .walk-totals span{font-size:11px}
+#app .walk-report p{font:500 12px/1.35 var(--ui);color:var(--moss);margin:8px 0 0}
+#app .walk-review .walk-head{margin:2px 0 4px}
+#app .walk-finish{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--pine);color:white;padding:14px;border-radius:14px}
+#app .walk-finish strong{font:690 17px/1.18 var(--ui);color:white}
+#app .walk-finish small{display:block;margin-top:4px;font:510 12px/1.28 var(--ui);color:#e4edde}
+#app .walk-finish b{font:720 28px/1 var(--ui);color:#ffce87;letter-spacing:-.8px}
+#app .walk-inspect h3,#app .walk-reviews h3{font:700 19px/1.2 var(--heading);color:var(--forest);margin:9px 0 8px;letter-spacing:-.22px}
+#app .walk-reviews button{display:flex;align-items:center;width:100%;text-align:left;border:1px solid var(--rule);background:#fffefa;color:var(--pine);min-height:55px;padding:9px 11px;border-radius:11px;margin:5px 0 0;gap:10px}
+#app .walk-reviews button[aria-pressed="true"]{background:var(--pale);border-color:#7ca48e}
+#app .walk-reviews button>span{display:grid;flex:1;gap:3px;font:660 15px/1.12 var(--ui)}
+#app .walk-reviews button small{font:510 12px/1.23 var(--ui);color:var(--moss)}
+#app .walk-inspect .walk-manual{margin:0 0 8px;min-height:44px;border:1px solid #b7cec0;background:var(--pale);color:var(--pine)}
+#app .walk-inspect{scroll-margin-top:10px}
+#modal .walk-changed{position:sticky;top:-11px;z-index:15;background:#ffdfaa;color:#462507;padding:11px 12px;border-radius:9px;font:670 14px/1.3 var(--ui)}
+@media(max-width:374px){
+ #app .walk-tile{gap:9px;padding-right:7px}
+ #app .walk-picture{min-height:75px;flex-basis:27%}
+ #app .walk-caption strong{font-size:17px}
+ #app .walk-caption small{font-size:11.5px}
+ #app .walk-head h2{font-size:21px}
+ #app .walk-head button.walk-sound{padding-left:0;font-size:11px}
+ #app .walk-clock{padding:12px}
+ #app .walk-context{font-size:11.5px}
+ #app .walk-strip li strong{font-size:11px}
+ #app .walk-strip li small{font-size:9.5px}
+ #app .walk-digits strong{font-size:36px}
+ #app .walk-digits>span{font-size:13px}
+ #app .walk-next{font-size:12px}
+ #app .walk-rem b{font-size:21px}
+ #app .op-sheet .meta label{font-size:11px}
+ #app .walk-origin{font-size:10.5px}
+ #app .walk-device summary{gap:4px}
+ #app .walk-clock h3{font-size:22px}
+}
+@media(min-width:600px){
+ #app .walk-clock{padding:19px 21px}
+ #app .walk-strip{margin:7px 0}
+ #app .walk-strip li strong{font-size:14px}
+ #app .walk-strip li small{font-size:12px}
+ #app .walk-context,#app .walk-next{font-size:15px}
+ #app .walk-caption small{font-size:14px}
+ #app .walk-picture{min-height:104px}
+}
+
+
+#app .walk-close{background:var(--surface);border:1px solid #d6dfd2;padding:13px 14px;border-radius:15px;display:grid;gap:7px}
+#app .walk-close h3{color:var(--forest);font:700 20px/1.17 var(--heading);margin:0}
+#app .walk-close p{font:500 13px/1.25 var(--ui);color:var(--moss);margin:0}
+#app .walk-close label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 0;margin:0;min-height:44px;color:var(--forest);font:520 14px/1.3 var(--ui)}
+#app .walk-close input[type=checkbox]{appearance:auto;flex:0 0 23px;margin:1px 0 0;padding:0;width:23px!important;height:23px;min-height:23px;accent-color:var(--pine)}
+#app .walk-shell .walk-close button,#app .walk-shell.walk-review>button.primary{margin:0;padding:10px 9px;background:var(--pine)!important;border:none;border-radius:12px;font:680 15px/1.2 var(--ui);min-height:46px;color:white!important}
+#app .walk-shell .walk-close button[disabled]{opacity:1;background:#dce6db!important;color:#4c6155!important}
+#app .walk-shell p.walk-ok,#app .walk-shell p.walk-warning{color:var(--pine);background:#e6eedf;margin:0;padding:10px 12px;border-radius:11px;font:620 13px/1.3 var(--ui)}
+#app .walk-shell p.walk-warning{color:#7a3914;background:#fff0d4}
+#app .walk-shell .walk-edit summary{font-size:14px}
+#app .walk-shell .walk-edit .walk-reviews button{display:flex;width:100%;border:1px solid #d6dfd2;padding:10px;align-items:center;gap:8px}
+#app .walk-tile .walk-picture i.river{background-size:652% auto;background-position:27.8% 26.4%}
+#app .walk-shell .walk-totals b{font-variant-numeric:tabular-nums}
+@media(max-width:372px){
+ #app .walk-tile .walk-picture i.river{background-size:755% auto;background-position:28.4% 26.8%}
+ #app .walk-tile .walk-picture{flex-basis:29%}
+ #app .walk-picture{min-height:92px}
+ #app .walk-shell .walk-rem small{font-size:10px}
+}
+
+
 </style></head>
 <body>
 <header>
@@ -4341,7 +4485,7 @@ body.is-home #topHome{display:none}
 </div>
 <button type="button" id="topHome" aria-label="Inicio" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg> Inicio</button>
 </div>
-<div class="fund-credit">Con el apoyo del Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 4.2</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
+<div class="fund-credit">Con el apoyo del Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 4.3</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
 </header>
 <section role="alert" id="storageAlert" hidden><span></span><div class="actions"><button id="recover">Rescatar copia ZIP</button><button id="refresh">Recargar</button></div><p id="emergencyStatus"></p></section>
 <main class="shell" id="app"><div class="card"><h2>Abriendo cuaderno…</h2><p>Verificando los datos de este equipo.</p><noscript>Activa JavaScript para registrar datos.</noscript></div></main>
@@ -4398,7 +4542,7 @@ const empty = () => ({
 });
 // One atomic transaction for the selected session, new audit entries and new photo originals.
 // A revision check inside the write transaction protects against other tabs, even without BroadcastChannel.
-const APP_VERSION = "4.2",
+const APP_VERSION = "4.3",
   DICT_VERSION = "1.0",
   DB_NAME = "CECA_Monarca_Cuaderno";
 let db,
@@ -4653,6 +4797,9 @@ async function boot() {
     });
     const prev = sessionStorage.getItem("monarcaActive");
     selected = db.sessions.some((s) => s.id === prev && s.series === "practice") ? prev : null;
+    if(selected&&S().date!==date()&&!routeLive(S()))selected=null;
+    selected=db.sessions.find(x=>x.series==="practice"&&routeLive(x))?.id||selected;
+    if(selected&&routeLive(S())){view="session";tab="A1"}
     render();
     document.getElementById("topHome").disabled = false;
   } catch (e) {
@@ -4756,9 +4903,11 @@ const numOptions = (v) =>
 function inRange(t, lo, hi) {
   return !!t && /^\d\d:\d\d$/.test(t) && t >= lo && t <= hi;
 }
+function sessionLimit(s){return s?.series==="practice"?"23:59":"18:00"}
+function sessionMin(s){return s?.series==="practice"?"00:00":"08:00"}
 function bounds(s, k, row = false) {
   let lo = s?.start || "08:00",
-    hi = s?.end || "18:00";
+    hi = s?.end || sessionLimit(s);
   let m = s?.modules?.[k];
   if (row && m) {
     if (m.start && m.start > lo) lo = m.start;
@@ -4799,7 +4948,7 @@ function syncClocks(form, k, kind) {
       nowBtn = wrap.querySelector(".clocknow");
     let current = hidden.value;
     function interval() {
-      let [lo, hi] = kind === "m0" ? ["08:00", "18:00"] : bounds(s, k, kind === "row");
+      let [lo, hi] = kind === "m0" ? [sessionMin(s),sessionLimit(s)] : bounds(s, k, kind === "row");
       if (name === "end" && form.elements.start?.value && form.elements.start.value > lo)
         lo = form.elements.start.value;
       return [lo, hi];
@@ -4807,7 +4956,7 @@ function syncClocks(form, k, kind) {
     function populate(h, m, allowOld = false) {
       let [lo, hi] = interval(),
         hs = [];
-      for (let i = 8; i <= 18; i++) {
+      for (let i = 0; i <= 23; i++) {
         let x = String(i).padStart(2, "0");
         if (x + ":59" >= lo && x + ":00" <= hi) hs.push([x, clockLabel(x)]);
       }
@@ -4977,7 +5126,7 @@ function tabState(s, k) {
       : "closed";
 }
 function tabMarkup(s, k) {
-  let state = tabState(s, k),
+  let state = k==="A1"?(routeKeys.every(n=>tabState(s,n)==="done")?"done":routeUsed(s)?"partial":"empty"):tabState(s,k),
     text = {
       done: "Completa",
       partial: "En curso / parcial",
@@ -4987,7 +5136,7 @@ function tabMarkup(s, k) {
       recorded: "Con registros",
     }[state],
     code = k === "P1" ? "A2 · P1" : k === "P2" ? "A2 · P2" : k === "INC" ? "A2 · Inc." : k;
-  return `<button type="button" data-act="tab:${k}" class="navtab ${tab === k ? "active" : ""} state-${state}" aria-current="${tab === k ? "page" : "false"}"><span class="navicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${tabIcons[k]}</svg></span><strong>${code}</strong><small>${labels[k]}</small><span class="tabstate">${state === "done" ? "✓ " : ""}${text}</span></button>`;
+  return `<button type="button" data-act="tab:${k}" class="navtab ${tab === k ? "active" : ""} state-${state}" aria-current="${tab === k ? "page" : "false"}"><span class="navicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${tabIcons[k]}</svg></span><strong>${k==="A1"?"T1":code}</strong><small>${k==="A1"?"Recorrido":labels[k]}</small><span class="tabstate">${state === "done" ? "✓ " : ""}${text}</span></button>`;
 }
 
 function g(...s) {
@@ -5143,7 +5292,7 @@ function mod() {
     note: "",
   };
 }
-function resetGroups(){ for(const k of ["L1","F1"])groupFilters[k]={query:"",state:"all"} }
+function resetGroups(){ reviewing=null;for(const k of ["L1","F1"])groupFilters[k]={query:"",state:"all"} }
 function newSession() {
   resetGroups();
   let c = clone(db.config);
@@ -5178,7 +5327,7 @@ function newSession() {
     location: c.location,
     observer: "ENS-O",
     recorder: "ENS-R",
-    start: inRange(time(), "08:00", "18:00") ? time() : "",
+    start: time(),
     end: "",
     effective: "",
     interruptions: "",
@@ -5356,7 +5505,7 @@ function statusFields(m, k) {
 function moduleForm(k, body) {
   let s = S(),
     m = s.modules[k];
-  return `<details class="close-panel"><summary>Revisar y cerrar actividad</summary><form id="moduleForm"><div class="card"><h3>Esfuerzo y estado · ${k}</h3>${statusFields(m, k)}${body}<div id="moduleErr" class="err"></div><button class="primary" type="submit">Confirmar cierre</button></div></form></details>`;
+  return `<details class="close-panel"><summary>Revisar y cerrar actividad</summary><form id="moduleForm"><div class="card"><h3>${adultModule(k)?(k==="A1"?"Caminata":fieldNames[k])+" · Esfuerzo y estado":"Esfuerzo y estado · "+k}</h3>${statusFields(m, k)}${body}<div id="moduleErr" class="err"></div><button class="primary" type="submit">Confirmar cierre</button></div></form></details>`;
 }
 function bindModule(k) {
   let el = document.getElementById("moduleForm");
@@ -5381,10 +5530,10 @@ function bindModule(k) {
     let errs = [];
     if (["C", "P"].includes(m.status) && ["A1", "P1", "P2", "L1"].includes(k)) {
       if (
-        !inRange(m.start, s.start || "08:00", s.end || "18:00") ||
-        !inRange(m.end, s.start || "08:00", s.end || "18:00")
+        !inRange(m.start, s.start || "08:00", s.end || sessionLimit(s)) ||
+        !inRange(m.end, s.start || "08:00", s.end || sessionLimit(s))
       )
-        errs.push("El horario del módulo debe quedar dentro de M0 (08:00–18:00).");
+        errs.push("El horario debe quedar dentro de la jornada.");
       if ((s[k] || []).some((r) => r.time && !inRange(r.time, m.start, m.end)))
         errs.push("Hay observaciones fuera del intervalo del módulo. Revisa las horas reales.");
     }
@@ -5448,6 +5597,7 @@ function bindModule(k) {
     }
     audit(s, "modules", k, old, m, "Actualización del esfuerzo", s.recorder);
     s.modules[k] = m;
+    if(adultModule(k)){reviewing=null;tab="A1"}
     invalidate(s);
     save().then((ok) => {
       if (ok) toast("Módulo guardado");
@@ -5570,7 +5720,7 @@ function dayCard(s){
  const atEnd=m0Phase==="finish", phase=atEnd?"finish":"start", fields=["temp","tempSource","humidity","rain","sky","wind","note"];
  const w={};for(const key of fields)w["start_"+key]=s.weather[phase+"_"+key];
  const template=document.createElement("template");
- template.innerHTML=openingScreen({...s,weather:w});
+ template.innerHTML=openingScreen({...s,weather:w},true);
  const form=template.content.querySelector("form");
  form.classList.add("day-card");
  const hidden=(n,v)=>`<input type="hidden" name="${E(n)}" value="${E(v??"")}">`;
@@ -5581,12 +5731,13 @@ function dayCard(s){
  title.insertAdjacentHTML("afterend",`<div class="day-switch">${B("Apertura","m0start",!atEnd?"active":"")}${B("Cierre","m0finish",atEnd?"active":"")}</div>`);
  form.querySelector(".annual").remove();
  form.querySelector('[data-act="cancelVisit"]')?.remove();
- const pause=pauseValue(s,s.sessionPauses);
+ const autoEnd=!s.end&&s.date===date()&&time()>=s.start?time():"";
+ const pause=autoEnd&&s.sessionPauses==null&&s.journey?.stop?String(Math.round(s.journey.parts.reduce((t,p)=>t+p.gap,0)/60000)):pauseValue(s,s.sessionPauses);
  if(atEnd){
    form.querySelector(".op-type").remove();
    form.querySelector(".meta").outerHTML=["date","start","observer","recorder","type"].map(n=>hidden(n,s[n])).join("")+
-    `<p class="day-tally">Inicio · ${E(s.start)} · ${s.type==="BRIEF"?"Adultas":"Integral"} · ${planned(s).filter(k=>s.modules[k].status).length}/${planned(s).length} módulos documentados</p>
-    <div class="day-effort"><label>Fin de la jornada<input name="end" type="time" min="${E(s.start||"08:00")}" max="18:00" value="${E(s.end)}"></label>
+    `<p class="day-tally">Inicio · ${E(s.start)} · ${s.type==="BRIEF"?"Adultas":"Integral"} · ${blockLabel(s)}</p>
+    ${autoEnd?'<p class="walk-note">Fin según el reloj del dispositivo. Revisa las pausas reales.</p>':""}<div class="day-effort"><label>Fin de la jornada<input name="end" type="time" min="${E(s.start||"08:00")}" max="${sessionLimit(s)}" value="${E(s.end||autoEnd)}"></label>
     <label>Pausas <select name="sessionPauses">${opt(pauseOptions(pause),pause).replace("Selecciona / sin dato","Elegir")}</select></label>
     <label>Min. efectivos<input name="effective" readonly value="${E(s.effective)}" placeholder="—"></label></div>
     <details class="day-extra" ${s.interruptions||s.management?"open":""}><summary>Interrupciones y manejo</summary>
@@ -5679,10 +5830,13 @@ function bindM0() {
       a = data(e.target),
       errs = [];
     if (s.series !== "practice") return;
+    const pressed=Date.now(),liveDevice=e.target.querySelector(".walk-device")?.dataset.mode==="auto";
+    const launch=liveDevice&&e.submitter?.id==="opSave"&&m0Phase==="start"&&!opened(s);
+    if(liveDevice){a.date=localDay(pressed);a.start=hhmm(pressed)}
     a.series = s.series;
     a.photoPrefix = s.photoPrefix || s.id;
     a.effective = effectiveValue(a.start, a.end, a.sessionPauses);
-    if(m0Phase==="finish"&&planned(s).some(k=>s.modules[k].timer?.started&&!s.modules[k].timer?.stopped))errs.push("Finaliza los cronómetros activos antes de guardar el cierre.");
+    if(m0Phase==="finish"&&planned(s).some(k=>s.modules[k].timer?.started&&!s.modules[k].timer?.stopped))errs.push("Finaliza el recorrido antes de guardar el cierre.");
     if (m0Phase === "finish" && !a.end) errs.push("Selecciona la hora real de cierre.");
     if (!weatherReady({ weather: a }, "start"))
       errs.push("Completa cada condición inicial o selecciona no evaluado y explica.");
@@ -5690,13 +5844,18 @@ function bindM0() {
       errs.push("Completa cada condición final o selecciona no evaluado y explica.");
     if (a.end && (!isNum(a.sessionPauses) || !isNum(a.effective)))
       errs.push("Selecciona las pausas reales (0 si no hubo) y revisa la duración.");
-    if (!inRange(a.start, "08:00", "18:00") || (a.end && !inRange(a.end, "08:00", "18:00")))
-      errs.push("Selecciona un horario entre 08:00 y 18:00.");
+    if (!inRange(a.start,sessionMin(s),sessionLimit(s)) || (a.end && !inRange(a.end,sessionMin(s),sessionLimit(s))))
+      errs.push("Verifica el horario de la jornada.");
+    if(s.journey&&a.date!==s.date)errs.push("Esta jornada ya tiene un recorrido cronometrado. Conserva la fecha original.");
+    if(launch){
+      const why=tripGuard({...s,date:a.date,start:a.start},pressed);
+      if(why)errs.push(why+" También puedes guardar solo la apertura.");
+    }
     for (let k of ["A1", "P1", "P2", "L1", "F1", "INC"]) {
       let m = s.modules[k];
-      if (m && [m.start, m.end].some((t) => t && !inRange(t, a.start, a.end || "18:00")))
+      if (m && [m.start, m.end].some((t) => t && !inRange(t, a.start, a.end || sessionLimit(s))))
         errs.push(k + ": horario guardado fuera de M0.");
-      if ((s[k] || []).some((r) => r.time && !inRange(r.time, a.start, a.end || "18:00")))
+      if ((s[k] || []).some((r) => r.time && !inRange(r.time, a.start, a.end || sessionLimit(s))))
         errs.push(k + ": observación guardada fuera de M0.");
     }
     if (!a.date || !a.type || !a.site || !a.observer || !a.recorder || !a.start)
@@ -5800,11 +5959,13 @@ function bindM0() {
       s.recorder,
     );
     invalidate(s);
+    if(launch)beginJourney(s,pressed);
     save().then((ok) => {
-      if (ok) toast(m0Phase === "start" ? "Apertura guardada" : "Cierre de campo guardado");
+      if (ok) toast(launch?"Recorrido iniciado":m0Phase === "start" ? "Apertura guardada" : "Cierre de campo guardado");
     });
     if (m0Phase === "start") {
-      tab = suggested(s);
+      reviewing=null;
+      tab = launch?"A1":suggested(s);
       if(tab==="M0")m0Phase="finish";
     } else {
       tab = "QA";
@@ -5836,18 +5997,6 @@ function fieldTimerText(ms){
   const n=Math.floor(Math.max(0,ms)/1000);
   return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
 }
-function transectClock(s){
-  const t=s.modules.A1.timer||{},ms=durationMs(t),running=t.started&&!t.stopped&&!t.pausedAt;
-  const state=t.started?(t.stopped?"Finalizado":t.pausedFor?"En punto "+t.pausedFor:t.pausedAt?"En pausa":"En observación"):"Sin iniciar";
-  return `<section class="t1-clock" aria-label="Cronómetro del transecto">
-    <div class="t1-timer-top"><span>${sign("time",16)}Tiempo de caminata</span><span class="t1-state ${running?"running":""}">${E(state)}</span></div>
-    <div class="t1-timer-main"><strong data-timer="A1">${fieldTimerText(ms)}</strong><span> / 30:00</span></div>
-    <div class="t1-progress" role="progressbar" aria-label="Avance de tiempo de referencia" aria-valuemin="0" aria-valuemax="1800" aria-valuenow="${Math.min(1800,Math.floor(ms/1000))}" data-t1-progress><i style="width:${Math.min(100,ms/1800000*100)}%"></i></div>
-    <div class="t1-total">Tiempo total · adultas <b data-total-adults>${fieldTimerText(totalAdultMs(s))}</b><span>/ 50:00</span></div>
-    <p class="t1-over" data-t1-over ${ms<1800000?"hidden":""}>${ms>1800000?"Referencia superada. Conserva el tiempo real.":"Tiempo de referencia cumplido."}</p>
-    <div class="t1-clock-actions" ${routeState(s).inPoint?"hidden":""}>${!t.started||t.stopped?B(t.stopped?"Reiniciar cronómetro":"Iniciar caminata","clock:A1:start","primary") : B(t.pausedAt?"Reanudar":"Pausar","clock:A1:pause") + B("Finalizar","clock:A1:stop","primary")}</div>
-  </section>`;
-}
 function transectRecords(s,k="A1"){
   const all=s[k].slice().reverse(),labels={H:"Hembra",M:"Macho","?":"Sexo sin determinar"};
   const row=r=>{
@@ -5855,28 +6004,16 @@ function transectRecords(s,k="A1"){
     const behavior=Array.isArray(r.behavior)?r.behavior.map(c=>adultConduct[c]||c).join(", "):r.behaviorText||"";
     const dup=r.possibleDuplicate==="confirmed"||r.duplicateDecision==="excluded"?"Excluido":r.possibleDuplicate==="yes"&&r.duplicateDecision!=="distinct"?"Posible repetición":"";
     const review=({pending:"Revisión pendiente",validated:"Validado",corrected:"Corregido",rejected:"Rechazado"})[r.review?.status]||r.review?.status||"";
-    const desc=[k==="A1"?labels[r.sex]||"":(r.sightingCount?r.sightingCount+" en el grupo":""),behavior,r.segment,dup,review].filter(Boolean).join(" · ");
+    const desc=[r.routePlace,k==="A1"?labels[r.sex]||"":(r.sightingCount?r.sightingCount+" en el grupo":""),behavior,r.segment,dup,review].filter(Boolean).join(" · ");
     return `<div class="t1-record"><time>${E(r.time||"—")}</time><div class="t1-record-info"><strong>${E(who)}</strong><small>${E(desc||"Sin detalle")}</small>${r.resource?`<small>${E(r.resource)}</small>`:""}</div><div class="t1-record-actions">${B("Editar","edit:"+k+":"+r.id,"small")}${s.series==="practice"?B("Borrar","deleteRecord:"+k+":"+r.id,"danger small"):""}</div></div>`;
   };
   return `<section class="t1-records"><div class="t1-record-title"><h3>Avistamientos guardados</h3><span>${all.length}</span></div>${all.length?all.slice(0,3).map(row).join(""):'<p class="t1-empty">Sin registros todavía. Confirma la ausencia solo al cerrar.</p>'}${all.length>3?`<details class="t1-more"><summary>${all.length===4?"Ver registro anterior":`Ver los ${all.length-3} registros anteriores`}</summary>${all.slice(3).map(row).join("")}</details>`:""}</section>`;
 }
-function A1() {
-  let s = S(),m=s.modules.A1,q=summary(s);
-  return `<div class="transect-dashboard">
-    <div class="t1-heading"><div><h2>Transecto</h2><p>T1 · 550 m de referencia</p></div></div>
-    ${transectClock(s)}${guideStrip(s)}
-    <div class="t1-stats" aria-label="Resumen de avistamientos">
-      <div><b>${q.adult??"—"}</b><span>Confirmadas</span></div>
-      <div><b>${q.pending??"—"}</b><span>Por identificar</span></div>
-      <div><b>${E(m.distance||"—")}${m.distance?"<small> m</small>":""}</b><span>Distancia real</span></div>
-    </div>
-    <button type="button" data-act="add:A1" class="primary t1-add">${sign("add",21)}Registrar avistamiento</button>
-    ${transectRecords(s)}
-    <details class="t1-protocol"><summary>Protocolo e índices</summary>
-    <p>Un observador cuenta; el registrador permanece unos 5 m detrás. Banda: 2.5 m a cada lado, 5 m al frente, hasta 5 m de altura. Una fila por avistamiento aceptado; si reconoces al mismo individuo, no lo repitas. Los de fuera de banda van a incidentales.</p>
-    <p>Índices provisionales, no tamaño poblacional: ${q.adultKm==null?"—":fmt(q.adultKm)} Dp/km y ${q.adultHour==null?"—":fmt(q.adultHour)} Dp/h. Los recorridos parciales se analizan aparte.</p>
-    <p class="t1-folio">Folio: ${E(s.id)}</p></details>
-    </div>${moduleForm(
+function A1(){return routePage()}
+function point(){return routePage()}
+function walkingEffort() {
+  const m=S().modules.A1;
+  return moduleForm(
     "A1",
     g(
       f("start", "Inicio T1", m.start, "time"),
@@ -5892,11 +6029,11 @@ function A1() {
       f("distance", "Metros reales", m.distance, "number"),
       f(
         "pauses",
-        "Pausas reales (min)",
+        "Puntos fijos y pausas (min)",
         m.pauses,
         "select",
         pauseOptions(m.pauses),
-        "Selecciona 0 si no hubo pausas.",
+        "Se descuentan los puntos fijos y las interrupciones de la caminata.",
       ),
       f("duplicate", "Duplicados excluidos (cantidad)", m.duplicate, "number"),
       f("conditions", "¿Se mantuvieron condiciones M0?", m.conditions, "select", [
@@ -5905,12 +6042,11 @@ function A1() {
       ]),
       f("note", "Incidentes / exclusiones", m.note, "textarea"),
     ),
-  )} `;
+  );
 }
-function point(k) {
-  let s = S(),
-    m = s.modules[k];
-  return `${pointStart(s,k)}${moduleForm(
+function pointEffort(k) {
+  const m=S().modules[k];
+  return moduleForm(
     k,
     g(
       f("start", "Inicio", m.start, "time"),
@@ -5937,7 +6073,7 @@ function point(k) {
       ]),
       f("note", "Notas", m.note, "textarea", [], "Registrar circunstancias reales.", true),
     ),
-  )}`;
+  );
 }
 function plantPanel(k) {
   let s = S(),
@@ -5978,7 +6114,7 @@ function guide() {
   return `<div class="card"><h3>Identificación de campo · ayuda visual</h3><small>Guía textual de identificación. Fotografías diagnósticas pendientes de incorporación.</small><div class="tablewrap"><table><tbody>${codes.map((c) => `<tr><th>${E(c)}</th><td>${E(descriptions[c])}</td></tr>`).join("")}</tbody></table></div><p><b>H*:</b> huevos blanquecinos con estrías; si solo hay una mancha blanca, conserva la duda en notas, no en el conteo. No confundir látex con huevo. Los huevos no confirman especie.</p><p><b>Adultos:</b> Dp = monarca identificada; D? = identificación pendiente. El macho suele mostrar una mancha oscura en cada ala posterior; si las alas no permiten distinguir sexo, usa ?. No fuerces la identificación.</p><small>Consulta la guía institucional de capacitación para verificar la identificación.</small></div>`;
 }
 function showGuide() {
-  app.innerHTML = `<div class="toolbar">${B("← Volver", selected ? "return" : "home")}</div><h2>Guía rápida de campo</h2>${note("<b>Secuencia:</b> Apertura → camino a P2 → bosque → camino a P1 → jardín → regreso al acceso → hospederas → centinelas → cierre y revisión. Cada tramo y cada punto duran 10 min de referencia. En visita breve se omiten L1 y F1. El responsable evalúa condiciones antes de observar.")}<div class="card"><h3>Cuatro reglas esenciales</h3><p>1. C = completo, P = parcial, NR = no realizado, CA = cancelado. No confundir falta de dato con ausencia.</p><p>2. No capturar, manipular, criar, marcar ni liberar ejemplares. No extraer hojas.</p><p>3. Un avistamiento no equivale a un individuo único en el tiempo. No diagnosticar OE por fotografías.</p><p>4. Conserva las fotografías originales; no uses imágenes de identificación como evidencia del registro.</p></div>${guide()}`;
+  app.innerHTML = `<div class="toolbar">${B("← Volver", selected ? "return" : "home")}</div><h2>Guía rápida de campo</h2>${note("<b>Recorrido de adultas · 50 minutos</b><br>Comprueba el clima y pulsa Iniciar recorrido. El dispositivo registra la fecha y hora. Sigue las cinco etapas de 10 min, desde el acceso al bosque, la parada en P2, el camino al jardín, la parada en P1 y el regreso. Si todavía vas caminando cuando suene la llegada, pulsa Aún no llego. Elige Ya llegué al alcanzar el punto. Mantén la app visible. Los avisos dependen del equipo. Después revisa el esfuerzo, las hospederas y las centinelas. La visita breve omite las plantas.")}<div class="card"><h3>Cuatro reglas esenciales</h3><p>1. C = completo, P = parcial, NR = no realizado, CA = cancelado. No confundir falta de dato con ausencia.</p><p>2. No capturar, manipular, criar, marcar ni liberar ejemplares. No extraer hojas.</p><p>3. Un avistamiento no equivale a un individuo único en el tiempo. No diagnosticar OE por fotografías.</p><p>4. Conserva las fotografías originales; no uses imágenes de identificación como evidencia del registro.</p></div>${guide()}`;
 }
 function fieldIcon(k) {
   let shapes = {
@@ -6009,7 +6145,7 @@ function adultEntry(s,k,r){
     let value=point&&r.id?legacy?0:num(r[n]):r.id?(r.sex===code?1:0):0;
     return `<div class="adult-sex-row"><label for="${n}">${label}</label><button type="button" data-sex="${n}" data-delta="-1" aria-label="Restar ${label}">−</button><input name="${n}" id="${n}" value="${value}" type="number" readonly min="0" max="21" aria-label="Cantidad · ${label}"><button type="button" data-sex="${n}" data-delta="1" aria-label="Sumar ${label}">+</button></div>`;
   }).join("");
-  const location=point?(k==="P1"?"P1 · Jardín de polinizadores":"P2 · Bosque mesófilo"):"Transecto · Adultas";
+  const location=legs[r.routeStep-1]?"Etapa "+Number(r.routeStep)+" · "+legs[r.routeStep-1].place:point?(k==="P1"?"P1 · Jardín de polinizadores":"P2 · Bosque mesófilo"):"Transecto · Adultas";
   return `<div class="tr-entry adult-entry"><div class="adult-context"><strong>${location}</strong>${point&&s.config[k.toLowerCase()]?`<small>${E(s.config[k.toLowerCase()])}</small>`:""}</div>
     ${rowTime(s,k,r)}
     ${!point?pictures("segment","¿Dónde la viste?",["Pasto","Ribera","Bosque","Jardines","Huertos"].map((v,i)=>[v,v,34+i*179])):""}
@@ -6071,7 +6207,7 @@ function applyPointSighting(s,k,r,previous){
   const m=s.modules[k],old=clone(m),samples=(m.samples||[]).filter(x=>!x.rowId||(x.rowId!==r?.id&&x.rowId!==previous?.id));
   // New confirmed adult groups are simultaneous observations, even when re-sighted.
   if(r?.taxon==="Dp"&&int(r.sightingCount)&&num(r.sightingCount)>0)
-    samples.push({id:uid(),rowId:r.id,time:r.time,count:num(r.sightingCount),captured_at:now(),source:"sighting"});
+    samples.push({id:uid(),rowId:r.id,time:r.time,count:num(r.sightingCount),captured_at:now(),source:"sighting",routeStep:r.routeStep||""});
   const changed=JSON.stringify(m.samples||[])!==JSON.stringify(samples);
   const detection=!!r&&["Dp","D?"].includes(r.taxon);
   if(changed||(detection&&m.zero==="yes")){
@@ -6516,6 +6652,11 @@ function openRow(k, id, plantId, groupCtx = null) {
     return;
   }
   if (s.type === "BRIEF" && ["L1", "F1"].includes(k)) return;
+  const atCapture=Date.now();
+  if(!id&&adultModule(k)&&routeLive(s)){
+    if(advanceJourney(s,atCapture)){repaintJourney(s);return toast("La etapa cambió. Vuelve a tocar Registrar.")}
+    if(s.journey.parts.at(-1).hold||legs[stageNumber(s)-1].k!==k)return toast("Confirma la etapa activa antes de registrar.");
+  }
   if (["L1", "F1"].includes(k) && !(k === "L1" ? s.config.hosts : s.config.sentinels).length) {
     toast("Configura el catálogo real antes de capturar.");
     return;
@@ -6566,6 +6707,10 @@ function openRow(k, id, plantId, groupCtx = null) {
   }
   if (!savedDraft && !id && k !== "L1" && s.date === date() && inRange(time(), ...bounds(s, k, true)))
     r.time = time();
+  if(!id&&adultModule(k)&&routeLive(s)){
+    const pos=stageNumber(s)-1;
+    Object.assign(r,{time:hhmm(atCapture),routeStep:pos+1,routePlace:legs[pos].place,observedAt:new Date(atCapture).toISOString()});
+  }
   if (groupCtx && k === "A1") {
     r.time = groupCtx.time;
     r.segment = groupCtx.segment;
@@ -6798,6 +6943,12 @@ function openRow(k, id, plantId, groupCtx = null) {
     if(a.time){
       let [lo,hi]=bounds(s,k,true);
       if(!inRange(a.time,lo,hi))errs.push("La hora debe estar dentro del intervalo registrado.");
+    }
+    if(adultModule(k)&&s.journey&&a.time&&(id?a.time!==r.time:!r.routeStep)){
+      const options=s.journey.parts.map((p,i)=>({p,i})).filter(({p,i})=>legs[i].k===k&&inRange(a.time,hhmm(p.start),p.stop?hhmm(p.stop):time()));
+      if(options.length===1){
+        const i=options[0].i;Object.assign(a,{routeStep:i+1,routePlace:legs[i].place,observedAt:""});
+      }else errs.push("La hora debe coincidir con la parte del recorrido que estás revisando.");
     }
     if(k==="A1")for(const [n] of adultSexes)delete a[n];
     let reason = a.correctionReason,
@@ -7069,7 +7220,7 @@ function sessionErrors(s) {
   }
   for (let k of ["A1", "P1", "P2", "L1", "F1", "INC"]) {
     let m = s.modules[k];
-    if (m && [m.start, m.end].some((t) => t && !inRange(t, s.start || "08:00", s.end || "18:00")))
+    if (m && [m.start, m.end].some((t) => t && !inRange(t, s.start || "08:00", s.end || sessionLimit(s))))
       e.push(k + ": horario fuera de M0.");
     if ((s[k] || []).some((r) => r.time && !inRange(r.time, ...bounds(s, k, true))))
       e.push(k + ": hay horas fuera del intervalo.");
@@ -7264,8 +7415,8 @@ function scienceSession() {
   app.innerHTML = `<div class="toolbar">${B("← Sesiones", "home")}<div class="actions"><span class="pill">${E(s.date)} · ${s.series === "systematic" ? "Serie CECA" : s.series === "practice" ? "Práctica" : "Escolar"}</span>${B("Ayuda", "guide", "small")}${B(mode === "field" ? "Revisión científica" : "Modo campo", "mode:" + (mode === "field" ? "science" : "field"), "small")}${mode === "science" ? B("Exportar", "export", "small") : ""}</div></div>${sessionProgress(s)}<div class="tabs">${Object.keys(
     labels,
   )
-    .filter((k) => !plantOmitted(s, k))
-    .map((k) => tabMarkup(s, k))
+    .filter((k) => !plantOmitted(s,k)&&!fixedPoint(k))
+    .map((k) => tabMarkup(s,k))
     .join(
       "",
     )}</div><div class="legend"><span><i class="lg-done"></i>Completa</span><span><i class="lg-partial"></i>En curso / parcial</span><span><i class="lg-empty"></i>Pendiente / no programada</span><span><i class="lg-closed"></i>Cerrada sin búsqueda</span><span><i class="lg-recorded"></i>Con incidentales</span></div><div class="eyebrow">${E(s.id)} · ${E(s.type || "Sin tipo")} · ${E(s.review.state)}</div>${!s.type && tab !== "M0" ? note("Antes de registrar, guarda M0 con el tipo de visita.", true) : ""}${fn()}<p class="source">Guarda cada formulario antes de cambiar de pestaña. Las tablas de revisión se calculan con los registros guardados, no con campos sin guardar.</p>`;
@@ -7345,9 +7496,10 @@ const rowKeys = {
   ],
   INC: ["time", "place", "taxon", "stage", "certainty", "behaviorText", "photo", "note"],
 };
+for(const id of ["A1","P2","P1"])rowKeys[id].push("routeStep","routePlace","observedAt");
 function exportTables(sessions) {
   let out = {},
-    pointEvents = [],
+    pointEvents = [],routeTimings=[],
     m0 = [],
     mods = [],
     hosts = [],
@@ -7369,6 +7521,7 @@ function exportTables(sessions) {
       session_type: s.type,
       session_review_status: s.review.state,
     };
+    if(s.journey) s.journey.parts.forEach((p,i)=>routeTimings.push({...base,routeStep:i+1,routePlace:legs[i].place,module:legs[i].k,start_local:hhmm(p.start),end_local:p.stop?hhmm(p.stop):"",start_iso:new Date(p.start).toISOString(),end_iso:p.stop?new Date(p.stop).toISOString():"",paused_seconds:Math.round(p.gap/1000),elapsed_seconds:p.stop?Math.round(stageTime(p)/1000):"",source:"device",route_end:s.journey.complete?"timer":s.journey.stop?"interrupted":"active"}));
     m0.push({
       ...base,
       visit_status: s.cancelled ? "cancelled" : !opened(s) ? "draft" : s.end ? "closed" : "open",
@@ -7545,6 +7698,7 @@ function exportTables(sessions) {
       "linked_photo_ids",
     ];
   let table = (name, rs, keys) => (out[name + ".csv"] = csv(rs, keys));
+  table("T1_route_steps",routeTimings,[...base,"routeStep","routePlace","module","start_local","end_local","start_iso","end_iso","paused_seconds","elapsed_seconds","source","route_end"]);
   table("A2_simultaneous_events", pointEvents, [
     ...base,
     "point_id",
@@ -7554,7 +7708,7 @@ function exportTables(sessions) {
     "count",
     "captured_at",
     "rowId",
-    "source",
+    "source","routeStep",
   ]);
   table("M0_sessions", m0, [
     ...base,
@@ -7686,7 +7840,7 @@ function exportTables(sessions) {
   table("monthly_summary_provisional", Object.values(months));
   return out;
 }
-const dictionary = `OBSERVATORIO MONARCA · CECA MATOS · DICCIONARIO DE DATOS / DATA DICTIONARY v1.0 · App 4.2 · Esquema 1.0-beta.2\n\nFOTOS: category = contenido declarado por el registrador (no es identificación validada); source = acceso cámara/galería solicitado; selectedAt = sello UTC de selección, no fecha EXIF. batchId/batchSize/batchIndex agrupan individuos observados juntos en A1; cada fila se captura por separado y únicamente las filas guardadas cuentan.\n\nRESERVA: con 85 inventariadas, la unidad suplementaria se exporta en supplementary_host_* y queda excluida de los índices y denominadores del panel científico L1. Se puede completar el panel sin revisar la reserva. En visitas breves L1 y F1 quedan NR con scheduled=no. El resumen separa unplanned_modules, not_performed_modules y cancelled_modules. timer_seconds guarda segundos del cronómetro finalizado. nectarContext aclara un recurso observado fuera de la unidad. El campo appVersion identifica la app exportadora y version el esquema. Cada sesión conserva la versión de su protocolo en method_version y la de sus paneles. Un campo vacío indica un método sin configurar. visit_status separa borradores, visitas en curso, cerradas y canceladas. sessions_recorded excluye cancelaciones y borradores. reviewed_sessions incluye solo revisiones que cumplen los controles actuales.\n\nM0: session_pause_minutes = minutos de pausas reales de la sesión; effective_minutes = fin − inicio − pausas. A1: effective = fin − inicio − pauses. Horas locales HH:MM; el rango de captura diario es 08:00–18:00, no sustituye los criterios de observación de adultos.\n\nBase: Monarch_Field_Forms_v1_1_EN.pdf (11 Nov 2026), Monarch_Training_Guide_v2_0_EN.pdf, propuesta definitiva 11 Nov 2026. Adaptación digital piloto. No sustituye calibración ni autorización científica.\n\nORGANIZACIÓN: Las carpetas CECA_serie/, practica/ y escolar/ separan procedencia. Los incidentales de A2 se exportan en tabla independiente. session_id es la llave común; record_id identifica una observación. Las filas no revisadas no son ceros. Las tablas session_indices_provisional y monthly_summary_provisional son ayudas de control, no inferencias ni informe final. La revisión puede contener incertidumbres taxonómicas conservadas. Filtra session_review_status (validated/corrected) y revisa estado del módulo antes de analizar. La meta de 8 sesiones por mes es para CECA, no práctica ni escuela; meses sin sesiones no aparecen.\n\nM0: site (sitio), location (coordenadas/referencia), observer (observador), recorder (registrador), start/end (hora local), effective_minutes (minutos efectivos), method_version, route_version, measured_route_m (longitud medida), reference_550_checked, actual_distance_m (distancia T1 real), host_panel_version, host_unit (plant/planta, stem/tallo), host_definition, hosts_planned, host_complete/partial/unreviewed_or_lost (unidades), sentinel_panel_version, weather start_/finish_ (temp: °C, tempSource: fuente, wind: Beaufort 0–3/>3, sky: clear/partly/overcast/fog, rain: yes/no, note: notas). Las fechas ISO son YYYY-MM-DD, las horas HH:MM locales; sellos de auditoría ISO UTC.\n\nM0_module_effort: status C completo / P parcial / NR no realizado / CA cancelado; zero yes = búsqueda sin detecciones, no = detecciones, NA = no aplica. F1 siempre NA para cero de módulo. reason = motivo; effective = min; distance = m; pauses = min; conditions yes/no; duplicate = duplicados excluidos; max = máximo simultáneo de Dp en punto; pending = D? del punto. Las columnas ajenas a un módulo quedan vacías.\n\nL1: plantId = ID del inventario; species = código/especie hospedera; status = C/P; H* = huevos compatibles con Danaus, no especie confirmada; L1–L5 = larvas vivas D. plexippus por estadio; L? = monarca confirmada con estadio incierto; D? = Danaus especie pendiente, excluida de Dp; dead = categoría:cantidad aparentemente muertos (sin duplicar vivos); other = otros organismos/notas; limitation = partes inaccesibles; photo = ID externo. Conteos enteros por unidad. L1_unreviewed_lost: kind = no revisada/perdida/inaccesible; replacement = nuevo ID, no reciclar IDs.\n\nA1: time, segment, taxon Dp/D?, sex H/M/?, behavior V vuelo / R reposo / C cópula / O oviposición / N néctar floral observado (varios códigos en una fila, firstBehavior = primera conducta observada, para H4). resource = planta/recurso; possibleDuplicate yes/no; photo/note. Una fila por avistamiento aceptado, no por comportamiento.\n\nA2: P1 jardín, P2 bosque; point_id = ubicación fija; time, taxon Dp/D?/other, taxonDetail, behaviorText, resource, photo/note. El máximo simultáneo y pendientes están en M0_module_effort. Incidentals: place, taxon, stage egg/larva/pupa/adult/other, certainty confirmed/pending, behaviorText; no combinar con T1 o L1.\n\nF1: plantId, species, definition (unidad visible), reference (foto de referencia), status C/P/NR; buds/flowers/fruit = 0 ausente tras búsqueda completa, 1 ≤1/3, 2 >1/3 a 2/3, 3 >2/3; sin dato = vacío, no equivale a cero; visitor, behaviorText, time, limitation, management/managementDate, photo/note. No volumen de néctar.\n\nQA: review_status pending/validated/uncertain_retained, reviewer, review_date, review_note. Sesiones draft/pending/validated/corrected. Audit: old_value/new_value JSON, reason, actor, timestamp. Conserva archivos originales de foto (nombre original, identificador, tamaño, tipo y fecha de modificación); la fecha del archivo no sustituye fecha de observación. linked_photo_ids = nombres de copia en respaldo.\n\nÍNDICES: confirmedLarvae suma L1–L5 + L? de unidades C; occupied = C con larvas Dp; larvaePerUnit = Dp / C; occupiedPct = ocupadas / C ×100. partialLarvae se reporta aparte; zero cuenta unidades C sin H*, larvas, D?, muertos u otros organismos registrados. adult = filas Dp T1, pending = D?; adultKm = Dp ×1000 / m reales; adultHour = Dp ×60 / min efectivos; no combinar A2. Comparar recorridos C compatibles; la interfaz no estima supervivencia, prevalencia OE, origen migratorio ni tamaño poblacional.\n\nRESPALDO: El JSON contiene todos los borradores, configuraciones y bitácora. La restauración reemplaza la base local, requiere respaldo previo. Las fotografías originales están en fotos/. No comparte datos automáticamente. Verifica los archivos y exporta al final de cada jornada; conserva copia mensual institucional.\n`;
+const dictionary = `OBSERVATORIO MONARCA · CECA MATOS · DICCIONARIO DE DATOS / DATA DICTIONARY v1.0 · App 4.3 · Esquema 1.0-beta.2\n\nRECORRIDO · T1_route_steps conserva las cinco etapas por reloj del equipo, sin geolocalización. routeStep identifica la etapa de captura (1, 3, 5 caminata, 2 bosque P2, 4 jardín P1). routePlace describe el tramo o punto. observedAt es el instante de apertura de una ficha en vivo. El reloj registra tiempos y no valida cobertura, detecciones ni ceros. Las observaciones previas pueden carecer de etapa.\n\nFOTOS: category = contenido declarado por el registrador (no es identificación validada); source = acceso cámara/galería solicitado; selectedAt = sello UTC de selección, no fecha EXIF. batchId/batchSize/batchIndex agrupan individuos observados juntos en A1; cada fila se captura por separado y únicamente las filas guardadas cuentan.\n\nRESERVA: con 85 inventariadas, la unidad suplementaria se exporta en supplementary_host_* y queda excluida de los índices y denominadores del panel científico L1. Se puede completar el panel sin revisar la reserva. En visitas breves L1 y F1 quedan NR con scheduled=no. El resumen separa unplanned_modules, not_performed_modules y cancelled_modules. timer_seconds guarda segundos del cronómetro finalizado. nectarContext aclara un recurso observado fuera de la unidad. El campo appVersion identifica la app exportadora y version el esquema. Cada sesión conserva la versión de su protocolo en method_version y la de sus paneles. Un campo vacío indica un método sin configurar. visit_status separa borradores, visitas en curso, cerradas y canceladas. sessions_recorded excluye cancelaciones y borradores. reviewed_sessions incluye solo revisiones que cumplen los controles actuales.\n\nM0: session_pause_minutes = minutos de pausas reales de la sesión; effective_minutes = fin − inicio − pausas. A1: effective = fin − inicio − pauses. Horas locales HH:MM; el rango de captura diario es 08:00–18:00, no sustituye los criterios de observación de adultos.\n\nBase: Monarch_Field_Forms_v1_1_EN.pdf (11 Nov 2026), Monarch_Training_Guide_v2_0_EN.pdf, propuesta definitiva 11 Nov 2026. Adaptación digital piloto. No sustituye calibración ni autorización científica.\n\nORGANIZACIÓN: Las carpetas CECA_serie/, practica/ y escolar/ separan procedencia. Los incidentales de A2 se exportan en tabla independiente. session_id es la llave común; record_id identifica una observación. Las filas no revisadas no son ceros. Las tablas session_indices_provisional y monthly_summary_provisional son ayudas de control, no inferencias ni informe final. La revisión puede contener incertidumbres taxonómicas conservadas. Filtra session_review_status (validated/corrected) y revisa estado del módulo antes de analizar. La meta de 8 sesiones por mes es para CECA, no práctica ni escuela; meses sin sesiones no aparecen.\n\nM0: site (sitio), location (coordenadas/referencia), observer (observador), recorder (registrador), start/end (hora local), effective_minutes (minutos efectivos), method_version, route_version, measured_route_m (longitud medida), reference_550_checked, actual_distance_m (distancia T1 real), host_panel_version, host_unit (plant/planta, stem/tallo), host_definition, hosts_planned, host_complete/partial/unreviewed_or_lost (unidades), sentinel_panel_version, weather start_/finish_ (temp: °C, tempSource: fuente, wind: Beaufort 0–3/>3, sky: clear/partly/overcast/fog, rain: yes/no, note: notas). Las fechas ISO son YYYY-MM-DD, las horas HH:MM locales; sellos de auditoría ISO UTC.\n\nM0_module_effort: status C completo / P parcial / NR no realizado / CA cancelado; zero yes = búsqueda sin detecciones, no = detecciones, NA = no aplica. F1 siempre NA para cero de módulo. reason = motivo; effective = min; distance = m; pauses = min; conditions yes/no; duplicate = duplicados excluidos; max = máximo simultáneo de Dp en punto; pending = D? del punto. Las columnas ajenas a un módulo quedan vacías.\n\nL1: plantId = ID del inventario; species = código/especie hospedera; status = C/P; H* = huevos compatibles con Danaus, no especie confirmada; L1–L5 = larvas vivas D. plexippus por estadio; L? = monarca confirmada con estadio incierto; D? = Danaus especie pendiente, excluida de Dp; dead = categoría:cantidad aparentemente muertos (sin duplicar vivos); other = otros organismos/notas; limitation = partes inaccesibles; photo = ID externo. Conteos enteros por unidad. L1_unreviewed_lost: kind = no revisada/perdida/inaccesible; replacement = nuevo ID, no reciclar IDs.\n\nA1: time, segment, taxon Dp/D?, sex H/M/?, behavior V vuelo / R reposo / C cópula / O oviposición / N néctar floral observado (varios códigos en una fila, firstBehavior = primera conducta observada, para H4). resource = planta/recurso; possibleDuplicate yes/no; photo/note. Una fila por avistamiento aceptado, no por comportamiento.\n\nA2: P1 jardín, P2 bosque; point_id = ubicación fija; time, taxon Dp/D?/other, taxonDetail, behaviorText, resource, photo/note. El máximo simultáneo y pendientes están en M0_module_effort. Incidentals: place, taxon, stage egg/larva/pupa/adult/other, certainty confirmed/pending, behaviorText; no combinar con T1 o L1.\n\nF1: plantId, species, definition (unidad visible), reference (foto de referencia), status C/P/NR; buds/flowers/fruit = 0 ausente tras búsqueda completa, 1 ≤1/3, 2 >1/3 a 2/3, 3 >2/3; sin dato = vacío, no equivale a cero; visitor, behaviorText, time, limitation, management/managementDate, photo/note. No volumen de néctar.\n\nQA: review_status pending/validated/uncertain_retained, reviewer, review_date, review_note. Sesiones draft/pending/validated/corrected. Audit: old_value/new_value JSON, reason, actor, timestamp. Conserva archivos originales de foto (nombre original, identificador, tamaño, tipo y fecha de modificación); la fecha del archivo no sustituye fecha de observación. linked_photo_ids = nombres de copia en respaldo.\n\nÍNDICES: confirmedLarvae suma L1–L5 + L? de unidades C; occupied = C con larvas Dp; larvaePerUnit = Dp / C; occupiedPct = ocupadas / C ×100. partialLarvae se reporta aparte; zero cuenta unidades C sin H*, larvas, D?, muertos u otros organismos registrados. adult = filas Dp T1, pending = D?; adultKm = Dp ×1000 / m reales; adultHour = Dp ×60 / min efectivos; no combinar A2. Comparar recorridos C compatibles; la interfaz no estima supervivencia, prevalencia OE, origen migratorio ni tamaño poblacional.\n\nRESPALDO: El JSON contiene todos los borradores, configuraciones y bitácora. La restauración reemplaza la base local, requiere respaldo previo. Las fotografías originales están en fotos/. No comparte datos automáticamente. Verifica los archivos y exporta al final de cada jornada; conserva copia mensual institucional.\n`;
 function exportView() {
   const n=db.sessions.length,media=linkedPhotos(db).length;
   app.innerHTML=`<div class="t1-heading"><div><h2>Respaldos</h2><p>${n} jornadas · ${media} fotos vinculadas</p></div>${B("← Volver",selected?"return":"home","small")}</div>
@@ -8052,6 +8206,18 @@ function validateImport(x) {
     )
   )
     throw Error("Verifica la fecha de cada jornada.");
+  for(const s of x.sessions){
+    const j=s.journey;
+    if(!j)continue;
+    const valid=Array.isArray(j.parts)&&j.parts.length>0&&j.parts.length<=5
+      &&j.started===j.parts[0].start&&(!j.complete||j.stop&&j.parts.length===5)
+      &&j.parts.every((p,i)=>p&&Number.isSafeInteger(p.start)&&p.start>0&&p.start<8640000000000000
+        &&Number.isSafeInteger(p.gap)&&p.gap>=0&&(!p.hold||Number.isSafeInteger(p.hold)&&p.hold>=p.start+p.gap&&!p.stop)
+        &&(!p.stop||Number.isSafeInteger(p.stop)&&p.stop>=p.start+p.gap)
+        &&(i===0||j.parts[i-1].stop===p.start))
+      &&(j.stop||0)===(j.parts.at(-1).stop||0);
+    if(!valid)throw Error("Comprueba los tiempos del recorrido en el respaldo.");
+  }
   packageMeta(x);
   x.config.team = x.config.team || defaultTeam();
   if (!x.config.location) x.config.location = empty().config.location;
@@ -8087,6 +8253,7 @@ function adultWeather(s) {
 function extraModuleErrors(s, k, m) {
   let e = pointConflicts(s, k, m);
   if (["C", "P"].includes(m.status) && ["A1", "P1", "P2"].includes(k)) {
+    if (m.status==="C" && k==="A1" && s.journey && !s.journey.complete)e.push("El recorrido terminó antes de completar las cinco etapas. Documenta la parte cubierta como parcial.");
     if (m.status === "C" && (m.start < "10:00" || m.end > "14:00" || !adultWeather(s)))
       e.push(
         "Adultos: verifica horario 10–14 h, temperatura 16–35 °C, viento hasta 3 y ausencia de lluvia. Si hubo desviación, conserva los datos como parcial y explica.",
@@ -8224,11 +8391,11 @@ function pointSamples(s, k) {
     a = m.samples || [],
     max = a.length ? Math.max(...a.map((x) => x.count)) : m.max;
   let lo = s.start || "08:00",
-    hi = s.end || "18:00";
+    hi = s.end || sessionLimit(s);
   if (m.start) lo = m.start;
   if (m.end) hi = m.end;
   let t = s.date === date() && inRange(time(), lo, hi) ? time() : "";
-  let hs = Array.from({ length: 11 }, (_, i) => String(i + 8).padStart(2, "0")).filter(
+  let hs = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0")).filter(
     (h) => h + ":59" >= lo && h + ":00" <= hi,
   );
   return `<div class="pointpanel"><div class="row"><div class="stat"><div class="big">${max === "" || max == null ? "—" : E(max)}</div><small>Mayor número simultáneo</small></div><div class="stat"><div class="big">${a.length}</div><small>Instantes registrados</small></div></div><p>¿Cuántas monarcas ves juntas ahora? Pulsa una cantidad para registrar el instante durante el cronómetro.</p><div class="count-buttons">${Array.from({ length: 8 }, (_, i) => B(String(i), "quickpoint:" + k + ":" + i)).join("")}</div><details><summary>Captura manual / 8 o más</summary><div class="grid3">${f(
@@ -8258,7 +8425,7 @@ function pointSamples(s, k) {
       : "<small>Sin instantes registrados. No equivale a cero.</small>"
   }</div>`;
 }
-function recordPoint(k) {
+function recordPoint(k,quick) {
   let s = S(),
     m = s.modules[k];
   if (!s.type || !s.start) {
@@ -8273,14 +8440,14 @@ function recordPoint(k) {
   let get = (n) => app.querySelector('[name="' + n + '"]').value,
     h = get("ptHour"),
     mn = get("ptMinute"),
-    c = get("ptCount"),
-    t = h && mn ? h + ":" + mn : "";
+    c = quick===undefined?get("ptCount"):String(quick),
+    t = quick!==undefined?time():h && mn ? h + ":" + mn : "";
   if (!int(c) || !inRange(t, ...bounds(s, k, true))) {
     toast("Selecciona una cantidad y hora real dentro del punto.");
     return;
   }
   let old = clone(m);
-  m.samples = [...(m.samples || []), { id: uid(), time: t, count: num(c), captured_at: now() }];
+  m.samples = [...(m.samples || []), { id: uid(), time: t, count: num(c), captured_at: now(), routeStep:s.journey?(k==="P2"?2:4):"" }];
   m.max = String(Math.max(...m.samples.map((x) => x.count)));
   if (m.status === "C") m.status = "P";
   invalidate(s);
@@ -8644,8 +8811,12 @@ setInterval(() => {
 function quickPoint(k, n) {
   let s = S();
   if (!s || !runningTimer(s.modules[k])) {
-    toast("Inicia el cronómetro del punto antes de registrar.");
+    toast("El conteo rápido está disponible durante la parada. Para otro momento usa la captura manual.");
     return;
+  }
+  if (routeLive(s)) {
+    if(advanceJourney(s)){repaintJourney(s);return toast("Terminó el tiempo de este punto.")}
+    return recordPoint(k,n);
   }
   if (durationMs(s.modules[k].timer) >= 600000 && !s.modules[k].timer.pausedMs) {
     toast("Terminó el punto. Finaliza el cronómetro.");
@@ -8717,6 +8888,7 @@ async function deletePracticeRecord(k,id){
  const r=s[k].find(x=>x.id===id);if(!r||!confirm("¿Borrar este registro de prueba? Se excluirá de resultados."))return;
  audit(s,k,id,r,null,"Registro de prueba borrado",s.recorder);
  s[k]=s[k].filter(x=>x.id!==id);
+ if(fixedPoint(k))applyPointSighting(s,k,null,r);
  if(r.plantId&&s.fieldDrafts)delete s.fieldDrafts[k+":"+r.plantId];
  invalidate(s);
  if(await save()){render();toast("Registro borrado");}
@@ -8811,10 +8983,9 @@ function routeState(s){
 function suggested(s){
   if(!opened(s))return "M0";
   if(s.end)return "QA";
-  const r=routeState(s);
-  if(r.inPoint)return r.inPoint;
-  if(s.modules.A1.timer?.started&&!s.modules.A1.timer.stopped)return r.target;
-  return planned(s).find(k=>!s.modules[k].status||(s.modules[k].status==="C"&&tabState(s,k)!=="done"))||"M0";
+  if(activeJourney(s))return "A1";
+  const pending=planned(s).find(k=>!s.modules[k].status||(s.modules[k].status==="C"&&tabState(s,k)!=="done"));
+  return adultModule(pending)?"A1":pending||"M0";
 }
 function guideStrip(s){
   const r=routeState(s),m=s.modules,t=m.A1.timer;
@@ -8832,24 +9003,6 @@ function updateRoute(s){
 }
 function fieldHeading(title,desc){
  return `<div class="t1-heading"><div><h2>${E(title)}</h2>${desc?`<p>${E(desc)}</p>`:""}</div></div>`;
-}
-function pointStart(s,k){
- const m=s.modules[k],t=m.timer||{},active=t.started&&!t.stopped;
- const label=!t.started?"Sin iniciar":t.stopped?"Finalizado":t.pausedAt?"En pausa":"En observación";
- return `<div class="transect-dashboard pt-field">
-  ${fieldHeading("Puntos fijos",s.config[k.toLowerCase()]||"10 min en cada punto")}
-  <div class="point-switch" role="group" aria-label="Punto de observación">${["P2","P1"].map(n=>`<button type="button" class="${n===k?"primary":""}" data-act="tab:${n}" aria-pressed="${n===k}">${fieldNames[n]}</button>`).join("")}</div>
-  <section class="t1-clock"><div class="t1-timer-top"><span>${sign("time",16)}${fieldNames[k]} · Radio de 5 m</span><span class="t1-state ${active&&!t.pausedAt?"running":""}">${label}</span></div>
-  <div class="t1-timer-main"><strong data-timer="${k}">00:00</strong><span> / 10:00</span></div>
-  <div class="t1-progress"><i data-point-bar="${k}" style="width:0%"></i></div>
-  <div class="t1-total">Tiempo total · adultas <b data-total-adults>${fieldTimerText(totalAdultMs(s))}</b><span>/ 50:00</span></div><p class="pt-note" role="status" data-goal="${k}"></p>
-  <div class="t1-clock-actions">${active?B(t.pausedAt?"Reanudar":"Pausar","clock:"+k+":pause")+B("Finalizar","clock:"+k+":stop","primary"):B(t.stopped?"Reiniciar punto":"Iniciar punto","clock:"+k+":start","primary")}</div></section>
-  <div class="t1-stats"><div><b>${E(m.max??"")||"—"}</b><span>Máximo juntas</span></div><div><b>${m.samples?.length||0}</b><span>Instantes</span></div><div><b>${s[k].length}</b><span>Fichas</span></div></div>
-  <button type="button" data-act="add:${k}" class="primary t1-add">${sign("add",21)}Registrar avistamiento</button>
-  <p class="brief-help">Se conserva el máximo de monarcas vistas juntas en este punto.</p>
-  <details class="t1-protocol pt-quick" ${runningTimer(m)?"open":""}><summary>Conteo rápido de un instante</summary>${pointSamples(s,k)}</details>
-  ${transectRecords(s,k)}
-  <details class="t1-protocol"><summary>Cómo contar en este punto</summary><p>Observa durante 10 minutos continuos. Si ves una, luego dos juntas y luego una, el máximo es dos. El conteo rápido registra un instante. Para documentar la conducta, completa la ficha del avistamiento.</p></details></div>`;
 }
 const groupFilters={F1:{query:"",state:"all"},L1:{query:"",state:"all"}};
 function plainSearch(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
@@ -8877,15 +9030,16 @@ function bindGroup(k){
 function routeReport(s){
  const q=summary(s),l=panelCoverage(s,"L1"),f1=panelCoverage(s,"F1"),fp=s.F1.filter(r=>r.status==="C"&&["0","1","2","3"].includes(String(r.flowers))),flower=fp.filter(r=>+r.flowers>0).length;
  return [
- ["Transecto",s.A1.length||s.modules.A1.zero==="yes"?q.adult:"—",s.A1.length?"Confirmadas · "+q.pending+" por identificar":s.modules.A1.zero==="yes"?"Sin detecciones":"Sin registros"],
+ ["Caminata",s.A1.length||s.modules.A1.zero==="yes"?q.adult:"—",s.A1.length?"Confirmadas · "+q.pending+" por identificar":s.modules.A1.zero==="yes"?"Sin detecciones":"Sin registros"],
  ...["P2","P1"].map(k=>[fieldNames[k],isNum(s.modules[k].max)?s.modules[k].max:"—","Máximo simultáneo"]),
  ...(s.type==="FULL"?[["Hospederas",l.complete+"/"+l.total,"completas"+(l.complete?` · ${q.eggs} H* · ${q.confirmedLarvae} larvas`:"")],["Centinelas",f1.complete+"/"+f1.total,"completas"+(fp.length?` · ${flower} con flor abierta`:"")]]:[])
  ];
 }
 function recap(s){
  let rows=routeReport(s),errors=sessionErrors(s),drafts=Object.keys(s.fieldDrafts||{}).length;
- return `<section class="recap"><div class="recap-top"><h2>Resultados</h2><span>${E(reviewLabel(s))}</span></div><p>${planned(s).filter(k=>s.modules[k].status).length} de ${planned(s).length} módulos documentados · Datos provisionales</p>
- <div class="recap-body">${rows.map(([title,v,desc],i)=>`<button data-act="tab:${planned(s)[i]}"><i class="fb-thumb fb-${planned(s)[i]}" aria-hidden="true">${fieldIconNav(planned(s)[i])}</i><span class="fb-info"><strong>${E(title)}</strong><small>${E(desc)}</small></span><b>${E(v)}</b><span aria-hidden="true">›</span></button>`).join("")}</div>
+ return `<section class="recap"><div class="recap-top"><h2>Resultados</h2><span>${E(reviewLabel(s))}</span></div><p>${blockLabel(s)} · Datos provisionales</p>
+ <div class="walk-report"><button data-act="tab:A1"><strong>Recorrido de adultas</strong><span>${s.journey?`<span data-walk-total>${fieldTimerText(journeyTotal(s.journey))}</span>`:"Revisar"} ${sign("next",15)}</span></button>${walkMetrics(s)}<p>El máximo de cada punto se conserva aparte de la caminata. ${summary(s).pending} por identificar al caminar.</p></div>
+ <div class="recap-body" ${s.type==="BRIEF"?"hidden":""}>${rows.map(([title,v,desc],i)=>i<3?"":`<button data-act="tab:${planned(s)[i]}"><i class="fb-thumb fb-${planned(s)[i]}" aria-hidden="true">${fieldIconNav(planned(s)[i])}</i><span class="fb-info"><strong>${E(title)}</strong><small>${E(desc)}</small></span><b>${E(v)}</b><span aria-hidden="true">›</span></button>`).join("")}</div>
  <div class="recap-links">${s.end?B("Revisar cierre","m0finish"):B("Cerrar jornada","m0finish","primary")}${B("Resumen .txt","briefText")}${B("Respaldo","export")}</div>
  ${drafts?`<div class="draft-warning">${drafts} ${drafts===1?"ficha en borrador":"fichas en borrador"} fuera de los totales.</div>`:""}
  ${errors.length?`<details><summary>${errors.length} ${errors.length===1?"punto":"puntos"} por revisar</summary>${errors.map(issueButton).join("")}</details>`:'<p>Controles automáticos completos. Falta confirmar la revisión humana.</p>'}</section>`;
@@ -8901,7 +9055,7 @@ function saveBrief(s){
 }
 function nextHint(s){
  const k=suggested(s);
- return !opened(s)?"Completar apertura":k==="QA"?"Revisar jornada":k==="M0"?"Cerrar jornada":"Continuar · "+fieldNames[k];
+ return !opened(s)?"Completar apertura":k==="QA"?"Revisar jornada":k==="M0"?"Cerrar jornada":k==="A1"?(activeJourney(s)?"Volver al recorrido":s.journey?.stop||routeUsed(s)?"Revisar recorrido":"Abrir recorrido"):"Continuar · "+fieldNames[k];
 }
 
 // Elementos de lectura y navegación del cuaderno.
@@ -8964,8 +9118,7 @@ function cover(s){
  const live=opened(s),steps=s?planned(s):[],n=steps.filter(k=>s.modules[k].status).length;
  const label=s?reviewLabel(s):"Cuaderno de campo",action=!s?"new":s.end?"tab:QA":"continue";
  const cta=s?nextHint(s):"Iniciar jornada";
- const current=s&&!s.end&&live&&["P2","P1","A1"].find(k=>s.modules[k].timer?.started&&!s.modules[k].timer.stopped);
- const meta=current?`<span class="fb-live">${sign("time",15)}<span data-timer="${current}">00:00</span> · ${s.modules[current].timer.pausedAt?"En pausa":fieldNames[current]}</span>`:s?E((s.type==="BRIEF"?"Adultas":"Integral")+" · "+n+"/"+steps.length+" módulos"):E(wk[0].toUpperCase()+wk.slice(1)+" · "+d.getFullYear());
+ const meta=routeLive(s)?`<span class="fb-live">${sign("time",15)}<span data-walk-total>${fieldTimerText(journeyTotal(s.journey))}</span> · ${s.journey.parts.at(-1).hold?"En pausa":"Etapa "+stageNumber(s)+"/5"}</span>`:s?E((s.type==="BRIEF"?"Adultas":"Integral")+" · "+blockLabel(s)):E(wk[0].toUpperCase()+wk.slice(1)+" · "+d.getFullYear());
  return `<section class="fb-cover">${canopy()}<div class="fb-day"><small>${E(label)}</small><h2>${E(full)}</h2><p>${meta}</p></div>
  <div class="fb-continue"><button type="button" data-act="${action}" class="fb-start"><span>${E(cta)}</span>${sign("arrow",21)}</button>
  ${s?`<button type="button" class="fb-edit" data-act="${s.end?"new":"tab:M0"}" title="${s.end?"Nueva jornada":"Datos de la jornada"}" aria-label="${s.end?"Nueva jornada":"Datos de la jornada"}">${sign(s.end?"add":"edit")}</button>`:""}</div></section>`;
@@ -8984,24 +9137,472 @@ function journalCard(k,title,info,act,stage=""){
 function fieldMenu(s){
  const live=opened(s),brief=s?.type==="BRIEF",act=k=>live?"tab:"+k:s?"tab:M0":"intro:"+k,cat=s?.config||db.config;
  const h=cat.hosts.length?scientificHosts({config:cat}).length:84,r=!cat.hosts.length||cat.reserveHost;
- const units=cat.sentinels.length||20,pt=live?(routeState(s).inPoint||routeState(s).nextPoint||"P2"):"P1";
+ const units=cat.sentinels.length||20;
  const stage=ks=>!live?"":ks.some(k=>runningTimer(s.modules[k]))?"En curso":ks.every(k=>s.modules[k].status)?ks.every(k=>tabState(s,k)==="done")?"Completo":"Documentado":"";
  const progress=(k,total)=>live?panelCoverage(s,k).complete+" de "+total+" completas":total+(k==="F1"?" centinelas":" hospederas");
- return `<section class="fb-group"><h3>Monitoreo de adultas <small>${sign("time",15)}50 min</small></h3>
- <div class="fb-grid">${journalCard("A1","Transecto","550 m · 30 min",act("A1"),stage(["A1"]))}
- ${journalCard("P1","Puntos fijos","10 min en cada punto",act(pt),stage(["P2","P1"]))}</div></section>
+ return `${launchRoute(s)}
  ${brief?'<p class="practice-note">La visita de adultas incluye el transecto y los dos puntos fijos.</p>':`<section class="fb-group">
  <h3>Revisión de plantas</h3><div class="fb-grid">
  ${journalCard("L1","Hospederas",live?progress("L1",h):h+" plantas"+(r?" + 1 reserva":""),act("L1"),stage(["L1"]))}
  ${journalCard("F1","Centinelas",live?progress("F1",units):units+" plantas · Floración",act("F1"),stage(["F1"]))}</div></section>`}`;
 }
-function activeLink(s){
- if(!opened(s)||s.end)return "";
- const k=["P2","P1","A1"].find(x=>s.modules[x].timer?.started&&!s.modules[x].timer.stopped);
- if(!k||tab===k||tab==="A1"&&fixedPoint(k))return "";
- const label=s.modules[k].timer.pausedAt?"En pausa":"En curso";
- return `<button type="button" class="fb-return" data-act="tab:${k}">${sign("time",17)}<strong>${fieldNames[k]}</strong><span>${label}</span><b data-timer="${k}">00:00</b>${sign("next",15)}</button>`;
+
+// El reloj del dispositivo es la única referencia. Cada etapa conserva su propio
+// intervalo para separar el esfuerzo en marcha del máximo simultáneo de cada punto.
+const LEG=10*60*1000, routeKeys=["A1","P2","P1"];
+const legs=[
+ {k:"A1",title:"Camina hacia el bosque",short:"Ida",place:"Acceso → Bosque",next:"Detente en el bosque · P2",icon:"A1"},
+ {k:"P2",title:"Detente en el bosque",short:"Bosque",place:"Bosque · P2",next:"Camina hacia el jardín",icon:"P2"},
+ {k:"A1",title:"Camina hacia el jardín",short:"Enlace",place:"Bosque → Jardín",next:"Detente en el jardín · P1",icon:"A1"},
+ {k:"P1",title:"Detente en el jardín",short:"Jardín",place:"Jardín · P1",next:"Regresa al acceso",icon:"F1"},
+ {k:"A1",title:"Regresa al acceso",short:"Regreso",place:"Jardín → Acceso",next:"Fin del recorrido",icon:"A1"}
+];
+const hhmm=ms=>new Date(ms).toTimeString().slice(0,5);
+const localDay=ms=>{const d=new Date(ms);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
+const sameDayEnd=ms=>new Date(new Date(ms).setHours(23,59,59,999)).getTime();
+const stageTime=(p,at=Date.now())=>p?Math.max(0,(p.stop||p.hold||at)-p.start-p.gap):0;
+const routeLive=s=>!!(s?.journey?.parts?.length&&!s.journey.stop);
+const journeyTotal=(j,at=Date.now())=>j?.parts.reduce((total,p)=>total+stageTime(p,at),0)||0;
+const routeSelected=()=>view==="session"&&adultModule(tab);
+const routeUsed=s=>routeKeys.some(k=>s[k].length||s.modules[k].status||s.modules[k].start||s.modules[k].timer?.started||s.modules[k].samples?.length);
+const oldRunning=s=>!s.journey&&["P2","P1","A1"].find(k=>s.modules[k].timer?.started&&!s.modules[k].timer.stopped);
+const activeJourney=s=>!!s&&!s.end&&!s.cancelled&&(routeLive(s)||s.date===date()&&!!oldRunning(s));
+const countBlocks=s=>[routeKeys,...(s.type==="BRIEF"?[]:[["L1"],["F1"]])].filter(keys=>keys.every(k=>s.modules[k].status)).length;
+const blockLabel=s=>countBlocks(s)+(s.type==="BRIEF"?"/1 sección":"/3 secciones");
+const stageNumber=s=>s?.journey?.parts?.length||0;
+const guideTime=ms=>fieldTimerText(Math.max(0,Math.ceil(ms/1000)*1000));
+let reviewing=null, cueAudio=null, screenLock=null, lockWaiting=false, allowCues=true, lastLock=0;
+try{allowCues=localStorage.getItem("ceca-route-cues")!=="off"}catch{}
+function prepareCues(){
+ if(!allowCues)return;
+ try{
+   const CT=window.AudioContext||window.webkitAudioContext;
+   if(CT&&(!cueAudio||cueAudio.state==="closed"))cueAudio=new CT();
+   if(cueAudio&&cueAudio.state!=="running")cueAudio.resume().catch(()=>{});
+ }catch{}
 }
+function soundCue(done=false){
+ if(!allowCues)return;
+ try{if(typeof navigator.vibrate==="function")navigator.vibrate(done?[170,130,170,130,220]:[180,120,180])}catch{}
+ try{
+  const c=cueAudio;if(!c)return;
+  if(c.state!=="running")c.resume().catch(()=>{});
+  const start=c.currentTime+.025;
+  (done?[587,740,880]:[659,880]).forEach((hz,i)=>{
+    const o=c.createOscillator(),v=c.createGain(),a=start+.24*i;
+    o.type="sine";o.frequency.value=hz;v.gain.setValueAtTime(.0001,a);
+    v.gain.exponentialRampToValueAtTime(.24,a+.018);
+    v.gain.exponentialRampToValueAtTime(.0001,a+.31);
+    o.connect(v);v.connect(c.destination);o.start(a);o.stop(a+.34);
+    o.onended=()=>{o.disconnect();v.disconnect()};
+  });
+ }catch{}
+}
+function wantScreen(){
+ return !!(db&&storageOK&&routeLive(S())&&!S().journey.parts.at(-1).hold&&document.visibilityState==="visible");
+}
+async function keepScreen(){
+ if(!navigator.wakeLock?.request)return;
+ if(!wantScreen()){
+  if(screenLock){const before=screenLock;screenLock=null;before.release().catch(()=>{})}
+  return;
+ }
+ if(screenLock||lockWaiting||Date.now()-lastLock<2500)return;
+ try{
+  lockWaiting=true;lastLock=Date.now();
+  const token=await navigator.wakeLock.request("screen");
+  if(!wantScreen()){await token.release();return}
+  screenLock=token;token.addEventListener("release",()=>{if(screenLock===token)screenLock=null});
+ }catch{}finally{lockWaiting=false}
+}
+function cueControl(){
+ const icon=allowCues?'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9 M10 21h4"/>':'<path d="m3 3 18 18M8 5Q5 7 6 11l-3 6h13M10 21h4M12 2q6 0 6 7v2"/>';
+ return `<button type="button" class="walk-sound" data-act="journey:sound" aria-pressed="${allowCues}" aria-label="Avisos de sonido y vibración"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">${icon}</svg>${allowCues?"Avisos":"Silencio"}</button>`;
+}
+function tripGuard(s,at=Date.now()){
+ if(!s||s.end||s.cancelled)return "Esta jornada ya se cerró.";
+ if(s.journey||routeUsed(s))return "La jornada ya tiene datos de recorrido. Puedes revisarlos sin reiniciar.";
+ if(db.sessions.some(x=>x.id!==s.id&&x.date===date()&&activeJourney(x)))return "Hay otro recorrido en curso. Vuelve a esa jornada para continuar.";
+ if(s.date!==localDay(at)||s.start>hhmm(at))return "El recorrido en vivo necesita una jornada de hoy ya iniciada. Para otra fecha usa la captura manual.";
+ if(sameDayEnd(at)-at<5*LEG)return "El recorrido debe poder terminar el mismo día. Puedes transcribir las observaciones.";
+ return "";
+}
+function beginJourney(s,at){
+ prepareCues();
+ s.journey={started:at,parts:[{start:at,gap:0}],source:"device"};
+ writeJourney(s,null,"Inicio del recorrido",false);
+ tab="A1";reviewing=null;mode="field";
+}
+function projectJourney(s){
+ const j=s.journey,parts=j.parts,a=s.modules.A1;
+ const walk={started:j.started,pausedMs:0,nestedPoints:[]};
+ let walked=0;
+ for(const [i,p] of parts.entries()){
+  const k=legs[i].k;
+  if(k==="A1"){
+    walk.pausedMs+=p.gap;
+    if(p.hold)walk.pausedAt=p.hold;
+    if(p.stop)walked+=stageTime(p);
+  }else{
+    const m=s.modules[k],t={started:p.start,pausedMs:p.gap};
+    m.start=hhmm(p.start);m.end=p.stop?hhmm(p.stop):"";
+    if(p.hold)t.pausedAt=p.hold;
+    if(p.stop){
+      t.stopped=p.stop;
+      walk.nestedPoints.push({point:k,start:p.start,end:p.stop,walkMs:walked});
+      walk.pausedMs+=p.stop-p.start;
+    }else{walk.pausedAt=p.start;walk.pausedFor=k}
+    m.timer=t;
+  }
+ }
+ if(j.stop){
+  walk.stopped=j.stop;
+  a.end=hhmm(j.stop);
+  const rounded=Math.min(minutes(hhmm(j.started),a.end),Math.round(walked/60000));
+  a.pauses=String(Math.max(0,minutes(hhmm(j.started),a.end)-rounded));
+  a.effective=String(rounded);
+ }
+ a.start=hhmm(j.started);a.timer=walk;
+}
+function writeJourney(s,before,why,persist=true){
+ projectJourney(s);
+ audit(s,"route_clock",s.id,before,s.journey,why,s.recorder);
+ invalidate(s);
+ if(persist)save();
+ keepScreen();
+}
+function finishPart(p,at){
+ if(p.hold){p.gap+=at-p.hold;delete p.hold}
+ p.stop=at;
+}
+function advanceJourney(s,at=Date.now()){
+ if(!routeLive(s)||!storageOK||restoring||s.id!==selected)return false;
+ const j=s.journey,until=sameDayEnd(j.started),focus=Math.min(at,until);
+ let before=null;
+ while(!j.stop){
+   const p=j.parts.at(-1);
+   if(p.hold||p.extend||stageTime(p,focus)<LEG)break;
+   before??=clone(j);
+   const boundary=p.start+p.gap+LEG;
+   finishPart(p,boundary);
+   if(j.parts.length===5){j.stop=boundary;j.complete=true}
+   else j.parts.push({start:boundary,gap:0});
+ }
+ if(!j.stop&&at>until){
+  before??=clone(j);finishPart(j.parts.at(-1),until);
+  j.stop=until;j.complete=false;j.reason="Fin del día";
+ }
+ if(!before)return false;
+ writeJourney(s,before,j.stop?"Fin por reloj":"Cambio de etapa por reloj");
+ if(document.visibilityState==="visible"&&at-(j.stop||j.parts.at(-1).start)<30000)soundCue(!!j.stop);
+ const msg=j.stop?"Recorrido finalizado. Revisa tus observaciones.":legs[j.parts.length-1].title;
+ const flash=document.getElementById("walkNotice");
+ if(flash)flash.textContent=msg;
+ if(!modal.open&&!routeSelected()&&document.visibilityState==="visible")toast(msg);
+ if(modal.open){
+  let notice=modal.querySelector(".walk-changed");
+  if(!notice){notice=document.createElement("div");notice.className="walk-changed";notice.setAttribute("role","status");modal.prepend(notice)}
+  notice.textContent=msg+(modal.querySelector(".adult-entry")?" · Se conserva la etapa de tu ficha.":"");
+ }
+ return true;
+}
+function repaintJourney(s){
+ if(routeSelected()||view==="home"){render();return}
+ const quick=app.querySelector(".fb-return");
+ if(quick)quick.outerHTML=activeLink(s);
+ updateWalkText(s);
+}
+function routeTick(){
+ if(!db||!storageOK||restoring)return;
+ const s=S();
+ if(s&&advanceJourney(s))repaintJourney(s);
+ if(s?.journey)updateWalkText(s);
+ if(s&&routeLive(s)&&!screenLock&&!document.hidden)keepScreen();
+ refreshDevice();
+}
+function adjustJourney(action){
+ const s=S(),at=Date.now();
+ if(action==="sound"){
+  allowCues=!allowCues;
+  try{localStorage.setItem("ceca-route-cues",allowCues?"on":"off")}catch{}
+  if(allowCues){prepareCues();soundCue()}
+  const b=app.querySelector(".walk-sound");if(b)b.outerHTML=cueControl();
+  toast(allowCues?"Avisos activados según el dispositivo":"Solo avisos en pantalla");
+  return;
+ }
+ if(!s||!opened(s)||s.end||s.cancelled)return;
+ if(advanceJourney(s,at)){repaintJourney(s);if(action!=="add")return}
+ if(app.querySelector('form[data-dirty="yes"]'))return toast("Guarda los cambios antes de iniciar el recorrido.");
+ prepareCues();
+ if(action==="start"){
+  const reason=tripGuard(s,at);if(reason)return toast(reason);
+  beginJourney(s,at);save();render();window.scrollTo(0,0);return;
+ }
+ if(!routeLive(s))return;
+ const j=s.journey,p=j.parts.at(-1),pos=j.parts.length-1,k=legs[pos].k;
+ if(at<(p.hold||p.start)||at<p.start+p.gap)return toast("Comprueba la hora del dispositivo. El reloj retrocedió.");
+ if(action==="add"){
+  if(p.hold)return toast("Reanuda el recorrido para registrar.");
+  return openRow(k);
+ }
+ const before=clone(j);
+ let why="";
+ if(action==="pause"){
+  if(p.hold){p.gap+=at-p.hold;delete p.hold;why="Reanudación"}
+  else {p.hold=at;why="Pausa del recorrido"}
+ }else if(action==="late"&&fixedPoint(k)&&!p.hold){
+  const m=s.modules[k];
+  if(m.samples.length||s[k].length)return toast("Ya hay observaciones del punto. Se conservan los tiempos.");
+  if(!confirm("¿Sigues en camino? El tiempo desde el aviso contará como caminata. El punto empezará cuando pulses «Ya llegué»."))return;
+  j.parts.pop();
+  const prior=j.parts.at(-1);prior.gap+=p.gap;delete prior.stop;prior.extend=true;
+  m.start="";m.end="";delete m.timer;
+  why="Llegada pendiente a "+k;
+ }else if(action==="arrive"&&p.extend&&!p.hold){
+  finishPart(p,at);delete p.extend;
+  j.parts.push({start:at,gap:0});
+  why="Llegada confirmada a "+legs[pos+1].k;
+ }else if(action==="stop"&&p.hold){
+  if(!confirm("¿Finalizar el recorrido antes del último aviso? Se conservarán los datos y el tiempo real. Quedará pendiente revisar el esfuerzo."))return;
+  finishPart(p,at);j.stop=at;j.complete=false;j.reason="Fin anticipado";why=j.reason;
+ }else return;
+ writeJourney(s,before,why);render();
+}
+function enterTimeMode(form){
+ const d=form.querySelector(".walk-device");if(!d)return;
+ function changed(){d.dataset.mode="manual";refreshDevice();form.dispatchEvent(new Event("input",{bubbles:true}))}
+ for(const el of d.querySelectorAll("input"))el.addEventListener("input",changed);
+ d.querySelector("button").onclick=()=>{
+  d.dataset.mode="auto";refreshDevice();d.open=false;
+  form.dispatchEvent(new Event("input",{bubbles:true}));
+ };
+ refreshDevice();
+}
+function refreshDevice(){
+ const d=document.querySelector("#m0Form .walk-device");
+ if(!d)return;
+ const f=d.closest("form"),auto=d.dataset.mode==="auto";
+ if(auto){
+  const when=time();
+  if(f.elements.date.value!==date())f.elements.date.value=date();
+  if(f.elements.start.value!==when){f.elements.start.value=when;f.dispatchEvent(new Event("input"))}
+ }
+ const caption=d.querySelector(".walk-when");
+ const str=(f.elements.date.value?prettyDate(f.elements.date.value):"Fecha")+" · "+(f.elements.start.value||"Hora");
+ if(caption.textContent!==str)caption.textContent=str;
+ const source=auto?"Hora del dispositivo":d.closest(".day-card")?"Inicio":"Hora corregida",origin=d.querySelector(".walk-origin");
+ if(origin.textContent!==source)origin.textContent=source;
+}
+document.addEventListener("visibilitychange",()=>{routeTick();keepScreen()});
+window.addEventListener("pageshow",()=>{routeTick();keepScreen()});
+document.addEventListener("pointerdown",()=>{if(db&&routeLive(S()))prepareCues()},{passive:true});
+setInterval(routeTick,400);
+
+
+function updateWalkText(s){
+ const j=s.journey;if(!j)return;
+ const at=Date.now(),p=j.parts.at(-1),age=stageTime(p,at),total=journeyTotal(j,at);
+ const set=(q,str)=>{for(const el of app.querySelectorAll(q))if(el.textContent!==str)el.textContent=str};
+ set("[data-walk-total]",fieldTimerText(total));
+ set("[data-walk-left]",guideTime(LEG-age));
+ set("[data-walk-now]",hhmm(at));
+ const bar=app.querySelector("[data-walk-bar]");
+ if(bar){const amount=Math.max(0,Math.min(1,age/LEG));bar.style.transform="scaleX("+amount+")";bar.parentElement.setAttribute("aria-valuenow",String(Math.round(amount*100)))}
+ const delayed=app.querySelector("[data-late]");
+ if(delayed&&j.stop)delayed.hidden=true;
+}
+function walkStrip(j){
+ const pos=(j?.parts?.length||1)-1;
+ return `<ol class="walk-strip" aria-label="Etapas del recorrido">${legs.map((l,i)=>{
+ const part=j?.parts[i],finished=!!part?.stop&&stageTime(part)>=LEG,current=i===pos&&!j?.stop;
+ return `<li class="${finished?"done":current?"now":part?.stop?"interrupted":""}" ${current?'aria-current="step"':""}>
+ <span>${finished?"✓":i+1}</span><strong>${l.short}</strong><small>${i===1?"P2":i===3?"P1":i===0?"Al bosque":i===2?"Al jardín":"Al acceso"}</small></li>`;
+ }).join("")}</ol>`;
+}
+function walkMetrics(s){
+ const q=summary(s),walk=s.A1.length||s.modules.A1.zero==="yes"?q.adult:"—";
+ return `<div class="t1-stats walk-totals" aria-label="Medidas independientes">
+ <div><b>${walk}</b><span>En caminata</span></div>
+ ${["P2","P1"].map(k=>`<div><b>${E(s.modules[k].max)||"—"}</b><span>Máx. ${k==="P2"?"bosque":"jardín"}</span></div>`).join("")}</div>`;
+}
+function stepPlan(s){
+ const parts=s.journey?.parts;
+ return `<details class="t1-protocol walk-plan" ${parts?"":"open"}><summary>${parts?"Tiempos por etapa":"Cómo será el recorrido"}</summary>
+ ${legs.map((leg,i)=>{
+ const part=parts?.[i];
+ return `<div>${fieldIconNav(leg.icon)}<span>${i+1}. ${leg.place}</span><b>${part?hhmm(part.start)+" – "+(part.stop?hhmm(part.stop):"…"):parts?"Sin iniciar":(i*10)+"–"+((i+1)*10)+" min"}</b></div>`;
+ }).join("")}
+ <p>Los avisos se basan en el tiempo transcurrido. Si al comenzar un punto aún vas en camino, pulsa «Aún no llego» antes de registrar. Al llegar pulsa «Ya llegué».</p></details>`;
+}
+function walkHeader(cues){
+ return `<div class="walk-head"><h2>Recorrido de adultas</h2>${cues?cueControl():""}</div>`;
+}
+function walkBody(s){
+ const j=s.journey,p=j?.parts.at(-1),pos=p?j.parts.length-1:0,step=legs[pos],k=step.k,isPoint=fixedPoint(k);
+ const held=!!p?.hold,busy=!!j,late=!!p?.extend;
+ const heading=!busy?"Acceso · Inicio de ruta":held?"Recorrido en pausa":late?"Sigue caminando":step.title;
+ const arrival=late?legs[pos+1].place:"";
+ const next=busy?(late?"Al llegar a "+arrival:held?"Después · "+step.next:hhmm(p.start+p.gap+LEG)+" · "+step.next):"3 tramos y 2 puntos de 10 min";
+ const msg=!busy?"El reloj guía las cinco etapas.":held?(isPoint?"La pausa interrumpe el conteo continuo. Se revisará como parcial.":"El tiempo en pausa se descuenta del recorrido."):isPoint?"Observa en un radio de 5 m. Registra las que veas juntas.":"Registra solo dentro de la banda del transecto.";
+ return `<div class="transect-dashboard walk-shell">${walkHeader(true)}
+ <section class="walk-clock ${isPoint?"at-point":""} ${held?"is-held":""}" aria-label="Cronómetro del recorrido">
+  <div class="walk-context"><span>${fieldIconNav(step.icon)} ${busy?"Etapa "+(pos+1)+" de 5 · "+(isPoint?step.place:"Caminata"):"Transecto T1 · 550 m"}</span>
+    <span>${busy?(held?"Pausa":"Inicio "+hhmm(j.started)):sign("time",14)+" <span data-walk-now>"+hhmm(Date.now())+"</span>"}</span></div>
+  <h3 role="status">${heading}</h3>
+  <div class="walk-digits"><strong data-walk-total>${fieldTimerText(journeyTotal(j))}</strong><span>/ 50:00</span>
+   ${busy&&!late?`<div class="walk-rem"><b data-walk-left>${guideTime(LEG-stageTime(p))}</b><small>tiempo restante</small></div>`:""}</div>
+  <div class="walk-track" role="progressbar" aria-label="Progreso de esta etapa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-walk-bar></span></div>
+  <div class="walk-next">${busy&&!late?sign("arrow",16):sign("time",15)} <span>${E(next)}</span></div>
+  <div class="walk-controls">
+   ${busy?B(held?"Reanudar":"Pausar","journey:pause","pause")+(held?B("Terminar antes","journey:stop","quit"):late?B("Ya llegué · "+legs[pos+1].k,"journey:arrive","arrive"):isPoint&&!s[k].length&&!s.modules[k].samples.length?B("Aún no llego","journey:late","late"):""):B("Iniciar recorrido","journey:start","arrive")}
+  </div>
+ </section>
+ ${walkStrip(j)}
+ ${busy&&!held?`<button type="button" data-act="journey:add" class="primary t1-add">${sign("add",21)}Registrar avistamiento</button>`:""}
+ <p class="walk-note">${E(msg)}</p>
+ ${isPoint&&!held?`<details class="t1-protocol pt-quick"><summary>Conteo rápido · ${k}</summary>${pointSamples(s,k)}</details>`:""}
+ ${busy?walkMetrics(s)+transectRecords(s,k):""}
+ ${stepPlan(s)}
+ <details class="t1-protocol"><summary>Protocolo y avisos</summary><p>Durante la caminata cubre 2.5 m a cada lado, 5 m al frente y hasta 5 m de altura. El registrador va unos 5 m detrás. Evita contar dos veces al mismo individuo. Fuera de la banda, usa Incidentales.</p>
+ <p>En cada punto observa 10 min continuos. El máximo simultáneo se conserva por separado. La ausencia requiere una búsqueda y confirmación.</p>
+ <p>Mantén la app visible. Los avisos sonoros y la vibración dependen del dispositivo. El reloj sigue contando si la pantalla se apaga. Al volver, revisa la etapa actual.</p></details>
+ ${!busy?B("Transcribir un recorrido anterior","reviewRoute:A1","walk-link"):""}
+ </div>`;
+}
+function reviewPicker(s,picked){
+ return `<div class="walk-reviews">
+ ${routeKeys.map((k,i)=>{
+ const m=s.modules[k];
+ const status=m.status?({C:"Completo",P:"Parcial",NR:"Sin revisar",CA:"Cancelado"}[m.status]||"Revisar"):"Pendiente";
+ return `<button type="button" data-act="reviewRoute:${k}" aria-pressed="${k===picked}">${fieldIconNav(k)}<span><strong>${["Caminata","Bosque · P2","Jardín · P1"][i]}</strong>${m.start?`<small>${E(m.start)} – ${E(m.end||"…")}</small>`:""}</span><small>${status}</small>${sign("next",16)}</button>`;
+ }).join("")}</div>`;
+}
+function reviewScreen(s){
+ const j=s.journey,k=reviewing||((mode==="science"||tab!=="A1")?tab:null),m=s.modules.A1;
+ const finished=j?.stop,canReturn=!j&&!routeUsed(s)&&!s.end;
+ return `<div class="transect-dashboard walk-shell walk-review">${walkHeader(false)}
+ ${finished?`<div class="walk-finish"><div><strong>${j.complete?"Fin del recorrido":"Recorrido interrumpido"}</strong><small>${hhmm(j.started)} – ${hhmm(j.stop)} · ${m.effective} min a pie</small></div><b>${fieldTimerText(journeyTotal(j))}</b></div>${walkStrip(j)}`:""}
+ ${canReturn?B("Volver al reloj","tab:A1","walk-link"):""}
+ ${walkMetrics(s)}
+ ${!k&&finished?groupReview(s):!finished?'<p class="walk-note">Revisa o transcribe las observaciones y los horarios reales.</p>':""}
+ ${finished?`<details class="t1-protocol walk-edit" ${k||!j.complete?"open":""}><summary>Revisar fichas o corregir datos</summary>${reviewPicker(s,k)}</details>`:reviewPicker(s,k)}
+ ${k?`<section class="walk-inspect"><h3>${k==="A1"?"Caminata":fieldNames[k]}</h3>${B("Añadir avistamiento","add:"+k,"walk-manual")}${transectRecords(s,k)}
+ ${fixedPoint(k)?`<details class="t1-protocol pt-quick"><summary>Instantes del punto</summary>${pointSamples(s,k)}</details>`:""}</section>`:""}
+ ${!k&&finished?stepPlan(s):""}
+ ${!k&&finished&&routeKeys.every(key=>s.modules[key].status)?B(s.type==="BRIEF"?"Ver resultados":"Ir a hospederas",s.type==="BRIEF"?"tab:QA":"tab:L1","primary"):""}
+ </div>${k?(k==="A1"?walkingEffort():pointEffort(k)):""}`;
+}
+function legacyPanel(s,k){
+ const t=s.modules[k].timer;
+ return `<div class="transect-dashboard walk-shell">${walkHeader(false)}
+ <div class="walk-clock"><div class="walk-context">Recorrido iniciado en una versión anterior</div><h3>${fieldNames[k]}</h3>
+ <div class="walk-digits"><strong data-timer="${k}">00:00</strong></div>
+ <div class="walk-controls">${B(t.pausedAt?"Reanudar":"Pausar","clock:"+k+":pause") + B("Finalizar","clock:"+k+":stop","arrive")}</div></div>
+ ${k==="A1"?guideStrip(s)+(["P2","P1"].includes(routeState(s).nextPoint)?B("Iniciar "+fieldNames[routeState(s).nextPoint],"clock:"+routeState(s).nextPoint+":start"):""):""}
+ ${B("Registrar avistamiento","add:"+k,"primary t1-add")}
+ ${fixedPoint(k)?pointSamples(s,k):""}${transectRecords(s,k)}</div>`;
+}
+function routePage(){
+ const s=S();
+ if(routeLive(s))return walkBody(s);
+ const older=s.date===date()&&oldRunning(s);
+ if(older)return legacyPanel(s,older);
+ if(!reviewing&&!s.end&&!s.journey&&!routeUsed(s)&&s.date===date()&&mode==="field")return walkBody(s);
+ return reviewScreen(s);
+}
+function openReview(k,closeForm=false){
+ const s=S();if(!s||!adultModule(k))return;
+ if(activeJourney(s)){reviewing=null;tab="A1";view="session";mode="field";render();toast("Al terminar podrás revisar los datos de las cinco etapas.");return}
+ reviewing=k;tab=k;view="session";render();
+ const inspect=app.querySelector(".walk-inspect");
+ const form=app.querySelector(".close-panel");
+ if(form)form.open=closeForm;
+ (closeForm?form:inspect)?.scrollIntoView({block:"start"});
+}
+function activeLink(s){
+ if(!opened(s)||s.end||routeSelected())return "";
+ if(routeLive(s)){
+ const j=s.journey,part=j.parts.at(-1);
+ return `<button type="button" class="fb-return" data-act="tab:A1">${sign("time",17)}<strong>Recorrido</strong><span>${part.hold?"Pausa":"Etapa "+stageNumber(s)+"/5"}</span><b data-walk-total>${fieldTimerText(journeyTotal(j))}</b>${sign("next",15)}</button>`;
+ }
+ if(oldRunning(s))return B("Volver al recorrido","tab:A1","fb-return");
+ if(tab!=="QA"&&s.journey?.stop&&!routeKeys.every(k=>s.modules[k].status))return B("Recorrido finalizado · Revisar","tab:A1","fb-return");
+ return "";
+}
+function launchRoute(s) {
+ const live=opened(s),ongoing=activeJourney(s),done=!!s?.journey?.stop;
+ const label=routeLive(s)?"Etapa "+stageNumber(s)+" de 5 · "+legs[stageNumber(s)-1].place:done?"Revisar observaciones y tiempos":"3 tramos y 2 puntos fijos";
+ const act=live?"tab:A1":s?"tab:M0":"intro:A1";
+ return `<section class="fb-group"><h3>Monitoreo de adultas <small>${sign("time",15)}50 min</small></h3>
+ <button type="button" class="walk-tile" data-act="${act}"><span class="walk-picture fb-scenery"><i class="landscape river"></i></span><span class="walk-caption"><strong>${ongoing?"Recorrido en curso":"Recorrido de adultas"}</strong><small>${E(label)}</small></span>${sign("next",18)}</button></section>`;
+}
+
+
+function groupEffort(s){
+ const z=s.journey;
+ if(!z?.complete||z.parts.length!==5||routeKeys.some(k=>s.modules[k].status)||s.series!=="practice")return null;
+ const modules=clone(s.modules),errors=[],zerosList=[],partial=[],reasons=new Set();
+ let pending=0;
+ const dup=s.A1.filter(r=>r.possibleDuplicate==="confirmed"||r.duplicateDecision==="excluded").length;
+ const length=num(s.config.length)>0?s.config.length:"550";
+ for(const k of routeKeys){
+   const m=modules[k],cause=[];
+   const label=k==="A1"?"caminata":k==="P2"?"bosque":"jardín";
+   if(m.start<"10:00"||m.end>"14:00")cause.push("fuera de 10 a 14 h");
+   if(!adultWeather(s))cause.push("clima inicial fuera de protocolo o sin verificar");
+   m.conditions=cause.length?"no":"yes";
+   if(k==="A1"){
+     m.distance=String(length);m.duplicate=String(dup);
+     m.zero=s.A1.length>dup?"no":"yes";
+     pending+=summary(s).pending;
+   }else{
+     if(!timingOK(m))cause.push("pausa durante el punto");
+     m.pending=String(s[k].filter(r=>r.taxon==="D?").reduce((sum,r)=>sum+Math.max(1,num(r.sightingCount)||0),0));
+     pending+=num(m.pending);
+     m.max=String(Math.max(0,...(m.samples||[]).map(x=>Number(x.count))));
+     m.zero=num(m.max)+num(m.pending)===0?"yes":"no";
+     if(+m.max>0&&!s[k].some(r=>r.taxon==="Dp"))errors.push("Añade la ficha del avistamiento en "+label+" para respaldar el máximo registrado.");
+   }
+   if(m.zero==="yes")zerosList.push(label);
+   if(cause.length){partial.push(label);cause.forEach(x=>reasons.add(x))}
+   m.status=cause.length?"P":"C";m.reason=cause.join(", ");
+ }
+ const draft={...s,modules};
+ for(const k of routeKeys){
+  const m=modules[k];
+  if(!m.start||!m.end||minutes(m.start,m.end)<=0||!inRange(m.start,s.start,s.end||sessionLimit(s))||!inRange(m.end,s.start,s.end||sessionLimit(s))||s[k].some(r=>!inRange(r.time,m.start,m.end)))errors.push("Revisa la hora en "+k+".");
+  errors.push(...extraModuleErrors(draft,k,m));
+ }
+ return {modules,length,zerosList,partial,reasons:[...reasons],errors:[...new Set(errors)],pending,dup};
+}
+function groupReview(s){
+ const g=groupEffort(s);
+ if(!g)return routeKeys.every(k=>s.modules[k].status)?'<p class="walk-ok">✓ Esfuerzo del recorrido documentado</p>':'<p class="walk-note">Revisa los datos y documenta las partes que pudiste completar.</p>';
+ if(g.errors.length)return `<p class="walk-warning">${E(g.errors[0])}</p>`;
+ const fmtList=arr=>arr.length<=1?arr.join(""):arr.slice(0,-1).join(", ")+" y "+arr.at(-1);
+ return `<section class="walk-close"><h3>Confirmar recorrido</h3>
+ ${g.partial.length?`<p class="walk-warning">Registro parcial en ${E(fmtList(g.partial))} por ${E(fmtList(g.reasons))}.</p>`:""}
+ ${g.zerosList.length?`<p>Sin detecciones en ${E(fmtList(g.zerosList))}.</p>`:""}
+ <p>${g.pending} por identificar · ${g.dup} duplicados excluidos</p>
+ <label><input type="checkbox" id="walkVerified"><span>Recorrí los ${E(g.length)} m, observé ambos puntos y confirmo los tiempos, las condiciones y los conteos${g.zerosList.length?", incluidos los ceros":""}.</span></label>
+ <button type="button" id="confirmWalk" data-act="confirmWalk" disabled>Guardar recorrido</button></section>`;
+}
+async function confirmWalk(){
+ const s=S(),g=groupEffort(s);
+ if(!g||g.errors.length||!app.querySelector("#walkVerified:checked")||!storageOK||restoring)return;
+ const button=app.querySelector("#confirmWalk");
+ if(button.disabled)return;
+ button.disabled=true;
+ for(const k of routeKeys){
+   audit(s,"modules",k,s.modules[k],g.modules[k],"Confirmación conjunta del recorrido",s.recorder);
+   s.modules[k]=g.modules[k];
+ }
+ invalidate(s);reviewing=null;tab="A1";
+ if(await save()){render();window.scrollTo(0,0);toast("Recorrido guardado")}
+}
+app.addEventListener("change",e=>{
+ if(e.target.id==="walkVerified")app.querySelector("#confirmWalk").disabled=!e.target.checked;
+});
 
 
 function showHome() {
@@ -9050,14 +9651,14 @@ function showHome() {
 }
 function explainModule(k) {
   const detail = {
-    A1: "El transecto T1 tiene 550 m de referencia. Camina tres tramos de 10 minutos. Registra los avistamientos dentro de la banda y las pausas reales.",
+    A1: "Inicia una sola vez. Camina 10 min al bosque, observa 10 min en P2, camina 10 min al jardín, observa 10 min en P1 y regresa en 10 min. El reloj avisa en cada cambio y ubica tus registros por etapa.",
     P1: "Observa 10 minutos en el bosque y 10 en el jardín. Registra por separado el máximo de monarcas vistas al mismo tiempo en cada punto.",
     L1: "Inspecciona el panel de hospederas. La unidad de reserva se documenta por separado. Solo registra ceros tras una búsqueda completa.",
     F1: "Revisa botones, flores abiertas y frutos en las 20 plantas centinela. La visita breve omite este módulo.",
   };
   modal.innerHTML =
     "<h2>" +
-    E(k === "P1" ? "Puntos fijos" : labels[k]) +
+    E(adultModule(k)?"Recorrido de adultas":labels[k]) +
     "</h2><p>" +
     E(detail[k]) +
     '</p><div class="actions"><button class="primary" id="startIntro">Iniciar jornada</button><button id="closeIntro">Volver</button></div>';
@@ -9077,12 +9678,15 @@ function visitTab(k) {
     toast("Guarda la apertura antes de iniciar el monitoreo.");
   }
   if (plantOmitted(s, k)) return toast("La visita breve solo incluye adultos y clima.");
-  tab = k;
+  reviewing=null;
+  tab = adultModule(k)?"A1":k;
   view = "session";
   if (k === "M0") m0Phase = "start";
 }
 function render() {
   if (!storageOK) return;
+  if(db&&S())advanceJourney(S());
+  if(!routeSelected())reviewing=null;
   if (view === "session" && S() && !opened(S())) {
     tab = "M0";
     mode = "field";
@@ -9100,6 +9704,8 @@ function render() {
   else sessionStorage.removeItem("monarcaActive");
   statusSaved();
   updateTimers();
+  if(S())updateWalkText(S());
+  keepScreen();
 }
 function weatherMark(v) {
   const shapes={clear:'<circle cx="12" cy="12" r="5" fill="#f3b656"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',partly:'<circle cx="8" cy="8" r="5" fill="#f3b656"/>',fog:'<path d="M3 7h15M6 12h15M2 17h16"/>',NA:'<path d="M8 8a4 4 0 1 1 6 3.5Q12 13 12 15m0 4v.3"/>',yes:'<path d="M12 3Q4 13 6 17a7 7 0 0 0 12 0Q20 13 12 3Z" fill="#aed9ee"/>',no:'<path d="M4 12l5 5L20 6"/>'};
@@ -9136,7 +9742,7 @@ function fieldSymbol(name,v){
   const shapes={no:"M3 21L21 3M12 2Q1 14 7 19Q12 24 17 19Q23 14 12 2Z",drizzle:"M5 6h.1M13 6h.1M20 6h.1M9 12h.1M16 12h.1M5 18h.1M13 18h.1M20 18h.1",light:"M7 4l-4 8M19 10l-4 8",moderate:"M7 4l-4 8M15 4l-4 8M21 11l-4 8",heavy:"M6 2L2 10M14 2l-4 8M22 2l-4 8M10 14l-4 8M18 14l-4 8"};
   return shapes[v]?`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path d="${shapes[v]}"/></svg>`:weatherMark(v);
 }
-function openingScreen(s) {
+function openingScreen(s,editing=false) {
   const w=s.weather||{};
   const picks=(name,title,items,value)=>`<fieldset class="op-${name}"><legend>${title}</legend><div>${items.map(([v,label,duration,detail])=>
     `<label><input type="radio" name="${name}" value="${E(v)}" ${value===v?"checked":""}><span>${fieldSymbol(name,v)}<strong>${E(label)}</strong>${duration?`<b>${duration}</b><small>${detail}</small>`:""}</span></label>`).join("")}</div></fieldset>`;
@@ -9145,8 +9751,12 @@ function openingScreen(s) {
   <div class="mast"><button type="button" data-act="home" aria-label="Volver al inicio">‹</button>${fieldArt(100,10,85,53)}<h2>Observatorio Monarca</h2><b>Práctica</b></div>
   <h3 id="fb-title">Nueva jornada <small>Jilotepec, Ver.</small></h3>
   <input type="hidden" name="site" value="${E(s.site)}"><input type="hidden" name="location" value="${E(s.location || s.config.location || empty().config.location)}">
-  <div class="meta"><label>Fecha<input type="date" name="date" value="${E(s.date)}"></label>
-  <label>Inicio<input type="time" name="start" min="08:00" max="18:00" value="${E(s.start)}"></label>
+  <div class="meta"><details class="walk-device" data-mode="${editing?"manual":"auto"}">
+   <summary>${sign("time",16)}<strong class="walk-when">${E(prettyDate(s.date))} · ${E(s.start)}</strong> <span class="walk-origin">${editing?"Inicio guardado":"Hora del dispositivo"}</span></summary>
+   <div><label>Fecha<input type="date" name="date" value="${E(s.date)}"></label>
+   <label>Inicio<input type="time" name="start" min="${sessionMin(s)}" max="${sessionLimit(s)}" value="${E(s.start)}"></label></div>
+   <button type="button" ${editing?"hidden":""}>Volver a la hora automática</button>
+   </details>
   ${roster("observer","Observador")}${roster("recorder","Registro")}</div>
   ${picks("type","Modalidad",[["BRIEF","Adultas","Visita de 1 h 30 min","Transecto y dos puntos fijos"],["FULL","Integral","Visita de 2 h 30 min","Adultas, hospederas y centinelas"]],s.type)}
   <div class="annual">Adultas · 30 min de caminata y 20 min en puntos fijos</div>
@@ -9159,7 +9769,8 @@ function openingScreen(s) {
   ${picks("start_wind","Viento · Beaufort",[["0","0 · Calma"],["1","1 · Brisa muy leve"],["2","2 · Brisa ligera"],["3","3 · Brisa suave"],[">3",">3 · Ramas en movimiento"],["NA","Sin evaluar"]],w.start_wind)}
   <label><span id="opHint"></span><textarea name="start_note" aria-label="Notas de campo" placeholder="Notas opcionales" rows="1">${E(w.start_note||"")}</textarea></label>
   <div id="opWeather" role="status"></div><div id="m0Err" role="alert" tabindex="-1"></div>
-  <button type="submit" id="opSave">Guardar apertura</button>
+  <button type="submit" id="opSave">Iniciar recorrido</button>
+  ${editing?"":'<button type="submit" id="saveOnly">Solo guardar apertura</button>'}
   ${canCancel(s)?B("Registrar visita cancelada","cancelVisit","small"):""}
   <footer>CECA Matos · Con el apoyo del Monarch Butterfly Fund</footer></form>`;
 }
@@ -9178,7 +9789,9 @@ function setupOpening(form){
     const ok=!!a.start&&!alerts.length&&!missing&&adultWeather({weather:a})&&weatherReady({weather:a},"start")&&(!appSource||a.start_note.trim())&&form.checkValidity();
     status.className=ok?"apt":alerts.length?"warn":"";
     status.textContent=ok?"✓ Condiciones aptas para el conteo de adultas":alerts.length?alerts.join(" ")+" Revisa antes de contar adultas.":missing?"Condiciones sin verificar. Documenta lo que falta.":"Completa los datos para verificar las condiciones.";
-    get("opSave").textContent=form.classList.contains("day-card")?"Actualizar apertura":ok?"Guardar e ir al transecto →":"Guardar apertura";
+    const editing=form.classList.contains("day-card"),manual=form.querySelector(".walk-device")?.dataset.mode==="manual";
+    get("opSave").textContent=editing?"Actualizar apertura":manual?"Guardar apertura":"Iniciar recorrido";
+    if(get("saveOnly"))get("saveOnly").hidden=manual;
   }
   const submit=form.onsubmit;
   form.onsubmit=e=>{submit(e);if(form.isConnected&&error.textContent)error.focus()};
@@ -9194,6 +9807,7 @@ function sessionView() {
     const form = document.getElementById("m0Form");
     bindM0();
     bindTemperature(form);
+    enterTimeMode(form);
     setupOpening(form);
     return;
   }
@@ -9204,8 +9818,7 @@ function sessionView() {
   const fn = { M0, A1, P1: () => point("P1"), P2: () => point("P2"), L1, F1, INC: incidental, QA }[tab];
   const nav = [
     ["M0", "Jornada"],
-    ["A1", "Transecto"],
-    ["P1", "Puntos"],
+    ["A1", "Recorrido"],
     ...(s.type === "BRIEF"
       ? []
       : [
@@ -9214,11 +9827,9 @@ function sessionView() {
         ]),
     ["QA", "Resultados"],
   ];
-  const current = tab === "P2" ? "P1" : tab;
-  const subset = s.type === "BRIEF" ? ["A1", "P1", "P2"] : ["A1", "P1", "P2", "L1", "F1"];
-  const complete = subset.filter((k) => s.modules[k].status).length;
+  const current = adultModule(tab) ? "A1" : tab;
   app.innerHTML =
-    `<div class="field-context"><span>${E(prettyDate(s.date))} · ${s.type==="BRIEF"?"Adultas":"Integral"} · ${complete}/${subset.length} módulos</span><span id="saveState"></span></div>` +
+    `<div class="field-context"><span>${E(prettyDate(s.date))} · ${s.type==="BRIEF"?"Adultas":"Integral"} · ${blockLabel(s)}</span><span id="saveState"></span></div>` +
     (tab!=="M0"?activeLink(s):"") +
     (["A1","P1","P2","F1","L1","QA","M0"].includes(tab) ? "" : '<div class="folio field-id">' + E(s.id) +
     "</div>") +
@@ -9236,7 +9847,7 @@ function sessionView() {
               "<button " +
               (current === k ? 'class="selected-nav" aria-current="page"' : "") +
               ' data-act="tab:' +
-              (k==="P1"?(routeState(s).inPoint||routeState(s).nextPoint||"P2"):k) +
+              k +
               '">' +
               fieldIconNav(k) +
               "<span>" +
@@ -9449,10 +10060,20 @@ app.addEventListener("click", (e) => {
     !confirm("Hay cambios sin guardar. ¿Salir de esta ficha sin conservarlos?")
   )
     return;
+  if(a==="confirmWalk")return confirmWalk();
+  if(a==="journey")return adjustJourney(k);
+  if(a==="reviewRoute"){
+    if(app.querySelector('form[data-dirty="yes"]')&&!confirm("¿Salir sin guardar esta revisión?"))return;
+    return openReview(k);
+  }
+  if(S()&&advanceJourney(S())){
+    repaintJourney(S());
+    if(["quickpoint","pointcount","add"].includes(a)&&adultModule(k))return toast("Cambió la etapa. Revisa el lugar del avistamiento.");
+  }
   if(a==="briefText")return saveBrief(S());
   if(a==="fix"){
     if(app.querySelector('form[data-dirty="yes"]')&&!confirm("¿Salir sin guardar los cambios del formulario?"))return;
-    mode="field";visitTab(k);render();
+    mode="field";if(adultModule(k))return openReview(k,true);visitTab(k);render();
     const box=app.querySelector(".close-panel");if(box){box.open=true;box.scrollIntoView({block:"start"})}
     return;
   }
@@ -9466,6 +10087,7 @@ app.addEventListener("click", (e) => {
     return;
   }
   if (a === "new") {
+    if(db.sessions.some(x=>x.date===date()&&activeJourney(x)))return toast("Finaliza el recorrido en curso antes de abrir otra jornada.");
     if (
       S() &&
       !S().end &&
@@ -9475,6 +10097,7 @@ app.addEventListener("click", (e) => {
       return;
     return newSession();
   }
+  if(a==="open" && activeJourney(S())&&selected!==k)return toast("Termina el recorrido antes de cambiar de jornada.");
   if(a==="open")resetGroups();
   if (a === "open") {
     selected = k;
@@ -9493,6 +10116,7 @@ app.addEventListener("click", (e) => {
     tab = k === "science" ? "QA" : "M0";
     m0Phase = "start";
   } else if (a === "continue") {
+    reviewing=null;
     view = "session";
     tab = nextTab(S());
     if (tab === "M0") m0Phase = opened(S()) ? "finish" : "start";
@@ -9540,7 +10164,7 @@ async function prepareOffline() {
     await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
     await navigator.serviceWorker.ready;
     const verify = async () => {
-      const key = "ceca-monarca-pages-beta-4.2-cuaderno:" + new URL("./", location.href).pathname;
+      const key = "ceca-monarca-pages-beta-4.3-recorrido:" + new URL("./", location.href).pathname;
       const found = await caches.match(new URL("./cuaderno.html", location.href).href, { cacheName: key });
       info.classList.toggle("ready", !!found);
       info.textContent = found
