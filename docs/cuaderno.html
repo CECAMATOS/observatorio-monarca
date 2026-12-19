@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#124e3e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Monarca CECA">
-<link rel="manifest" href="./manifest.webmanifest?v=43">
+<link rel="manifest" href="./manifest.webmanifest?v=44">
 <link rel="apple-touch-icon" sizes="180x180" href="./monarca-180-bosque.png">
 <link rel="icon" type="image/png" href="./monarca-192-bosque.png">
 <style>
@@ -4473,6 +4473,347 @@ body.is-home #topHome{display:none}
 }
 
 
+
+/* Campo 4.4 */
+:root{--forest:#102f28;--pine:#0e503e;--paper:#f7f8f2;--surface:#fffefa;--rule:#dbe2d7;--muted:#516b61;--amber:#ffbf66;--ink:#15362b;--edge:clamp(13px,3.95vw,24px)}
+button,summary,label{-webkit-tap-highlight-color:transparent}
+body button:active:not(:disabled){filter:brightness(.95)}
+#toast{pointer-events:none}
+#app .field-sign,#modal .field-sign{flex:none;vertical-align:middle}
+body.is-home:not(:has(.op-sheet))>header .wordmark .overline{letter-spacing:1.6px}
+body.is-home:not(:has(.op-sheet))>header .identity{padding-top:15px;gap:12px}
+body.is-home:not(:has(.op-sheet))>header .identity img.logo{width:55px;height:55px}
+body.is-home:not(:has(.op-sheet))>header .identity h1{font-size:clamp(21px,6vw,28px);line-height:1.1;letter-spacing:-.85px}
+body.is-home:not(:has(.op-sheet))>header .fund-credit{padding-left:67px;font-size:clamp(10.5px,2.92vw,12px)}
+body.is-home:not(:has(.op-sheet))>header .env{padding:6px 0}
+#app .field-day{overflow:hidden;background:var(--surface);border-radius:21px;box-shadow:0 4px 13px #214c3110,0 0 0 1px #dce3d9}
+#app .field-day .fb-cover{border-radius:0;min-height:136px;padding:19px 18px 17px;background:#103e33;justify-content:center;box-shadow:none}
+#app .field-day .fb-canopy{height:auto;top:-3%;width:min(100%,445px)}
+#app .field-day .fb-day{max-width:73%;gap:8px}
+#app .field-day .fb-day small{font:680 clamp(10px,2.76vw,12px)/1.3 var(--ui);letter-spacing:1.15px}
+#app .field-day .fb-day h2{max-width:10.7ch;font-size:clamp(27px,7.6vw,34px);line-height:.99;letter-spacing:-.7px;text-wrap:balance}
+#app .field-day .fb-day p{font:510 clamp(11.5px,3.18vw,14px)/1.35 var(--ui);color:#fff;display:flex;align-items:center;gap:5px}
+#app .field-day .fb-day p i{width:3px;height:3px;border-radius:50%;background:var(--amber)}
+#app .day-route{padding:4px 14px 2px}
+#app .fb-continue .fb-start{background:var(--pine);color:white;font:670 16px/1.22 var(--ui);min-height:51px;border-radius:14px}
+#app .fb-continue .fb-start svg{color:#ffca7d}
+#app .fb-continue .fb-edit{background:#e8efe8;border:0;color:var(--pine)}
+#app button.play-test.walk-tile{justify-content:center;align-items:center;background:none;min-height:47px;margin:0;width:100%;gap:7px;padding:2px 4px;border:0;box-shadow:none;color:#145340;font:660 14px/1.25 var(--ui)}
+#app .fb-group{margin:19px 0 0}
+#app .fb-group h3{font:700 20px/1.2 var(--heading);letter-spacing:-.3px}
+#app .fb-grid .fb-card{border-radius:16px;box-shadow:none}
+#app .fb-grid .fb-card .fb-module{padding-top:10px}
+#app .fb-grid .fb-card .fb-module strong{font:670 clamp(15px,4.25vw,19px)/1.25 var(--ui);letter-spacing:-.5px}
+#app .fb-tools{margin:13px 0 0;gap:0;border-block:1px solid var(--rule)}
+#app .fb-tools button{background:transparent;border:0;border-radius:0;gap:6px;font-weight:620}
+#app #history.admin-panel{border:none;background:transparent;margin:0;padding:0 5px}
+#app #history.admin-panel>summary{padding:14px 2px}
+#app .practice-note{text-wrap:balance;margin:0 auto 12px;font-size:12px;line-height:1.4}
+#app .support{border-radius:15px}
+#app .path-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0;list-style:none;margin:0}
+#app .path-steps.compact{margin:10px -8px 15px}
+#app .path-steps li{display:flex;flex-direction:column;align-items:center;position:relative;isolation:isolate;color:#495e55;margin:0;gap:2px;min-width:0;padding:0;line-height:1}
+#app .path-steps li:not(:last-child)::after{content:"";position:absolute;z-index:-1;top:16px;height:2px;background:#dbe5db;left:50%;right:-50%}
+#app .path-steps li.done::after{background:#4a8170}
+#app .path-steps li span{width:34px;height:34px;border-radius:50%;background:#eaf0e9;display:grid;place-items:center;margin-bottom:4px;color:#3e6354}
+#app .path-steps li.stop span{background:#fff0d4;color:#915007}
+#app .path-steps li.done span{color:white;background:#287260}
+#app .path-steps li.now span{background:#ffbf66;color:#31270f;box-shadow:0 0 0 3px #ffecd0}
+#app .path-steps li.now strong{color:#8a420d}
+#app .path-steps li strong,#app .path-steps li small{padding:0;word-break:normal;overflow-wrap:normal;font:650 clamp(11.2px,3.15vw,14px)/1.22 var(--ui);letter-spacing:-.2px;text-align:center}
+#app .path-steps li small{font-weight:500;font-size:clamp(10.5px,2.9vw,12px);color:#597066}
+#app .path-steps.compact li:not(.stop,.now,.done) small{visibility:hidden;display:none}
+#app .path-steps.compact li small{display:none}
+@media (max-width:355px){
+ #app .field-day .fb-cover{padding:15px 13px;min-height:122px}
+ #app .field-day .fb-day{max-width:79%}
+ #app .field-day .fb-day h2{font-size:25px}
+ #app .field-day .fb-day small{letter-spacing:.7px}
+ #app .field-day .fb-day p{font-size:11px}
+ #app .day-route{padding-inline:10px}
+ #app .path-steps li strong{font-size:10.5px}
+ #app .fb-grid .fb-card .fb-module strong{font-size:14px}
+}
+
+
+/* Un instrumento de campo con una sola actividad destacada */
+html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .wordmark p,html body.guide-now:not(.is-home)>header .env,body.guide-now #app>.field-context{display:none}
+html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .identity{gap:9px;padding:7px 0}
+html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .identity img.logo{height:37px;width:37px}
+html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .identity h1{font:700 clamp(17px,4.65vw,21px)/1.1 var(--heading);letter-spacing:-.45px}
+html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .identity h1::after{content:"Práctica · Beta 4.4";display:block;font:570 11px/1.35 var(--ui);letter-spacing:.1px;color:#8e4a12;margin-top:2px}
+html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .identity #topHome{min-height:40px;background:transparent;border:0;padding:5px;color:var(--pine)}
+html body.guide-now[data-view="rehearsal"]>header #topHome{display:none!important}
+html body.guide-now #app.shell:not(:has(.op-sheet)){padding-top:0}
+html body.guide-now[data-view="rehearsal"] #app.shell{padding-bottom:24px}
+#app .walk-shell.on-path{gap:13px;padding:0;display:grid;grid-template-columns:minmax(0,1fr)}
+#app .watch-top,#app .watch-place,#app .watch-time,#app .watch-next,#app .road-base,#app .watch-add #shotReceipt,#app .path-history summary,#app .field-feed .fake-row,#app .feed-edit{display:flex;align-items:center;gap:8px}
+#app .watch-top{justify-content:space-between;min-height:47px;color:#305b4c;font:660 14px/1.1 var(--ui)}
+#app .watch-top button{min-height:43px;margin:0;display:flex;width:auto;gap:6px;justify-content:center;align-items:center;border:none;padding:0 4px 0 9px;color:var(--pine);background:none;font:620 13px/1.15 var(--ui)}
+#app .watch-top .trial-pill{background:#ffe6bd;color:#6d3a0c;border-radius:20px;padding:6px 11px;font:680 12px/1.24 var(--ui)}
+#app .path-watch{--txt:#fffef5;--light:#daede1;--signal:#ffcf88;--line:#d5ffe333;--tint:#ffffff13;--stroke:#c4efdf80;--shape:#f3ddac13;
+ background:linear-gradient(115deg,#103c32,#145545);border:0;box-shadow:0 4px 9px #133a3010;padding:17px clamp(15px,4.55vw,22px) 15px;border-radius:21px;color:var(--txt)}
+#app .path-watch::before{content:"";position:absolute;inset:-50px -90px -100px 18%;z-index:-1;pointer-events:none;background:repeating-radial-gradient(ellipse at 94% 12%,transparent 0 17px,var(--shape) 18px 18.65px,transparent 19.6px 28px);transform:rotate(-14deg) skewX(17deg);mask-image:linear-gradient(94deg,transparent 25%,#000)}
+#app .path-watch.at-point{--txt:#382b17;--light:#61421b;--signal:#7a3c0e;--tint:#fff7df85;--line:#97631334;--stroke:#8c571e77;--shape:#94420a1d;background:linear-gradient(117deg,#ffdda0,#ffbf62);border:0}
+#app .path-watch.is-held{--txt:#fff;--light:#e9f6f1;--signal:#ffdb97;--tint:#ffffff11;--line:#ffffff36;--stroke:#e5ede699;background:#43564e}
+#app .watch-place{font:680 12.5px/1.24 var(--ui);letter-spacing:1px;text-transform:uppercase;color:var(--signal);gap:6px}
+#app .watch-place>span{margin-left:auto;font:570 12px/1.2 var(--ui);letter-spacing:0;text-transform:none;color:var(--light)}
+#app .path-watch h2{margin:11px 0 10px;font:700 clamp(25px,7.3vw,36px)/1.1 var(--heading);color:var(--txt);letter-spacing:-.65px;text-wrap:balance}
+#app .watch-time{min-height:98px;justify-content:space-between;gap:4px}
+#app .watch-time strong{display:block;font:660 clamp(50px,14.4vw,70px)/1.07 var(--ui);font-variant-numeric:tabular-nums;letter-spacing:-2.7px;color:var(--txt);font-feature-settings:"tnum" 1}
+#app .watch-time small{display:block;font:530 12.5px/1.3 var(--ui);color:var(--light);margin-top:4px}
+#app .watch-actions{display:grid;gap:6px;flex:none}
+#app .watch-actions button{display:flex;align-items:center;justify-content:center;margin:0;gap:6px;font:640 clamp(12.5px,3.5vw,15px)/1.18 var(--ui);min-height:45px;color:var(--txt);background:var(--tint);border:1px solid var(--stroke);border-radius:13px;min-width:109px;padding:5px 11px}
+#app .watch-actions button.arrive{background:var(--amber);color:var(--forest)}
+#app .path-watch .walk-track{height:5px;margin:13px 0 14px;background:var(--line)}
+#app .path-watch .walk-track span{background:var(--signal)}
+#app .watch-next{color:var(--txt);min-height:23px;justify-content:flex-start;font:560 13.5px/1.32 var(--ui);gap:6px}
+#app .watch-next>b{font-weight:650}
+#app .watch-next span{font:520 12px/1.25 var(--ui);color:var(--light)}
+#app .watch-next svg{color:var(--signal)}
+#app .watch-next time{font-variant-numeric:tabular-nums;font-weight:660;margin-left:auto;color:var(--txt)}
+#app .path-watch.imminent strong,#app .path-watch.imminent .watch-next span{color:var(--signal)}
+#app .watch-road{margin:18px 0 14px}
+#app .road-base{justify-content:center;margin:13px 3px 0;font:520 13px/1.35 var(--ui);font-variant-numeric:tabular-nums;color:#496659;gap:5px}
+#app .road-base small{font:550 12px/1.35 var(--ui);color:#496659;margin-left:auto}
+#app .road-base b{font-weight:700;color:var(--forest)}
+#app .watch-add .t1-add{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;border-radius:15px;border:0!important;background:var(--amber)!important;color:#142d23!important;min-height:57px;font:710 clamp(16px,4.6vw,20px)/1.22 var(--ui);box-shadow:0 2px 0 #e3993a;margin:0;width:100%;letter-spacing:-.28px}
+#app .watch-add p,#app .hold-help,#app .trial-info{margin:11px 0 0;color:#425d50;font:500 13px/1.38 var(--ui);text-align:center;text-wrap:balance}
+#app .watch-main:has(.at-point) .watch-add .t1-add{color:white!important;background:var(--pine)!important;box-shadow:0 2px 0 var(--forest)}
+#app .hold-help{background:#efece1;padding:12px;border-radius:12px}
+#app .watch-add #shotReceipt{margin:12px 0 0;color:#215c40;font:600 13px/1.45 var(--ui);justify-content:center}
+#app #shotReceipt[hidden],#app #shotReceipt:not([hidden])+p{display:none!important}
+#app .live-counts{background:var(--surface);border-radius:16px;border:1px solid var(--rule);padding:0 13px}
+#app .live-counts .walk-totals{border:0;border-radius:0;background:none;box-shadow:none;min-height:0;padding:13px 0 11px}
+#app .live-counts .walk-totals b{font:680 23px/1.12 var(--ui)}
+#app .live-counts .walk-totals span{font:510 clamp(11px,2.95vw,13px)/1.2 var(--ui);color:#476554}
+#app .live-counts .path-history,#app .field-feed>details,#app .path-history{margin:0;border:0;border-top:1px solid var(--rule);background:transparent;padding:0;border-radius:0}
+#app .path-history summary::-webkit-details-marker{display:none}
+#app .path-history>summary{padding:12px 1px;min-height:49px;list-style:none;cursor:pointer;justify-content:flex-start;font:630 14px/1.25 var(--ui);color:var(--ink)}
+#app .path-history>summary b{margin-left:auto;min-width:26px;border-radius:8px;text-align:center;padding:3px;background:#e5eee6}
+#app .path-history>summary::after{content:"";width:7px;height:7px;border:solid var(--pine);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 6px 3px}
+#app .path-history[open]>summary::after{transform:rotate(225deg);margin-bottom:-2px}
+#app .path-history p,#app .field-feed small{font:500 12px/1.36 var(--ui);color:var(--moss)}
+#app .field-feed summary,#app .field-feed .fake-row{cursor:pointer;list-style:none;background:none;font:550 14px/1.26 var(--ui);min-height:52px;padding:9px 0;justify-content:flex-start}
+#app .field-feed time{font:650 13px/1.2 var(--ui);color:#586a5d;min-width:44px}
+#app .field-feed span{flex:auto}
+#app .field-feed b{display:block}
+#app .feed-edit{justify-content:flex-end;font:500 12px/1.32 var(--ui);padding-bottom:9px}
+#app .feed-edit button{min-height:44px;width:auto;margin:0;padding:5px 9px;border:1px solid #d9e2d8;background:#f4f7ee;color:#144633}
+#app .feed-edit button.danger{background:#ffefe6;color:#923107;border-color:#f6cdaf}
+#app .field-feed details[open] svg{transform:rotate(90deg)}
+#app .tools-field>summary,#app .tools-field .pt-quick>summary{padding-block:10px}
+#app .walk-shell .tools-field{border:0;background:transparent;padding:0 4px;margin:0}
+#app .walk-shell .tools-field .pt-quick{border:1px solid var(--rule)}
+#app .walk-shell .tools-field p{font:500 13px/1.49 var(--ui)}
+#app .walk-shell .start-clock p{color:#eaf3ef;margin:5px 0 10px;font:520 14px/1.5 var(--ui)}
+#app .start-clock button.primary,#app .trial-finish button.primary{margin:8px 0 0;min-height:50px;background:var(--amber)!important;color:var(--forest)!important;border:0}
+#app .trial-finish{padding:15px 0;color:var(--forest);display:grid;gap:17px}
+#app .trial-finish p{font:540 15px/1.5 var(--ui);margin:0}
+@media(max-width:360px){
+ #app .path-watch{padding:15px 12px}
+ #app .watch-place{font-size:11px}
+ #app .watch-time strong{font-size:46px;letter-spacing:-2px}
+ #app .watch-time small{font-size:11px}
+ #app .watch-actions button{padding:5px 7px;min-width:97px;font-size:12px;gap:3px}
+ #app .watch-next{font-size:12px;gap:4px}
+ #app .watch-next>span{display:none}
+ #app .path-watch h2{font-size:24px}
+ #app .road-base,#app .road-base small{font-size:11.5px}
+ #app .path-steps li small{font-size:10px}
+}
+@media(max-height:765px) and (max-width:500px){
+ #app .watch-top{min-height:40px}
+ #app .path-watch{padding-block:12px}
+ #app .path-watch h2{margin:6px 0}
+ #app .watch-road{margin:12px 0}
+ #app .road-base{margin-top:8px}
+ #app .path-watch .walk-track{margin:10px 0}
+ #app .watch-add .t1-add{min-height:50px}
+}
+@media(min-width:730px){
+ #app .field-day{display:grid;grid-template-columns:.94fr 1.06fr}
+ #app .field-day .fb-cover{min-height:202px;align-items:flex-start;padding:22px}
+ #app .field-day .fb-day{max-width:90%}
+ #app .field-day .day-route{padding:8px 15px 0}
+ #app .field-day .fb-canopy{height:100%;top:0;width:100%}
+ #app .field-day .fb-day h2{font-size:30px}
+ #app .watch-main{display:grid;grid-template-columns:1.05fr 1fr;gap:0 18px;align-items:center}
+ #app .watch-main .watch-top{grid-column:1/-1}
+ #app .watch-main .path-watch{grid-row:2/4;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+ #app .watch-time strong{font-size:53px}
+ #app .watch-actions button{padding-inline:8px;font-size:13px}
+ #app .watch-main .path-watch h2{font-size:26px}
+ #app .watch-main .path-watch{padding:17px}
+ #app .watch-next>span{display:none}
+ #app .path-steps li strong{font-size:13px}
+}
+
+
+/* Ficha de avistamiento común */
+html body #modal:has(.adult-entry){--field-pad:clamp(11px,3.65vw,20px);background:var(--surface)!important;padding:13px var(--field-pad) max(9px,env(safe-area-inset-bottom));width:min(100vw,640px);max-height:100dvh;border:0;border-radius:19px;overscroll-behavior:contain;box-shadow:0 14px 60px #132d2738}
+#modal:has(.adult-entry)>h2{display:flex;align-items:center;gap:6px;justify-content:space-between;color:var(--forest);font:700 clamp(21px,6.25vw,27px)/1.12 var(--heading);margin:0}
+#modal:has(.adult-entry)>h2 .capturedtime{display:inline-flex;align-items:center;gap:4px;background:var(--pale);border-radius:18px;padding:5px 9px;margin:0;color:var(--pine);font:630 14px/1.2 var(--ui)}
+#modal:has(.adult-entry)>h2 time{float:none;margin:0;font:inherit;letter-spacing:0;font-variant-numeric:tabular-nums}
+#modal:has(.adult-entry) #rowForm .adult-context{margin:2px 0 11px;min-height:0;padding:0;background:none}
+#modal:has(.adult-entry) #rowForm .adult-context strong{color:#536d60;font:560 13px/1.25 var(--ui)}
+#modal:has(.adult-entry) #rowForm .adult-context small{font-size:12px}
+#modal:has(.adult-entry) .adult-entry fieldset{margin:11px 0 0}
+#modal:has(.adult-entry) .adult-entry legend,#modal:has(.adult-entry) .adult-count-title label{font:670 clamp(14px,3.9vw,16px)/1.38 var(--ui);color:var(--ink);margin:0 0 5px;letter-spacing:-.2px;width:100%}
+#modal:has(.adult-entry) .adult-entry fieldset>div{gap:5px}
+#modal:has(.adult-entry) .adult-entry fieldset :is(i,span){width:100%}
+#modal:has(.adult-entry) .adult-entry fieldset span{background:#edf2ea;color:var(--ink);border-color:#d8e1d6;border-radius:12px}
+#modal:has(.adult-entry) .adult-entry fieldset input:checked+span{background:#0b523f;color:#fff;border-color:var(--pine);box-shadow:0 0 0 1px var(--pine)}
+#modal:has(.adult-entry) .adult-entry fieldset strong{font:640 clamp(12.5px,3.6vw,15px)/1.16 var(--ui);padding:5px 0}
+#modal:has(.adult-entry) .adult-entry fieldset.tr-segment strong,#modal:has(.adult-entry) .adult-entry fieldset.tr-behavior strong{font:650 clamp(11.5px,3.15vw,14px)/1.16 var(--ui);padding:5px 0;letter-spacing:-.2px}
+#modal:has(.adult-entry) .adult-entry .tr-segment i{height:clamp(38px,11.6vw,62px)!important}
+#modal:has(.adult-entry) .adult-entry .tr-behavior i,#modal:has(.adult-entry) .adult-entry .adult-other-art{height:clamp(43px,12.6vw,70px)!important;aspect-ratio:auto;background-repeat:no-repeat}
+#modal:has(.adult-entry) .adult-entry .tr-behavior .adult-other-art{background:#f1eee1;color:#685732;font-size:27px;width:100%;display:grid;place-items:center}
+#modal:has(.adult-entry) .adult-entry #firstStatus{float:right;margin:3px 0 0 4px;font:510 12px/1.28 var(--ui);letter-spacing:0;color:#50665b;max-width:58%;text-align:right}
+#modal:has(.adult-entry) .adult-count-title{margin:10px 0 5px;gap:5px}
+#modal:has(.adult-entry) .adult-count-title label{margin:0;flex:auto;width:auto}
+#modal:has(.adult-entry) .adult-count-title #adultTotal{font:690 17px/1.24 var(--ui);color:#744110;background:#ffebc5;border-radius:14px;padding:2px 9px}
+#modal:has(.adult-entry) .adult-count-title #adultTotal::before{content:"Total  ";white-space:pre;font:600 12px/1.25 var(--ui);vertical-align:2px}
+#modal:has(.adult-entry) .adult-sex-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#modal:has(.adult-entry) .adult-sex-row{display:grid;grid-template-columns:minmax(0,1fr) 25% minmax(0,1fr);gap:0;padding:0;align-items:center;border-radius:13px;background:#eff3ed;box-shadow:inset 0 0 0 1px #dae3d9;overflow:hidden}
+#modal:has(.adult-entry) .adult-sex-row.counted{background:#e3f0e3;box-shadow:inset 0 0 0 1.5px #24724c}
+#modal:has(.adult-entry) .adult-sex-row label{grid-column:1/-1;min-height:27px;display:grid;place-items:center;text-align:center;padding:4px 1px 0;font:650 clamp(11.5px,3.25vw,14px)/1.24 var(--ui);letter-spacing:-.21px}
+#modal:has(.adult-entry) .adult-sex-row button{min-height:46px;min-width:0;width:100%;margin:0;border-radius:0;background:none!important;border:none!important;color:#124e3e!important;font:600 23px/1 var(--ui);padding:0;display:grid;place-items:center}
+#modal:has(.adult-entry) .adult-sex-row button:disabled{opacity:.42}
+#modal:has(.adult-entry) .adult-sex-row button[data-delta="1"]{background:radial-gradient(circle closest-side,#12503f 81%,transparent 84%) center center / 36px 36px no-repeat!important;color:white!important}
+#modal:has(.adult-entry) .adult-sex-row input{font:670 21px/1 var(--ui);min-height:42px;margin:0;color:var(--forest);min-width:0;border:0;padding:0;pointer-events:none}
+#modal:has(.adult-entry) .adult-entry p.adult-hint{font:520 12px/1.27 var(--ui);color:#516658;margin:6px 1px 0}
+#modal:has(.adult-entry) .adult-entry p.adult-hint:empty{display:none}
+#modal:has(.adult-entry) .adult-entry #resourceWrap:not([hidden]){display:flex;align-items:flex-end;gap:6px;margin:10px 0}
+#modal:has(.adult-entry) .adult-entry #resourceWrap .field{margin:0;min-width:0;flex:1}
+#modal:has(.adult-entry) .adult-entry #resourceWrap label{font-size:13px}
+#modal:has(.adult-entry) .adult-entry #resourceWrap input{font:500 16px/1.25 var(--ui);min-height:44px;height:44px;background:white;border:1px solid #b7cabe;border-radius:10px}
+#modal:has(.adult-entry) .adult-entry .plant-unknown{font:620 13px/1.22 var(--ui);background:#ebf1e8;color:var(--pine);width:auto;border:1px solid var(--rule);min-height:44px;margin:0}
+#modal:has(.adult-entry) .adult-entry .plant-unknown.marked{color:white;background:var(--pine)}
+#modal:has(.adult-entry) .field-extras{display:flex;flex-wrap:wrap;gap:0 10px;margin:10px 0 0;border-top:1px solid var(--rule)}
+#modal:has(.adult-entry) .field-extras details{padding:0;flex:1;background:none;border:0;margin:0;min-width:0}
+#modal:has(.adult-entry) .field-extras details[open]{flex:1 0 100%}
+#modal:has(.adult-entry) .field-extras summary{display:flex;align-items:center;justify-content:center;gap:6px;list-style:none;min-height:44px;font:620 14px/1.3 var(--ui);color:var(--pine);padding:4px 0}
+#modal:has(.adult-entry) .field-extras summary::-webkit-details-marker{display:none}
+#modal:has(.adult-entry) #rowForm>.actions.sticky{grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important;align-items:center;padding:8px var(--field-pad) max(9px,env(safe-area-inset-bottom));margin:0 calc(-1 * var(--field-pad)) calc(-1 * max(9px,env(safe-area-inset-bottom)));box-shadow:0 -2px 11px #102f2809;border-top:1px solid var(--rule);background:var(--surface)!important;gap:5px 7px}
+#modal:has(.adult-entry) #rowForm>.actions.sticky button.primary{grid-column:2;padding:9px 7px;font-size:clamp(14px,3.65vw,16px);min-height:48px;border:0}
+#modal:has(.adult-entry) #rowForm>.actions.sticky button.primary:disabled{color:#466050!important;background:#dfeae0!important;opacity:1}
+#modal:has(.adult-entry) #rowForm>.actions.sticky #closeRow{grid-row:2;grid-column:1;font-size:14px!important;min-height:48px}
+#modal:has(.adult-entry) #rowForm>.actions.sticky .sight-ready{grid-column:1/-1;grid-row:1;color:#7b4309;font:600 12px/1.2 var(--ui);text-align:center}
+#modal:has(.adult-entry) #rowForm>.actions.sticky .sight-ready:empty{display:none}
+#modal:has(.adult-entry) #rowForm>.actions.sticky button.primary{grid-row:2}
+@media(max-width:365px){
+ #modal:has(.adult-entry) .adult-entry .tr-behavior strong{white-space:normal}
+ #modal:has(.adult-entry) .adult-entry fieldset.tr-segment strong{font-size:10.3px}
+ #modal:has(.adult-entry) .adult-entry #firstStatus{font-size:11px}
+ #modal:has(.adult-entry) .adult-sex-row label{font-size:11.4px}
+}
+@media(max-height:780px) and (max-width:600px){
+ html body #modal:has(.adult-entry){padding-top:9px}
+ #modal:has(.adult-entry) .adult-entry fieldset{margin-top:7px}
+ #modal:has(.adult-entry) .adult-entry .tr-segment i{height:34px!important}
+ #modal:has(.adult-entry) .adult-entry .tr-behavior i,#modal:has(.adult-entry) .adult-entry .adult-other-art{height:37px!important}
+ #modal:has(.adult-entry) .adult-count-title{margin-top:6px}
+ #modal:has(.adult-entry) .field-extras{margin-top:5px}
+}
+
+
+/* Preparación · todos los datos del clima permanecen en la misma ficha. */
+html body #app .op-sheet#m0Form{background:var(--surface);padding:7px var(--edge) calc(28px + env(safe-area-inset-bottom));min-height:100svh;color:var(--forest)}
+html body #app .op-sheet#m0Form.day-card{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+#app .op-sheet .mast{margin:0 0 8px;padding:0 0 4px;border-bottom:1px solid var(--rule);min-height:43px}
+#app .op-sheet .mast button{width:34px;min-height:40px}
+#app .op-sheet .mast b{margin-left:auto;font:620 11.5px/1.2 var(--ui);padding:5px 9px;border-radius:14px}
+#app .op-sheet #fb-title{font:700 clamp(21px,5.8vw,27px)/1.17 var(--heading)!important;letter-spacing:-.45px;margin:10px 1px 8px}
+#app .op-sheet .meta{display:flex;flex-wrap:wrap;gap:6px}
+#app .op-sheet .meta details{background:#edf2eb;border-radius:11px;padding:0 10px;margin:0;border:0;min-width:0}
+#app .op-sheet .meta .walk-device{flex:1.55}
+#app .op-sheet .meta .day-team{flex:1}
+#app .op-sheet .meta .day-team[open],#app .op-sheet .meta .walk-device[open]{flex:0 0 100%}
+#app .op-sheet .meta summary{list-style:none;display:flex;align-items:center;justify-content:flex-start;gap:5px;font:630 13px/1.23 var(--ui);min-height:44px;cursor:pointer;padding:0}
+#app .op-sheet .meta summary::-webkit-details-marker{display:none}
+#app .op-sheet .meta details:not([open]) summary span{display:none}
+#app .op-sheet .meta .walk-device[data-mode=manual]:not([open]){background:#fff0dc}
+#app .op-sheet .meta summary strong{font:650 clamp(12px,3.3vw,14px)/1.2 var(--ui);white-space:nowrap}
+#app .op-sheet .meta summary:after{content:"";display:block;width:6px;height:6px;margin:-3px 3px 0 auto;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+#app .op-sheet .meta details[open] summary:after{transform:rotate(225deg)}
+#app .op-sheet .meta details[open] summary span{margin-left:8px;font-size:12px;font-weight:500}
+#app .op-sheet .meta .day-team>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:9px}
+#app .op-sheet .meta .day-team>div label{font-size:13px;display:flex;flex-direction:column;align-items:flex-start}
+#app .op-sheet .meta .day-team select,#app .op-sheet .meta .walk-device input{font-size:16px!important;min-height:44px}
+#app .op-sheet .op-type{margin-top:10px}
+#app .op-sheet .op-type div{gap:7px}
+#app .op-sheet .op-type label span{border-radius:14px;background:#fff;border:1px solid #d4dfd3;display:grid;grid-template-columns:25px 1fr;gap:2px 5px;text-align:left;align-items:center;padding:11px 8px 10px;color:var(--forest)}
+#app .op-sheet .op-type .field-sign{grid-row:1/3;align-self:center;justify-self:center}
+#app .op-sheet .op-type span small{display:none}
+#app .op-sheet .op-type span strong{font:660 clamp(14px,3.7vw,17px)/1.2 var(--ui);letter-spacing:-.32px}
+#app .op-sheet .op-type span b{font:570 12px/1.25 var(--ui);color:#4d6b61}
+#app .op-sheet .op-type input:checked+span b{color:#ffe9c3}
+#app .op-sheet .op-type input+span:after,#app .op-sheet fieldset.op-type input:not(:checked)+span:after{display:none}
+#app .op-sheet .annual{font:530 12.5px/1.4 var(--ui);text-align:left;padding:7px 2px 10px;border-bottom:1px solid var(--rule);color:#4a6859}
+#app .op-sheet h3:not(#fb-title){margin:10px 0 6px;font:700 20px/1.15 var(--heading);letter-spacing:-.35px}
+#app .op-sheet :is(.climate,.op-start_rain div,.op-start_wind div){gap:6px}
+#app .op-sheet .climate{grid-template-columns:.91fr 1.15fr 1fr}
+#app .op-sheet .climate label{font:630 12.5px/1.3 var(--ui);gap:4px}
+#app .op-sheet .climate :is(select,input){font-size:16px;border-radius:10px;padding:3px 6px!important;min-height:44px}
+#app .op-sheet fieldset:not(.op-type){margin-top:10px}
+#app .op-sheet fieldset:not(.op-type) legend{font:650 14px/1.3 var(--ui);margin-bottom:5px;letter-spacing:-.2px}
+#app .op-sheet fieldset.picked legend:after{content:"✓";font:720 12px var(--ui);padding-left:6px;color:#107747}
+#app .op-sheet fieldset:not(.op-type) span{background:#eff2eb;border:1px solid #e3e9df;min-height:44px;border-radius:11px;gap:4px}
+#app .op-sheet fieldset:not(.op-type) input:checked+span{background:var(--pine)!important;border-color:var(--pine)}
+#app .op-sheet fieldset:not(.op-type) input:checked+span:after{display:none}
+#app .op-sheet fieldset:not(.op-type) span strong{font:620 clamp(11.8px,3.27vw,14px)/1.18 var(--ui);letter-spacing:-.17px}
+#app .op-sheet .op-start_sky span{min-height:51px}
+#app .op-sheet fieldset.op-start_sky span strong{font-size:clamp(11px,2.95vw,13.5px)}
+#app .op-sheet fieldset.op-start_wind i{width:23px}
+#app .op-sheet #opSave{border-radius:14px!important;font:665 16px/1.25 var(--ui);min-height:51px;}
+#app .op-sheet #opWeather{padding:8px 5px;background:#f4f5ef;font-size:12.5px;margin:5px 0 7px;text-wrap:balance}
+#app .op-sheet #opWeather.warn{background:#fff1dc}
+#app .op-sheet #opWeather.apt{background:#e5f3e7}
+#app .op-sheet #saveOnly{font-size:14px;min-height:44px}
+#app .op-sheet textarea{border-radius:10px}
+#app .op-sheet button[data-act=cancelVisit]{font-size:13px;color:#775432!important;border-top:1px solid var(--rule);border-radius:0}
+#app .op-sheet .day-extra{margin:6px 0}
+#app .op-sheet .day-extra summary{font:610 14px/1.3 var(--ui);min-height:40px;padding:10px 0}
+#app .op-sheet .day-effort{gap:5px}
+#app .op-sheet .day-effort label{font-size:12px}
+#app .path-steps.compact li small{display:block}
+#app .path-steps.compact li:not(.stop,.now,.done) small{visibility:visible;display:block}
+#app .transect-dashboard .watch-add button.t1-add.primary{min-height:55px;font-size:clamp(16px,4.5vw,19px);border-radius:15px;border:0!important;box-shadow:0 2px 0 #e09943}
+#app .transect-dashboard .watch-main:has(.at-point) .watch-add button.t1-add.primary{box-shadow:0 2px 0 var(--forest)}
+@media(max-width:359px){
+ #app .op-sheet .meta .walk-device{flex:1.8}
+ #app .op-sheet .meta summary{font-size:12px;gap:4px}
+ #app .op-sheet .meta summary strong{font-size:11.5px}
+ #app .op-sheet .op-type span strong{font-size:13.5px}
+ #app .op-sheet fieldset:not(.op-type) span strong{font-size:11px}
+ #app .op-sheet .climate label{font-size:11.5px}
+ #app .op-sheet .op-type label span{grid-template-columns:19px 1fr;padding:10px 6px}
+ #app .op-sheet fieldset.op-start_sky span strong{font-size:10.2px}
+ #app .op-sheet .op-type .field-sign{width:18px}
+ #app .op-sheet fieldset.op-start_wind i{width:17px}
+}
+
+
+#app .path-sublinks{display:flex;gap:6px}
+#app .path-sublinks button.play-test{flex:1;min-width:0}
+#app .path-sublinks:has(button+button) button.play-test{font-size:13px}
+#app .panel-field .plantgrid.same-species button[data-unit-state=pending][data-draft=no] span{display:none}
+#app .panel-field .plantgrid.same-species button{min-height:45px}
+#modal:has(.adult-entry) .adult-entry .tr-behavior label:nth-child(5) i{background-position-y:65.15%!important}
+@media(min-width:365px){
+ #modal:has(.adult-entry) .adult-entry fieldset.tr-behavior>div{grid-template-columns:1fr 1fr 1fr 1.19fr 1fr}
+ #modal:has(.adult-entry) .adult-entry .tr-behavior label{min-width:0}
+ #modal:has(.adult-entry) .adult-entry .tr-behavior label:last-child{grid-column:1/-1}
+ #modal:has(.adult-entry) .adult-entry .tr-behavior label:last-child span{min-height:42px;justify-content:center;flex-direction:row;align-items:center}
+ #modal:has(.adult-entry) .adult-entry .tr-behavior label:last-child .adult-other-art{display:none}
+ #modal:has(.adult-entry) .adult-entry .tr-behavior label:last-child strong{font-size:13.5px}
+ #modal:has(.adult-entry) .adult-entry .tr-behavior i{height:clamp(52px,14vw,76px)!important}
+ #modal:has(.adult-entry) .adult-entry .tr-behavior label:nth-child(4) strong{font-size:clamp(11.3px,3.1vw,13.8px);letter-spacing:-.38px}
+}
+
+#app .day-route .fb-continue{width:100%}
+
 </style></head>
 <body>
 <header>
@@ -4485,7 +4826,7 @@ body.is-home #topHome{display:none}
 </div>
 <button type="button" id="topHome" aria-label="Inicio" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg> Inicio</button>
 </div>
-<div class="fund-credit">Con el apoyo del Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 4.3</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
+<div class="fund-credit">Con el apoyo del Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 4.4</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
 </header>
 <section role="alert" id="storageAlert" hidden><span></span><div class="actions"><button id="recover">Rescatar copia ZIP</button><button id="refresh">Recargar</button></div><p id="emergencyStatus"></p></section>
 <main class="shell" id="app"><div class="card"><h2>Abriendo cuaderno…</h2><p>Verificando los datos de este equipo.</p><noscript>Activa JavaScript para registrar datos.</noscript></div></main>
@@ -4542,7 +4883,7 @@ const empty = () => ({
 });
 // One atomic transaction for the selected session, new audit entries and new photo originals.
 // A revision check inside the write transaction protects against other tabs, even without BroadcastChannel.
-const APP_VERSION = "4.3",
+const APP_VERSION = "4.4",
   DICT_VERSION = "1.0",
   DB_NAME = "CECA_Monarca_Cuaderno";
 let db,
@@ -4698,6 +5039,10 @@ function statusSaved() {
 const pendingMedia = new Map();
 function save(photos = []) {
   if (!storageOK || restoring) return Promise.resolve(false);
+  if(openDraft&&openDraft.data.id===selected){
+    db.sessions.push(openDraft.data);
+    openDraft=null;
+  }
   for (const photo of photos) pendingMedia.set(photo.id, photo);
   const s = S(),
     rows = s ? [clone(s)] : [],
@@ -4844,7 +5189,9 @@ const labels = {
 const app = document.getElementById("app"),
   modal = document.getElementById("modal");
 
+let openDraft=null;
 function S() {
+  if(openDraft&&openDraft.data.id===selected)return openDraft.data;
   return db.sessions.find((x) => x.id === selected);
 }
 function opt(items, val) {
@@ -5293,7 +5640,7 @@ function mod() {
   };
 }
 function resetGroups(){ reviewing=null;for(const k of ["L1","F1"])groupFilters[k]={query:"",state:"all"} }
-function newSession() {
+function newSession(destination="A1") {
   resetGroups();
   let c = clone(db.config);
   if (!c.hosts.length) {
@@ -5346,13 +5693,12 @@ function newSession() {
     review: { state: "draft", enteredBy: "", enteredAt: "", reviewer: "", reviewDate: "", notes: "" },
     created: now(),
   };
-  db.sessions.push(s);
+  openDraft={data:s,destination,previous:selected};
   selected = id;
   view = "session";
   tab = "M0";
   m0Phase = "start";
   mode = "field";
-  save();
   render();
   window.scrollTo(0, 0);
 }
@@ -5831,15 +6177,18 @@ function bindM0() {
       errs = [];
     if (s.series !== "practice") return;
     const pressed=Date.now(),liveDevice=e.target.querySelector(".walk-device")?.dataset.mode==="auto";
-    const launch=liveDevice&&e.submitter?.id==="opSave"&&m0Phase==="start"&&!opened(s);
+    const destination=(!opened(s)&&openDraft&&["L1","F1"].includes(openDraft.destination)&&a.type==="FULL")?openDraft.destination:null;
+    const launch=!destination&&liveDevice&&e.submitter?.id==="opSave"&&m0Phase==="start"&&!opened(s);
     if(liveDevice){a.date=localDay(pressed);a.start=hhmm(pressed)}
     a.series = s.series;
     a.photoPrefix = s.photoPrefix || s.id;
     a.effective = effectiveValue(a.start, a.end, a.sessionPauses);
     if(m0Phase==="finish"&&planned(s).some(k=>s.modules[k].timer?.started&&!s.modules[k].timer?.stopped))errs.push("Finaliza el recorrido antes de guardar el cierre.");
     if (m0Phase === "finish" && !a.end) errs.push("Selecciona la hora real de cierre.");
-    if (!weatherReady({ weather: a }, "start"))
-      errs.push("Completa cada condición inicial o selecciona no evaluado y explica.");
+    if(!weatherReady({weather:a},"start")){
+      const todo=[!a.start_tempSource&&"fuente de temperatura",a.start_tempSource!=="No disponible"&&!isNum(a.start_temp)&&"temperatura",!a.start_rain&&"lluvia",!a.start_sky&&"cielo",!a.start_wind&&"viento"].filter(Boolean);
+      errs.push(todo.length?"Completa "+todo.join(", ")+".":"Explica en las notas qué datos no se evaluaron.");
+    }
     if (m0Phase === "finish" && !weatherReady({ weather: a }, "finish"))
       errs.push("Completa cada condición final o selecciona no evaluado y explica.");
     if (a.end && (!isNum(a.sessionPauses) || !isNum(a.effective)))
@@ -5961,11 +6310,11 @@ function bindM0() {
     invalidate(s);
     if(launch)beginJourney(s,pressed);
     save().then((ok) => {
-      if (ok) toast(launch?"Recorrido iniciado":m0Phase === "start" ? "Apertura guardada" : "Cierre de campo guardado");
+      if (ok&&!launch) toast(m0Phase === "start" ? "Apertura guardada" : "Cierre de campo guardado");
     });
     if (m0Phase === "start") {
       reviewing=null;
-      tab = launch?"A1":suggested(s);
+      tab = launch?"A1":destination||suggested(s);
       if(tab==="M0")m0Phase="finish";
     } else {
       tab = "QA";
@@ -6079,6 +6428,7 @@ function plantPanel(k) {
   let s = S(),
     c = panelCoverage(s, k),
     list = k === "L1" ? s.config.hosts : s.config.sentinels;
+  const nextPlant=skipReserve(s,k).find(x=>!s[k].some(y=>y.plantId===x.id)&&!(k==="L1"&&s.losses.some(y=>y.plantId===x.id)));
   const uniqueSpecies=list.length>0&&list.every(p=>p.species===list[0].species);
   let tiles = list
     .map((p) => {
@@ -6091,7 +6441,7 @@ function plantPanel(k) {
       return `<button type="button" data-unit-state="${state||"pending"}" data-find="${E([p.id,p.species,p.location].join(" "))}" data-draft="${draft?"yes":"no"}" class="${k === "L1" ? "unit" : "planttile"} ${state === "C" ? "uc" : state === "P" ? "up" : state === "NR" ? "un" : ""} ${reserve ? "unitreserve" : ""}" data-act="${E(action)}" aria-label="${E(p.id + (draft?" · Borrador":"") + (reserve ? " · Reserva" : "") + " · " + (state === "C" ? "Completa" : state === "P" ? "Parcial" : state === "NR" ? "No inspeccionada" : "Pendiente"))}" title="${E(p.species + " · " + (p.location || ""))}"><strong>${E(p.id.replace(/^ENS-/, ""))}</strong>${k === "F1"&&!uniqueSpecies ? `<small>${E(p.species)}</small>` : ""}<span>${draft ? "Borrador" : state === "C" ? "✓ Completa" : state === "P" ? "Parcial" : state === "NR" ? "No revisada" : "Pendiente"}${reserve ? " · Reserva" : ""}</span></button>`;
     })
     .join("");
-  return `<div class="card panel-field" data-kind="${k}"><div class="panelhero"><div><span class="eyebrow">${k === "L1" ? "Inventario de hospederas" : "Panel fenológico"}</span><div class="big">${c.complete} / ${c.total || c.required || (k === "L1" ? 85 : 20)}</div><p>Inspecciones completas</p></div>${c.pending?B("Siguiente planta →","add:"+k,"primary"):c.total?B("Revisar cierre","fix:"+k,"primary"):""}</div>${progress(c.complete, c.total || c.required || 1)}<p class="muted">${c.pending} ${c.pending===1?"pendiente":"pendientes"} · ${c.partial} ${c.partial===1?"parcial":"parciales"} · ${c.absent} sin revisar</p>${k === "L1" ? reserveStatus(s) : ""}${!c.ready ? note(panelMessage(s, k), true) : ""}${list.length ? `${groupTools(k,c)}${uniqueSpecies&&list[0].species?`<p class="fb-species">${sign("leaf",15)}${E(list[0].species)}</p>`:""}<div class="${k === "L1" ? "unitmatrix" : "plantgrid"} ${uniqueSpecies?"same-species":""}">${tiles}</div>` : note("Primero carga los IDs del inventario en Configuración. No hay observaciones ni unidades reales precargadas.") + B("Configurar catálogo", "config") + (s.series === "practice" && !s.L1.length && !s.F1.length && !s.losses.length ? B("Probar cuadrículas de 85 + 20", "practicePanels", "ghost") : "")}${k === "L1" && s.config.reserveHost ? '<p class="muted">La unidad con borde discontinuo se exporta aparte. Puedes abrirla en la cuadrícula.</p>' : ""}${k === "L1" ? B("Registrar no inspeccionada / pérdida", "loss", "ghost") : ""}<details><summary>Registros y detalles</summary>${k === "L1" ? s.losses.map((r) => `<div class="record"><div>${E(r.plantId)} · ${E(r.reason)}</div>${B("Editar", "lossedit:" + r.id, "small")}</div>`).join("") : ""}${rows(k)}</details></div>`;
+  return `<div class="card panel-field" data-kind="${k}"><div class="panelhero"><div><span class="eyebrow">${k === "L1" ? "Inventario de hospederas" : "Panel fenológico"}</span><div class="big">${c.complete} / ${c.total || c.required || (k === "L1" ? 85 : 20)}</div><p>Inspecciones completas</p></div>${c.pending?B("Siguiente · "+(nextPlant?.id?.replace(/^ENS-/,"")||"Planta")+" →","add:"+k,"primary"):c.total?B("Revisar cierre","fix:"+k,"primary"):""}</div>${progress(c.complete, c.total || c.required || 1)}<p class="muted">${c.pending} ${c.pending===1?"pendiente":"pendientes"} · ${c.partial} ${c.partial===1?"parcial":"parciales"} · ${c.absent} sin revisar</p>${k === "L1" ? reserveStatus(s) : ""}${!c.ready ? note(panelMessage(s, k), true) : ""}${list.length ? `${groupTools(k,c)}${uniqueSpecies&&list[0].species?`<p class="fb-species">${sign("leaf",15)}${E(list[0].species)}</p>`:""}<div class="${k === "L1" ? "unitmatrix" : "plantgrid"} ${uniqueSpecies?"same-species":""}">${tiles}</div>` : note("Primero carga los IDs del inventario en Configuración. No hay observaciones ni unidades reales precargadas.") + B("Configurar catálogo", "config") + (s.series === "practice" && !s.L1.length && !s.F1.length && !s.losses.length ? B("Probar cuadrículas de 85 + 20", "practicePanels", "ghost") : "")}${k === "L1" && s.config.reserveHost ? '<p class="muted">La unidad con borde discontinuo se exporta aparte. Puedes abrirla en la cuadrícula.</p>' : ""}${k === "L1" ? B("Registrar no inspeccionada / pérdida", "loss", "ghost") : ""}<details><summary>Registros y detalles</summary>${k === "L1" ? s.losses.map((r) => `<div class="record"><div>${E(r.plantId)} · ${E(r.reason)}</div>${B("Editar", "lossedit:" + r.id, "small")}</div>`).join("") : ""}${rows(k)}</details></div>`;
 }
 function L1() {
   let s = S(),
@@ -6137,7 +6487,7 @@ function adultEntry(s,k,r){
   const point=fixedPoint(k), legacy=point&&r.id&&!Object.hasOwn(r,"sightingCount");
   const acts=Array.isArray(r.behavior)?r.behavior:[];
   const pictures=(name,caption,items)=>`<fieldset class="tr-${name}"><legend>${caption}</legend><div style="--columns:${name==="behavior"?3:items.length}">${items.map(([v,label,x])=>{
-    const multi=name==="behavior", checked=multi?acts.includes(v):v===(r[name]||(name==="segment"?s.lastSegment:name==="possibleDuplicate"?"no":""));
+    const multi=name==="behavior", checked=multi?acts.includes(v):v===(r[name]||(name==="segment"?(r.routeStep&&s.A1.at(-1)?.routeStep!==r.routeStep?"":s.lastSegment):name==="possibleDuplicate"?"no":""));
     const art=x===undefined?(multi?'<div class="adult-other-art">?</div>':""):multi?fieldArt(x,v==="V"?1028:989,160,v==="V"?113:154):fieldArt(x,392,160,155);
     return `<label><input type="${multi?"checkbox":"radio"}" name="${name}" value="${E(v)}" ${checked?"checked":""}><span>${art}<strong>${label}</strong>${multi?"<small></small>":""}</span></label>`;
   }).join("")}</div></fieldset>`;
@@ -6151,7 +6501,7 @@ function adultEntry(s,k,r){
     ${!point?pictures("segment","¿Dónde la viste?",["Pasto","Ribera","Bosque","Jardines","Huertos"].map((v,i)=>[v,v,34+i*179])):""}
     ${pictures("taxon","Identificación",[["Dp","Monarca"],["D?","Incierta"],...(point&&r.taxon==="other"?[["other","Otro visitante"]]:[])])}
     ${point&&r.taxon==="other"?f("taxonDetail","Detalle del visitante",r.taxonDetail):""}
-    <div class="adult-count-title"><label>¿Cuántas viste juntas?</label><output id="adultTotal" aria-live="polite">0</output></div>
+    <div class="adult-count-title"><label>¿Cuántas viste?</label><output id="adultTotal" aria-live="polite">0</output></div>
     ${legacy?'<p class="note">Registro anterior sin cantidad ni sexo. Introduce únicamente lo que puedas comprobar; conserva el registro original si no tienes ese dato.</p>':""}
     <div class="adult-sex-counts">${counts}</div>
     <p class="adult-hint" id="adultGroup"></p>
@@ -6161,14 +6511,14 @@ function adultEntry(s,k,r){
     <p class="note warn" id="conductConflict" hidden>Separa la observación de oviposición de los machos.</p>
     <div id="resourceWrap">${f("resource","Planta o recurso observado · ID o nombre",r.resource)}</div>
     <div id="behaviorDetailWrap">${f("behaviorDetail","Detalle de la conducta",r.behaviorDetail||(legacy?r.behaviorText:""),"textarea")}</div>
-    ${pictures("possibleDuplicate","¿Ya las habías registrado?",[["no","Sin indicios"],["yes","Tal vez"],["confirmed","Sí"]])}
-    ${point?'<p class="adult-hint">Una repetición sigue siendo presencia simultánea en el punto; no se suma al transecto.</p>':""}
+    ${pictures("possibleDuplicate","¿Ya la habías registrado?",[["no","Sin indicios"],["yes","Tal vez"],["confirmed","Sí"]])}
+    ${point?'<p class="adult-hint">Aquí cuenta el máximo de monarcas vistas al mismo tiempo.</p>':""}
     </div>`;
 }
 function adultCounts(a){return adultSexes.map(([n,code])=>({n,code,count:Number(a[n])}));}
 function bindAdult(form,k,id){
   const title=modal.querySelector("h2");
-  title.textContent=id?"Editar avistamiento":"Nuevo avistamiento";
+  title.textContent=id?"Editar avistamiento":"Avistamiento";
   title.tabIndex=-1;
   title.focus({preventScroll:true});
   const warning=form.querySelector("#rowErr");
@@ -6180,26 +6530,42 @@ function bindAdult(form,k,id){
   const photo=form.querySelector(".photo-details");
   photo.querySelector("summary").textContent="Fotos y notas";
   photo.insertAdjacentHTML("afterend",`<details class="tr-guide"><summary>Guía de identificación</summary>${guide()}</details>`);
+  compactSighting(form,k,id);
   const max=k==="A1"&&id?1:21;
   const first=form.elements.firstBehavior, submit=form.querySelector('button[type=submit]');
   const checks=[...form.querySelectorAll("[name=behavior]")];
   function refresh(){
     const a=data(form),counts=adultCounts(a),total=counts.reduce((n,x)=>n+x.count,0),chosen=checks.filter(x=>x.checked).map(x=>x.value);
     form.querySelector("#adultTotal").textContent=total;
-    form.querySelector("#adultGroup").textContent=total>1?"Registra juntas solo mariposas de igual identificación y conductas compartidas. Si son distintas, haz otro avistamiento.":"";
-    for(const b of form.querySelectorAll("[data-sex]")) b.disabled=b.dataset.delta==="1"?total>=max:Number(a[b.dataset.sex])<=0;
+    form.querySelector("#adultGroup").textContent=total>1?"Agrupa solo si comparten identificación y conducta.":"";
+    for(const b of form.querySelectorAll("[data-sex]")){
+      b.disabled=b.dataset.delta==="1"?total>=max:Number(a[b.dataset.sex])<=0;
+      b.closest(".adult-sex-row").classList.toggle("counted",Number(a[b.dataset.sex])>0);
+    }
     if(!chosen.includes(first.value))first.value=chosen[0]||"";
     for(const c of checks){const mark=c.closest("label").querySelector("small");mark.classList.toggle("first",c.value===first.value);mark.textContent=c.value===first.value?"1":"";}
-    form.querySelector("#firstStatus").textContent=first.value?"Primera conducta · "+adultConduct[first.value]+". Puedes marcar varias.":"Toca primero la conducta inicial. Puedes marcar varias.";
+    form.querySelector("#firstStatus").textContent=first.value?"Primera · "+adultConduct[first.value]:"Marca la primera";
     form.querySelector("#resourceWrap").hidden=!chosen.some(x=>["N","O","R"].includes(x))&&!form.elements.resource.value;
     form.querySelector("#behaviorDetailWrap").hidden=!chosen.includes("Q")&&!form.elements.behaviorDetail.value;
     form.querySelector("#conductConflict").hidden=!(Number(a.maleCount)>0&&chosen.includes("O"));
     submit.textContent=id?"Guardar cambios":total>1?"Guardar avistamiento · "+total:"Guardar avistamiento";
     submit.disabled=total===0;
+    const missing=[k==="A1"&&!a.segment?"lugar":"",!a.taxon?"identificación":"",!total?"cantidad":"",!chosen.length?"conducta":"",chosen.some(x=>["N","O"].includes(x))&&!a.resource?.trim()?"planta":""].filter(Boolean);
+    for (const field of ["segment","taxon","behavior"]){
+     const el=form.querySelector(".tr-"+field);
+     if(el)el.classList.toggle("field-missing",field==="behavior"?!chosen.length:!a[field]);
+    }
+    const hint=form.querySelector(".sight-ready");
+    hint.textContent=missing.length?"Falta "+missing.join(" · "):"";
+    if(form.querySelector("#rowErr").textContent)form.querySelector("#rowErr").textContent="";
+    form.querySelector(".plant-unknown").classList.toggle("marked",form.elements.resource.value==="Sin identificar");
+    form.querySelector("#resourceWrap .field label").textContent=chosen.some(x=>["N","O"].includes(x))?"Planta observada":"Planta o recurso · opcional";
+    if(form.dataset.saving==="yes")submit.disabled=true;
   }
   for(const b of form.querySelectorAll("[data-sex]"))b.onclick=()=>{const input=form.elements[b.dataset.sex];input.value=Number(input.value)+Number(b.dataset.delta);refresh();};
   for(const c of checks)c.addEventListener("change",()=>{if(c.checked&&!first.value)first.value=c.value;refresh();});
   form.addEventListener("change",refresh);
+  form.elements.resource.addEventListener("input",refresh);
   refresh();
 }
 function applyPointSighting(s,k,r,previous){
@@ -6218,6 +6584,7 @@ function applyPointSighting(s,k,r,previous){
   }
 }
 function rowTime(s, k, r) {
+  if(r.trialOnly)return `<div class="capturedtime"><input type="hidden" name="time" value="${E(r.time)}"></div>`;
   if (
     r.time &&
     !r.id &&
@@ -6552,9 +6919,8 @@ function rowFields(k, r) {
     ),
   );
 }
-function rowErrors(k, a, r) {
-  let s = S(),
-    errs = [],
+function rowErrors(k, a, r, s=S()) {
+  let errs = [],
     c = k === "L1" ? s.config.hosts : s.config.sentinels;
   if (k === "L1" || k === "F1") {
     if (!a.plantId || !a.species) errs.push("Indica ID y especie.");
@@ -6601,8 +6967,8 @@ function rowErrors(k, a, r) {
     }
   } else if (adultModule(k)) {
     if (!a.time || (k==="A1"&&!a.segment) || !a.taxon || !a.behavior?.length || !a.possibleDuplicate)
-      errs.push("Completa hora, ubicación, identificación, conductas y posibles duplicados.");
-    if (!a.firstBehavior || !a.behavior?.includes(a.firstBehavior))
+      errs.push("Falta indicar "+[!a.time&&"hora",k==="A1"&&!a.segment&&"lugar",!a.taxon&&"identificación",!a.behavior?.length&&"conducta",!a.possibleDuplicate&&"posible repetición"].filter(Boolean).join(", ")+".");
+    if (a.behavior?.length&&(!a.firstBehavior || !a.behavior?.includes(a.firstBehavior)))
       errs.push("Selecciona la primera conducta.");
     if (a.behavior?.some(x=>["N","O"].includes(x)) && !a.resource?.trim())
       errs.push("Indica la planta para néctar u oviposición (o sin identificar).");
@@ -7029,7 +7395,9 @@ function openRow(k, id, plantId, groupCtx = null) {
     modal.close();
     modal.oncancel = null;
     render();
-    toast((adultModule(k)&&groupTotal>1?"Avistamiento guardado · "+groupTotal+" mariposas":"Registro guardado") + (staged.length ? " · fotos vinculadas" : ""));
+    if(adultModule(k)&&routeLive(s)&&routeSelected()){
+      showReceipt(k,rr,groupTotal,staged.length);window.scrollTo(0,0);
+    }else toast((adultModule(k)&&groupTotal>1?"Avistamiento guardado · "+groupTotal+" mariposas":"Registro guardado") + (staged.length ? " · fotos vinculadas" : ""));
     if (next) {
       let list = skipReserve(s, k);
       if (
@@ -7840,7 +8208,7 @@ function exportTables(sessions) {
   table("monthly_summary_provisional", Object.values(months));
   return out;
 }
-const dictionary = `OBSERVATORIO MONARCA · CECA MATOS · DICCIONARIO DE DATOS / DATA DICTIONARY v1.0 · App 4.3 · Esquema 1.0-beta.2\n\nRECORRIDO · T1_route_steps conserva las cinco etapas por reloj del equipo, sin geolocalización. routeStep identifica la etapa de captura (1, 3, 5 caminata, 2 bosque P2, 4 jardín P1). routePlace describe el tramo o punto. observedAt es el instante de apertura de una ficha en vivo. El reloj registra tiempos y no valida cobertura, detecciones ni ceros. Las observaciones previas pueden carecer de etapa.\n\nFOTOS: category = contenido declarado por el registrador (no es identificación validada); source = acceso cámara/galería solicitado; selectedAt = sello UTC de selección, no fecha EXIF. batchId/batchSize/batchIndex agrupan individuos observados juntos en A1; cada fila se captura por separado y únicamente las filas guardadas cuentan.\n\nRESERVA: con 85 inventariadas, la unidad suplementaria se exporta en supplementary_host_* y queda excluida de los índices y denominadores del panel científico L1. Se puede completar el panel sin revisar la reserva. En visitas breves L1 y F1 quedan NR con scheduled=no. El resumen separa unplanned_modules, not_performed_modules y cancelled_modules. timer_seconds guarda segundos del cronómetro finalizado. nectarContext aclara un recurso observado fuera de la unidad. El campo appVersion identifica la app exportadora y version el esquema. Cada sesión conserva la versión de su protocolo en method_version y la de sus paneles. Un campo vacío indica un método sin configurar. visit_status separa borradores, visitas en curso, cerradas y canceladas. sessions_recorded excluye cancelaciones y borradores. reviewed_sessions incluye solo revisiones que cumplen los controles actuales.\n\nM0: session_pause_minutes = minutos de pausas reales de la sesión; effective_minutes = fin − inicio − pausas. A1: effective = fin − inicio − pauses. Horas locales HH:MM; el rango de captura diario es 08:00–18:00, no sustituye los criterios de observación de adultos.\n\nBase: Monarch_Field_Forms_v1_1_EN.pdf (11 Nov 2026), Monarch_Training_Guide_v2_0_EN.pdf, propuesta definitiva 11 Nov 2026. Adaptación digital piloto. No sustituye calibración ni autorización científica.\n\nORGANIZACIÓN: Las carpetas CECA_serie/, practica/ y escolar/ separan procedencia. Los incidentales de A2 se exportan en tabla independiente. session_id es la llave común; record_id identifica una observación. Las filas no revisadas no son ceros. Las tablas session_indices_provisional y monthly_summary_provisional son ayudas de control, no inferencias ni informe final. La revisión puede contener incertidumbres taxonómicas conservadas. Filtra session_review_status (validated/corrected) y revisa estado del módulo antes de analizar. La meta de 8 sesiones por mes es para CECA, no práctica ni escuela; meses sin sesiones no aparecen.\n\nM0: site (sitio), location (coordenadas/referencia), observer (observador), recorder (registrador), start/end (hora local), effective_minutes (minutos efectivos), method_version, route_version, measured_route_m (longitud medida), reference_550_checked, actual_distance_m (distancia T1 real), host_panel_version, host_unit (plant/planta, stem/tallo), host_definition, hosts_planned, host_complete/partial/unreviewed_or_lost (unidades), sentinel_panel_version, weather start_/finish_ (temp: °C, tempSource: fuente, wind: Beaufort 0–3/>3, sky: clear/partly/overcast/fog, rain: yes/no, note: notas). Las fechas ISO son YYYY-MM-DD, las horas HH:MM locales; sellos de auditoría ISO UTC.\n\nM0_module_effort: status C completo / P parcial / NR no realizado / CA cancelado; zero yes = búsqueda sin detecciones, no = detecciones, NA = no aplica. F1 siempre NA para cero de módulo. reason = motivo; effective = min; distance = m; pauses = min; conditions yes/no; duplicate = duplicados excluidos; max = máximo simultáneo de Dp en punto; pending = D? del punto. Las columnas ajenas a un módulo quedan vacías.\n\nL1: plantId = ID del inventario; species = código/especie hospedera; status = C/P; H* = huevos compatibles con Danaus, no especie confirmada; L1–L5 = larvas vivas D. plexippus por estadio; L? = monarca confirmada con estadio incierto; D? = Danaus especie pendiente, excluida de Dp; dead = categoría:cantidad aparentemente muertos (sin duplicar vivos); other = otros organismos/notas; limitation = partes inaccesibles; photo = ID externo. Conteos enteros por unidad. L1_unreviewed_lost: kind = no revisada/perdida/inaccesible; replacement = nuevo ID, no reciclar IDs.\n\nA1: time, segment, taxon Dp/D?, sex H/M/?, behavior V vuelo / R reposo / C cópula / O oviposición / N néctar floral observado (varios códigos en una fila, firstBehavior = primera conducta observada, para H4). resource = planta/recurso; possibleDuplicate yes/no; photo/note. Una fila por avistamiento aceptado, no por comportamiento.\n\nA2: P1 jardín, P2 bosque; point_id = ubicación fija; time, taxon Dp/D?/other, taxonDetail, behaviorText, resource, photo/note. El máximo simultáneo y pendientes están en M0_module_effort. Incidentals: place, taxon, stage egg/larva/pupa/adult/other, certainty confirmed/pending, behaviorText; no combinar con T1 o L1.\n\nF1: plantId, species, definition (unidad visible), reference (foto de referencia), status C/P/NR; buds/flowers/fruit = 0 ausente tras búsqueda completa, 1 ≤1/3, 2 >1/3 a 2/3, 3 >2/3; sin dato = vacío, no equivale a cero; visitor, behaviorText, time, limitation, management/managementDate, photo/note. No volumen de néctar.\n\nQA: review_status pending/validated/uncertain_retained, reviewer, review_date, review_note. Sesiones draft/pending/validated/corrected. Audit: old_value/new_value JSON, reason, actor, timestamp. Conserva archivos originales de foto (nombre original, identificador, tamaño, tipo y fecha de modificación); la fecha del archivo no sustituye fecha de observación. linked_photo_ids = nombres de copia en respaldo.\n\nÍNDICES: confirmedLarvae suma L1–L5 + L? de unidades C; occupied = C con larvas Dp; larvaePerUnit = Dp / C; occupiedPct = ocupadas / C ×100. partialLarvae se reporta aparte; zero cuenta unidades C sin H*, larvas, D?, muertos u otros organismos registrados. adult = filas Dp T1, pending = D?; adultKm = Dp ×1000 / m reales; adultHour = Dp ×60 / min efectivos; no combinar A2. Comparar recorridos C compatibles; la interfaz no estima supervivencia, prevalencia OE, origen migratorio ni tamaño poblacional.\n\nRESPALDO: El JSON contiene todos los borradores, configuraciones y bitácora. La restauración reemplaza la base local, requiere respaldo previo. Las fotografías originales están en fotos/. No comparte datos automáticamente. Verifica los archivos y exporta al final de cada jornada; conserva copia mensual institucional.\n`;
+const dictionary = `OBSERVATORIO MONARCA · CECA MATOS · DICCIONARIO DE DATOS / DATA DICTIONARY v1.0 · App 4.4 · Esquema 1.0-beta.2\n\nRECORRIDO · T1_route_steps conserva las cinco etapas por reloj del equipo, sin geolocalización. routeStep identifica la etapa de captura (1, 3, 5 caminata, 2 bosque P2, 4 jardín P1). routePlace describe el tramo o punto. observedAt es el instante de apertura de una ficha en vivo. El reloj registra tiempos y no valida cobertura, detecciones ni ceros. Las observaciones previas pueden carecer de etapa.\n\nFOTOS: category = contenido declarado por el registrador (no es identificación validada); source = acceso cámara/galería solicitado; selectedAt = sello UTC de selección, no fecha EXIF. batchId/batchSize/batchIndex agrupan individuos observados juntos en A1; cada fila se captura por separado y únicamente las filas guardadas cuentan.\n\nRESERVA: con 85 inventariadas, la unidad suplementaria se exporta en supplementary_host_* y queda excluida de los índices y denominadores del panel científico L1. Se puede completar el panel sin revisar la reserva. En visitas breves L1 y F1 quedan NR con scheduled=no. El resumen separa unplanned_modules, not_performed_modules y cancelled_modules. timer_seconds guarda segundos del cronómetro finalizado. nectarContext aclara un recurso observado fuera de la unidad. El campo appVersion identifica la app exportadora y version el esquema. Cada sesión conserva la versión de su protocolo en method_version y la de sus paneles. Un campo vacío indica un método sin configurar. visit_status separa borradores, visitas en curso, cerradas y canceladas. sessions_recorded excluye cancelaciones y borradores. reviewed_sessions incluye solo revisiones que cumplen los controles actuales.\n\nM0: session_pause_minutes = minutos de pausas reales de la sesión; effective_minutes = fin − inicio − pausas. A1: effective = fin − inicio − pauses. Horas locales HH:MM; el rango de captura diario es 08:00–18:00, no sustituye los criterios de observación de adultos.\n\nBase: Monarch_Field_Forms_v1_1_EN.pdf (11 Nov 2026), Monarch_Training_Guide_v2_0_EN.pdf, propuesta definitiva 11 Nov 2026. Adaptación digital piloto. No sustituye calibración ni autorización científica.\n\nORGANIZACIÓN: Las carpetas CECA_serie/, practica/ y escolar/ separan procedencia. Los incidentales de A2 se exportan en tabla independiente. session_id es la llave común; record_id identifica una observación. Las filas no revisadas no son ceros. Las tablas session_indices_provisional y monthly_summary_provisional son ayudas de control, no inferencias ni informe final. La revisión puede contener incertidumbres taxonómicas conservadas. Filtra session_review_status (validated/corrected) y revisa estado del módulo antes de analizar. La meta de 8 sesiones por mes es para CECA, no práctica ni escuela; meses sin sesiones no aparecen.\n\nM0: site (sitio), location (coordenadas/referencia), observer (observador), recorder (registrador), start/end (hora local), effective_minutes (minutos efectivos), method_version, route_version, measured_route_m (longitud medida), reference_550_checked, actual_distance_m (distancia T1 real), host_panel_version, host_unit (plant/planta, stem/tallo), host_definition, hosts_planned, host_complete/partial/unreviewed_or_lost (unidades), sentinel_panel_version, weather start_/finish_ (temp: °C, tempSource: fuente, wind: Beaufort 0–3/>3, sky: clear/partly/overcast/fog, rain: yes/no, note: notas). Las fechas ISO son YYYY-MM-DD, las horas HH:MM locales; sellos de auditoría ISO UTC.\n\nM0_module_effort: status C completo / P parcial / NR no realizado / CA cancelado; zero yes = búsqueda sin detecciones, no = detecciones, NA = no aplica. F1 siempre NA para cero de módulo. reason = motivo; effective = min; distance = m; pauses = min; conditions yes/no; duplicate = duplicados excluidos; max = máximo simultáneo de Dp en punto; pending = D? del punto. Las columnas ajenas a un módulo quedan vacías.\n\nL1: plantId = ID del inventario; species = código/especie hospedera; status = C/P; H* = huevos compatibles con Danaus, no especie confirmada; L1–L5 = larvas vivas D. plexippus por estadio; L? = monarca confirmada con estadio incierto; D? = Danaus especie pendiente, excluida de Dp; dead = categoría:cantidad aparentemente muertos (sin duplicar vivos); other = otros organismos/notas; limitation = partes inaccesibles; photo = ID externo. Conteos enteros por unidad. L1_unreviewed_lost: kind = no revisada/perdida/inaccesible; replacement = nuevo ID, no reciclar IDs.\n\nA1: time, segment, taxon Dp/D?, sex H/M/?, behavior V vuelo / R reposo / C cópula / O oviposición / N néctar floral observado (varios códigos en una fila, firstBehavior = primera conducta observada, para H4). resource = planta/recurso; possibleDuplicate yes/no; photo/note. Una fila por avistamiento aceptado, no por comportamiento.\n\nA2: P1 jardín, P2 bosque; point_id = ubicación fija; time, taxon Dp/D?/other, taxonDetail, behaviorText, resource, photo/note. El máximo simultáneo y pendientes están en M0_module_effort. Incidentals: place, taxon, stage egg/larva/pupa/adult/other, certainty confirmed/pending, behaviorText; no combinar con T1 o L1.\n\nF1: plantId, species, definition (unidad visible), reference (foto de referencia), status C/P/NR; buds/flowers/fruit = 0 ausente tras búsqueda completa, 1 ≤1/3, 2 >1/3 a 2/3, 3 >2/3; sin dato = vacío, no equivale a cero; visitor, behaviorText, time, limitation, management/managementDate, photo/note. No volumen de néctar.\n\nQA: review_status pending/validated/uncertain_retained, reviewer, review_date, review_note. Sesiones draft/pending/validated/corrected. Audit: old_value/new_value JSON, reason, actor, timestamp. Conserva archivos originales de foto (nombre original, identificador, tamaño, tipo y fecha de modificación); la fecha del archivo no sustituye fecha de observación. linked_photo_ids = nombres de copia en respaldo.\n\nÍNDICES: confirmedLarvae suma L1–L5 + L? de unidades C; occupied = C con larvas Dp; larvaePerUnit = Dp / C; occupiedPct = ocupadas / C ×100. partialLarvae se reporta aparte; zero cuenta unidades C sin H*, larvas, D?, muertos u otros organismos registrados. adult = filas Dp T1, pending = D?; adultKm = Dp ×1000 / m reales; adultHour = Dp ×60 / min efectivos; no combinar A2. Comparar recorridos C compatibles; la interfaz no estima supervivencia, prevalencia OE, origen migratorio ni tamaño poblacional.\n\nRESPALDO: El JSON contiene todos los borradores, configuraciones y bitácora. La restauración reemplaza la base local, requiere respaldo previo. Las fotografías originales están en fotos/. No comparte datos automáticamente. Verifica los archivos y exporta al final de cada jornada; conserva copia mensual institucional.\n`;
 function exportView() {
   const n=db.sessions.length,media=linkedPhotos(db).length;
   app.innerHTML=`<div class="t1-heading"><div><h2>Respaldos</h2><p>${n} jornadas · ${media} fotos vinculadas</p></div>${B("← Volver",selected?"return":"home","small")}</div>
@@ -8956,6 +9324,7 @@ function reviewLabel(s) {
         : "Apertura pendiente";
 }
 function goHome() {
+  if(openDraft){selected=openDraft.previous;openDraft=null}
   view = "home";
   m0Phase = "start";
   mode = "field";
@@ -9040,13 +9409,14 @@ function recap(s){
  return `<section class="recap"><div class="recap-top"><h2>Resultados</h2><span>${E(reviewLabel(s))}</span></div><p>${blockLabel(s)} · Datos provisionales</p>
  <div class="walk-report"><button data-act="tab:A1"><strong>Recorrido de adultas</strong><span>${s.journey?`<span data-walk-total>${fieldTimerText(journeyTotal(s.journey))}</span>`:"Revisar"} ${sign("next",15)}</span></button>${walkMetrics(s)}<p>El máximo de cada punto se conserva aparte de la caminata. ${summary(s).pending} por identificar al caminar.</p></div>
  <div class="recap-body" ${s.type==="BRIEF"?"hidden":""}>${rows.map(([title,v,desc],i)=>i<3?"":`<button data-act="tab:${planned(s)[i]}"><i class="fb-thumb fb-${planned(s)[i]}" aria-hidden="true">${fieldIconNav(planned(s)[i])}</i><span class="fb-info"><strong>${E(title)}</strong><small>${E(desc)}</small></span><b>${E(v)}</b><span aria-hidden="true">›</span></button>`).join("")}</div>
- <div class="recap-links">${s.end?B("Revisar cierre","m0finish"):B("Cerrar jornada","m0finish","primary")}${B("Resumen .txt","briefText")}${B("Respaldo","export")}</div>
+ <div class="recap-links">${activeJourney(s)?B("Volver al recorrido","tab:A1","primary"):s.end?B("Revisar cierre","m0finish"):B("Cerrar jornada","m0finish","primary")}${B("Resumen .txt","briefText")}${B("Respaldo","export")}</div>
  ${drafts?`<div class="draft-warning">${drafts} ${drafts===1?"ficha en borrador":"fichas en borrador"} fuera de los totales.</div>`:""}
- ${errors.length?`<details><summary>${errors.length} ${errors.length===1?"punto":"puntos"} por revisar</summary>${errors.map(issueButton).join("")}</details>`:'<p>Controles automáticos completos. Falta confirmar la revisión humana.</p>'}</section>`;
+ ${errors.length?`<details><summary>${errors.length} ${errors.length===1?"dato pendiente":"datos pendientes"}</summary>${errors.map(issueButton).join("")}</details>`:'<p>Controles automáticos completos. Falta confirmar la revisión humana.</p>'}</section>`;
 }
 function issueButton(t){
  const m=t.match(/\b(A1|P1|P2|L1|F1|M0|T1|INC)\b/),k=m?.[1]==="T1"?"A1":m?.[1];
- return k?B(t+" ›",k==="M0"?"m0finish":"fix:"+k,"issue-link"):`<p>${E(t)}</p>`;
+ const text=t.replace(/\b(A1|P1|P2|L1|F1|M0|T1|INC)\b/g,a=>({A1:"Caminata",T1:"Recorrido",P2:"Bosque",P1:"Jardín",M0:"Jornada",L1:"Hospederas",F1:"Centinelas",INC:"Incidentales"}[a])).replace("falta condición de cero","confirma si hubo detecciones").replace("falta estado","indica si terminaste la revisión").replace("Cerrar Jornada","Cerrar jornada");
+ return k?B(text+" ›",k==="M0"?"m0finish":"fix:"+k,"issue-link"):`<p>${E(text)}</p>`;
 }
 function saveBrief(s){
  const errs=sessionErrors(s);
@@ -9113,18 +9483,95 @@ function canopy(){
  <ellipse ry="16" rx="3"/><path d="M0-13Q-1-23-9-26M0-13Q1-23 7-27" stroke="#222a24" stroke-width="1.4" fill="none"/>
  </g></svg>`;
 }
-function cover(s){
- const d=new Date((s?.date||date())+"T12:00:00"),full=d.toLocaleDateString("es-MX",{day:"numeric",month:"long"}),wk=d.toLocaleDateString("es-MX",{weekday:"long"});
- const live=opened(s),steps=s?planned(s):[],n=steps.filter(k=>s.modules[k].status).length;
- const label=s?reviewLabel(s):"Cuaderno de campo",action=!s?"new":s.end?"tab:QA":"continue";
- const cta=s?nextHint(s):"Iniciar jornada";
- const meta=routeLive(s)?`<span class="fb-live">${sign("time",15)}<span data-walk-total>${fieldTimerText(journeyTotal(s.journey))}</span> · ${s.journey.parts.at(-1).hold?"En pausa":"Etapa "+stageNumber(s)+"/5"}</span>`:s?E((s.type==="BRIEF"?"Adultas":"Integral")+" · "+blockLabel(s)):E(wk[0].toUpperCase()+wk.slice(1)+" · "+d.getFullYear());
- return `<section class="fb-cover">${canopy()}<div class="fb-day"><small>${E(label)}</small><h2>${E(full)}</h2><p>${meta}</p></div>
- <div class="fb-continue"><button type="button" data-act="${action}" class="fb-start"><span>${E(cta)}</span>${sign("arrow",21)}</button>
- ${s?`<button type="button" class="fb-edit" data-act="${s.end?"new":"tab:M0"}" title="${s.end?"Nueva jornada":"Datos de la jornada"}" aria-label="${s.end?"Nueva jornada":"Datos de la jornada"}">${sign(s.end?"add":"edit")}</button>`:""}</div></section>`;
+function fieldSign(k,n=21){
+ const shapes={
+  walk:'<circle cx="14.2" cy="4" r="1.95"/><path d="m6 21 3-4 1.5-5 2-4c1.5-.5 2 .5 2.5 2l1 2 4 1M4 13l2-4 6-1m-1 5 4 3 1.7 5"/>',
+  wood:'<path d="m5 14-2 4h18l-4.4-6H20L12 2 4 12h3l-2 2Zm7 4v4"/>',
+  pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/>',
+  play:'<circle cx="12" cy="12" r="9"/><path d="M10 8v8l6-4Z" fill="currentColor" stroke-width="1"/>',
+  pause:'<path d="M8 5v14M16 5v14" stroke-width="3"/>',
+  next:'<path d="m5 5 10 7L5 19Zm14 0v14"/>',
+  check:'<path d="m5 13 5 5L20 6"/>',
+  flower:'<path d="M10 9C3-1 21-1 14 9c11-5 11 11 0 6 7 10-11 10-4 0-11 5-11-11 0-6Z"/><circle cx="12" cy="12" r="2.8"/>',
+  flag:'<path d="M5 22V3c6-4 8 4 15 0v11c-7 4-9-4-15 0"/>',
+  camera:'<path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/>',
+  pair:'<path d="m12 13-4-3M12 13l4-3"/><path d="M12 12C1-4-2 12 7 14c-8 7 6 10 5-2ZM12 12c11-16 14 0 5 2 8 7-6 10-5-2Z"/>',
+  people:'<circle cx="9" cy="8" r="3"/><path d="M2 20c0-8 14-8 14 0M16 5a3 3 0 0 1 0 6m1 3q5 1 5 6"/>'
+ };
+ return `<svg width="${n}" height="${n}" class="field-sign" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">${shapes[k]||shapes.walk}</svg>`;
 }
+function pathSteps(j,home=false){
+ const pos=(j?.parts?.length||0)-1;
+ const names=["Salida","Bosque","Sendero","Jardín","Regreso"];
+ return `<ol class="path-steps ${home?"compact":""}" aria-label="Cinco etapas de diez minutos">${legs.map((l,i)=>{
+   const isPoint=fixedPoint(l.k),active=j&&pos===i&&!j.stop,done=j?.parts[i]?.stop&&stageTime(j.parts[i])>=LEG;
+   return `<li class="${active?"now":done?"done":isPoint?"stop":""}" ${active?'aria-current="step"':""}>
+    <span>${fieldSign(done?"check":["walk","wood","walk","flower","flag"][i],17)}</span>
+    <strong>${names[i]}</strong><small>${home?(isPoint?l.k+" · 10 min":"10 min"):isPoint?l.k:"Camina"}</small></li>`
+ }).join("")}</ol>`;
+}
+function cover(s){
+ const live=routeLive(s),ready=opened(s),j=s?.journey;
+ const d=new Date((s?.date||date())+"T12:00:00");
+ const day=d.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"});
+ const action=!s?"new":s.end?"tab:QA":"continue",label=s?nextHint(s):"Iniciar jornada";
+ const subject=s?.end?"Jornada cerrada":!s||!ready?"Recorrido de adultas":live?j.parts.at(-1).hold?"En pausa":legs[stageNumber(s)-1].title:"Jornada de campo";
+ const sub=live?`<span class="fb-live">${sign("time",16)}<span data-walk-total>${fieldTimerText(journeyTotal(j))}</span> · Etapa ${stageNumber(s)} de 5</span>`:
+ ready?E((s.type==="BRIEF"?"Adultas":"Integral")+" · "+blockLabel(s)):`${sign("time",16)} 50 min <i></i> 3 tramos y 2 paradas`;
+ return `<section class="field-day">
+  <div class="fb-cover">${canopy()}<div class="fb-day"><small>${E(day)}</small><h2>${E(subject)}</h2><p>${sub}</p></div></div>
+  <div class="day-route">${pathSteps(j,true)}
+  <div class="fb-continue"><button type="button" data-act="${action}" class="fb-start"><span>${E(label)}</span>${sign("arrow",21)}</button>
+  ${s?`<button type="button" class="fb-edit" data-act="${s.end?"new":"tab:M0"}" title="${s.end?"Nueva jornada":"Datos de la jornada"}" aria-label="${s.end?"Nueva jornada":"Datos de la jornada"}">${sign(s.end?"add":"edit")}</button>`:""}</div>
+  ${activeJourney(s)?"":`<div class="path-sublinks">${ready&&!["A1"].includes(suggested(s))?`<button type="button" class="walk-tile play-test" data-act="tab:A1">${fieldSign("walk")}${j?.stop?"Ver recorrido":"Recorrido"}</button>`:""}<button type="button" class="walk-tile play-test" data-act="trial:begin">${fieldSign("play")}${ready&&suggested(s)!=="A1"?"Prueba · 50 s":"Probar en 50 segundos"}</button></div>`}</div></section>`;
+}
+function compactSighting(form,k,id){
+ const root=form.querySelector(".adult-entry");
+ const h=modal.querySelector("h2"),place=root.querySelector(".adult-context");
+ const stamp=root.querySelector(".capturedtime");
+ if(stamp){
+  const val=form.elements.time.value;
+  stamp.innerHTML=sign("time",16)+`<time>${E(val)}</time><input type="hidden" name="time" value="${E(val)}">`;
+  form.prepend(stamp.querySelector("input"));h.append(stamp);
+ }
+ const first=root.querySelector("#firstStatus");
+ root.querySelector(".tr-behavior legend").append(first);
+ const extras=form.querySelector(".photo-details"),guideBox=form.querySelector(".tr-guide");
+ if(extras&&guideBox){
+   const tray=document.createElement("div");tray.className="field-extras";
+   extras.before(tray);
+   tray.append(extras,guideBox);
+   extras.querySelector("summary").innerHTML=fieldSign("camera",18)+"Fotos y notas";
+   guideBox.querySelector("summary").innerHTML=sign("book",18)+"Guía";
+   for(const item of [extras,guideBox])item.addEventListener("toggle",()=>{
+     if(item.open){(item===extras?guideBox:extras).open=false;item.scrollIntoView({block:"nearest"})}
+   });
+ }
+ const box=root.querySelector("#resourceWrap");
+ box.insertAdjacentHTML("beforeend",'<button type="button" class="plant-unknown">Sin identificar</button>');
+ box.querySelector("button").onclick=()=>{
+   const input=form.elements.resource;
+   input.value=input.value==="Sin identificar"?"":"Sin identificar";
+   input.dispatchEvent(new Event("input",{bubbles:true}));
+ };
+ const close=form.querySelector("#closeRow");
+ close.textContent="Cancelar";
+ const footer=form.querySelector(".actions.sticky");
+ footer.insertAdjacentHTML("afterbegin",'<span class="sight-ready" role="status"></span>');
+ if(k!=="A1"&&!id)place.classList.add("point");
+ modal.scrollTop=0;
+}
+function showReceipt(k,row,n,photos){
+ const target=app.querySelector("#shotReceipt");
+ if(!target)return;
+ target.hidden=false;
+ target.innerHTML=`${fieldSign("check",18)}<strong>${E(row.time)} · ${n===1?"1 mariposa":n+" mariposas"}</strong><span>${photos?"Con foto":"Guardado"}</span>`;
+ setTimeout(()=>{target.hidden=true},3400);
+}
+
+
 function homeTools(s){
- const tools=[["report",opened(s)?"Resultados":"Jornadas",opened(s)?"tab:QA":"history"],["backup","Respaldos","export"],["book","Guía","guide"]];
+ const tools=[["report",opened(s)?"Resultados":"Catálogos",opened(s)?"tab:QA":"config"],["backup","Respaldos","export"],["book","Guía","guide"]];
  return `<nav class="fb-tools" aria-label="Consultas y respaldo">${tools.map(([icon,title,act])=>`<button type="button" data-act="${act}">${sign(icon,18)}${title}</button>`).join("")}</nav>`;
 }
 function journalCard(k,title,info,act,stage=""){
@@ -9140,8 +9587,8 @@ function fieldMenu(s){
  const units=cat.sentinels.length||20;
  const stage=ks=>!live?"":ks.some(k=>runningTimer(s.modules[k]))?"En curso":ks.every(k=>s.modules[k].status)?ks.every(k=>tabState(s,k)==="done")?"Completo":"Documentado":"";
  const progress=(k,total)=>live?panelCoverage(s,k).complete+" de "+total+" completas":total+(k==="F1"?" centinelas":" hospederas");
- return `${launchRoute(s)}
- ${brief?'<p class="practice-note">La visita de adultas incluye el transecto y los dos puntos fijos.</p>':`<section class="fb-group">
+ return `
+ ${brief?"":`<section class="fb-group">
  <h3>Revisión de plantas</h3><div class="fb-grid">
  ${journalCard("L1","Hospederas",live?progress("L1",h):h+" plantas"+(r?" + 1 reserva":""),act("L1"),stage(["L1"]))}
  ${journalCard("F1","Centinelas",live?progress("F1",units):units+" plantas · Floración",act("F1"),stage(["F1"]))}</div></section>`}`;
@@ -9307,12 +9754,19 @@ function advanceJourney(s,at=Date.now()){
  return true;
 }
 function repaintJourney(s){
- if(routeSelected()||view==="home"){render();return}
+ if(routeSelected()||view==="home"){
+   const keep=!!app.querySelector(".path-history[open]");
+   render();
+   if(keep&&app.querySelector(".path-history"))app.querySelector(".path-history").open=true;
+   if(routeSelected()&&s.journey?.stop&&!modal.open)window.scrollTo(0,0);
+   return;
+ }
  const quick=app.querySelector(".fb-return");
  if(quick)quick.outerHTML=activeLink(s);
  updateWalkText(s);
 }
 function routeTick(){
+ if(view==="rehearsal"&&trial){tickTrial();return}
  if(!db||!storageOK||restoring)return;
  const s=S();
  if(s&&advanceJourney(s))repaintJourney(s);
@@ -9331,7 +9785,7 @@ function adjustJourney(action){
   return;
  }
  if(!s||!opened(s)||s.end||s.cancelled)return;
- if(advanceJourney(s,at)){repaintJourney(s);if(action!=="add")return}
+ if(advanceJourney(s,at)){repaintJourney(s);if(action!=="add"||!routeLive(s))return}
  if(app.querySelector('form[data-dirty="yes"]'))return toast("Guarda los cambios antes de iniciar el recorrido.");
  prepareCues();
  if(action==="start"){
@@ -9390,7 +9844,7 @@ function refreshDevice(){
  const caption=d.querySelector(".walk-when");
  const str=(f.elements.date.value?prettyDate(f.elements.date.value):"Fecha")+" · "+(f.elements.start.value||"Hora");
  if(caption.textContent!==str)caption.textContent=str;
- const source=auto?"Hora del dispositivo":d.closest(".day-card")?"Inicio":"Hora corregida",origin=d.querySelector(".walk-origin");
+ const source=auto?"Automática":d.closest(".day-card")?"Inicio":"Hora corregida",origin=d.querySelector(".walk-origin");
  if(origin.textContent!==source)origin.textContent=source;
 }
 document.addEventListener("visibilitychange",()=>{routeTick();keepScreen()});
@@ -9405,6 +9859,14 @@ function updateWalkText(s){
  const set=(q,str)=>{for(const el of app.querySelectorAll(q))if(el.textContent!==str)el.textContent=str};
  set("[data-walk-total]",fieldTimerText(total));
  set("[data-walk-left]",guideTime(LEG-age));
+ set("[data-over]",fieldTimerText(Math.max(0,age-LEG)));
+ const liveCard=app.querySelector(".path-watch");
+ if (liveCard && !j.stop) {
+    const near=age>=LEG-30000&&!p.extend&&!p.hold;
+    liveCard.classList.toggle("imminent",near);
+    set("[data-upnext]",near?"En breve":"Después");
+ }
+ 
  set("[data-walk-now]",hhmm(at));
  const bar=app.querySelector("[data-walk-bar]");
  if(bar){const amount=Math.max(0,Math.min(1,age/LEG));bar.style.transform="scaleX("+amount+")";bar.parentElement.setAttribute("aria-valuenow",String(Math.round(amount*100)))}
@@ -9437,38 +9899,169 @@ function stepPlan(s){
 function walkHeader(cues){
  return `<div class="walk-head"><h2>Recorrido de adultas</h2>${cues?cueControl():""}</div>`;
 }
-function walkBody(s){
+function journeyFeed(s,demo=false){
+ const entries=routeKeys.flatMap(k=>s[k].map(r=>({k,r}))).sort((a,b)=>
+   (b.r.routeStep||0)-(a.r.routeStep||0)||String(b.r.time).localeCompare(String(a.r.time))||String(b.r.created||"").localeCompare(String(a.r.created||"")));
+ const groups=new Map();
+ for(const {k,r} of entries){
+   const key=k+"-"+(r.batchId||r.id);
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push({k,r});
+ }
+ const row=list=>{
+   const {k,r}=list[0],n=k==="A1"?list.length:r.sightingCount;
+   const place=k==="A1"?r.segment||"Caminata":k==="P2"?"Bosque · P2":"Jardín · P1";
+   const kind=r.taxon==="Dp"?(n===1?"monarca":"monarcas"):"por identificar";
+   const qual=list.some(({r})=>r.possibleDuplicate==="confirmed"||r.duplicateDecision==="excluded")?" · Repetición":list.some(({r})=>r.possibleDuplicate==="yes")?" · Revisar":"";
+   const act=Array.isArray(r.behavior)?r.behavior.map(x=>adultConduct[x]).join(", "):r.behaviorText;
+   const short=`<time>${E(r.time)}</time><span><b>${E(n||"")} ${kind} · ${E(place)}</b><small>${E(act||"Sin conducta")+qual}</small></span>`;
+   if(demo)return `<div class="fake-row">${short}</div>`;
+   return `<details><summary>${short}${sign("next",16)}</summary>${list.map(({k,r})=>`<div class="feed-edit"><span>${E(r.routePlace||place)}<br>${k==="A1"?({H:"Hembra",M:"Macho","?":"Sexo sin determinar"}[r.sex]||""):E(r.sightingCount||"")+" juntas"}${r.photos?.length?" · Con foto":""}</span>
+    ${B("Editar","edit:"+k+":"+r.id,"small")}${s.series==="practice"?B("Borrar","deleteRecord:"+k+":"+r.id,"small danger"):""}</div>`).join("")}</details>`;
+ };
+ return `<div class="field-feed">${[...groups.values()].map(row).join("")}</div>`;
+}
+function fieldHistory(s,demo=false){
+ const count=new Set(routeKeys.flatMap(k=>s[k].map(r=>k+"-"+(r.batchId||r.id)))).size;
+ return `<details class="path-history"><summary>${sign("book",19)} Avistamientos <b>${count}</b></summary>
+ ${count?journeyFeed(s,demo):'<p>Todavía no hay avistamientos. Confirma los ceros al terminar.</p>'}</details>`;
+}
+function watchAction(label,action,icon,theme=""){
+ return `<button type="button" class="${theme}" data-act="${action}">${icon?fieldSign(icon,18):""}${E(label)}</button>`;
+}
+function watchCard(s,demo=false){
  const j=s.journey,p=j?.parts.at(-1),pos=p?j.parts.length-1:0,step=legs[pos],k=step.k,isPoint=fixedPoint(k);
- const held=!!p?.hold,busy=!!j,late=!!p?.extend;
- const heading=!busy?"Acceso · Inicio de ruta":held?"Recorrido en pausa":late?"Sigue caminando":step.title;
- const arrival=late?legs[pos+1].place:"";
- const next=busy?(late?"Al llegar a "+arrival:held?"Después · "+step.next:hhmm(p.start+p.gap+LEG)+" · "+step.next):"3 tramos y 2 puntos de 10 min";
- const msg=!busy?"El reloj guía las cinco etapas.":held?(isPoint?"La pausa interrumpe el conteo continuo. Se revisará como parcial.":"El tiempo en pausa se descuenta del recorrido."):isPoint?"Observa en un radio de 5 m. Registra las que veas juntas.":"Registra solo dentro de la banda del transecto.";
- return `<div class="transect-dashboard walk-shell">${walkHeader(true)}
- <section class="walk-clock ${isPoint?"at-point":""} ${held?"is-held":""}" aria-label="Cronómetro del recorrido">
-  <div class="walk-context"><span>${fieldIconNav(step.icon)} ${busy?"Etapa "+(pos+1)+" de 5 · "+(isPoint?step.place:"Caminata"):"Transecto T1 · 550 m"}</span>
-    <span>${busy?(held?"Pausa":"Inicio "+hhmm(j.started)):sign("time",14)+" <span data-walk-now>"+hhmm(Date.now())+"</span>"}</span></div>
-  <h3 role="status">${heading}</h3>
-  <div class="walk-digits"><strong data-walk-total>${fieldTimerText(journeyTotal(j))}</strong><span>/ 50:00</span>
-   ${busy&&!late?`<div class="walk-rem"><b data-walk-left>${guideTime(LEG-stageTime(p))}</b><small>tiempo restante</small></div>`:""}</div>
-  <div class="walk-track" role="progressbar" aria-label="Progreso de esta etapa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-walk-bar></span></div>
-  <div class="walk-next">${busy&&!late?sign("arrow",16):sign("time",15)} <span>${E(next)}</span></div>
-  <div class="walk-controls">
-   ${busy?B(held?"Reanudar":"Pausar","journey:pause","pause")+(held?B("Terminar antes","journey:stop","quit"):late?B("Ya llegué · "+legs[pos+1].k,"journey:arrive","arrive"):isPoint&&!s[k].length&&!s.modules[k].samples.length?B("Aún no llego","journey:late","late"):""):B("Iniciar recorrido","journey:start","arrive")}
-  </div>
- </section>
- ${walkStrip(j)}
- ${busy&&!held?`<button type="button" data-act="journey:add" class="primary t1-add">${sign("add",21)}Registrar avistamiento</button>`:""}
- <p class="walk-note">${E(msg)}</p>
- ${isPoint&&!held?`<details class="t1-protocol pt-quick"><summary>Conteo rápido · ${k}</summary>${pointSamples(s,k)}</details>`:""}
- ${busy?walkMetrics(s)+transectRecords(s,k):""}
- ${stepPlan(s)}
- <details class="t1-protocol"><summary>Protocolo y avisos</summary><p>Durante la caminata cubre 2.5 m a cada lado, 5 m al frente y hasta 5 m de altura. El registrador va unos 5 m detrás. Evita contar dos veces al mismo individuo. Fuera de la banda, usa Incidentales.</p>
- <p>En cada punto observa 10 min continuos. El máximo simultáneo se conserva por separado. La ausencia requiere una búsqueda y confirmación.</p>
- <p>Mantén la app visible. Los avisos sonoros y la vibración dependen del dispositivo. El reloj sigue contando si la pantalla se apaga. Al volver, revisa la etapa actual.</p></details>
- ${!busy?B("Transcribir un recorrido anterior","reviewRoute:A1","walk-link"):""}
+ const held=!!p?.hold,late=!!p?.extend,age=stageTime(p);
+ const heading=held?"Recorrido en pausa":late?"Sigue hasta "+(pos===0?"el bosque":"el jardín"):["Camina al bosque","Observa en el bosque","Camina al jardín","Observa en el jardín","Regresa al acceso"][pos];
+ const next=["Detente en el bosque · P2","Camina al jardín","Detente en el jardín · P1","Regresa al acceso","Revisa el recorrido"][pos];
+ const extra=j.parts.reduce((n,a,i)=>n+(a.stop?Math.max(0,stageTime(a)-LEG):0),0);
+ const hint=held?(isPoint?"Al pausar se interrumpe el conteo continuo y el punto se revisará como parcial.":"El tiempo en pausa se descuenta del recorrido."):isPoint?"Mira a 5 m a tu alrededor. Cuenta las que ves juntas.":"Observa 2.5 m a cada lado, 5 m al frente y 5 m de altura.";
+ const controls=watchAction(held?"Reanudar":"Pausar",demo?"trial:hold":"journey:pause",held?"play":"pause","hold-btn")+
+ (demo?watchAction(pos===4?"Terminar":"Siguiente","trial:next","next","second-btn"):
+   held?watchAction("Terminar antes","journey:stop","","quit"):
+   late?watchAction("Ya llegué · "+legs[pos+1].k,"journey:arrive","pin","arrive"):
+   isPoint&&!s[k].length&&!s.modules[k].samples.length?watchAction("Aún no llego","journey:late","walk","late"):"");
+ return `<div class="watch-main">
+  <div class="watch-top">${demo?`<span class="trial-pill">Prueba · 50 s</span><button data-act="trial:exit" type="button">Salir ${sign("cross",18)}</button>`:`<span>Recorrido de adultas</span>${cueControl()}`}</div>
+  <section class="walk-clock path-watch ${isPoint?"at-point":"walking"} ${held?"is-held":""}" data-leg="${pos+1}" aria-label="Guía del recorrido">
+   <div class="watch-place">${fieldSign(isPoint?(pos===1?"wood":"flower"):pos===4?"flag":"walk",19)} ${isPoint?"Punto fijo · "+k:"Caminata"} <span>Etapa ${pos+1} de 5</span></div>
+   <h2 role="status">${heading}</h2>
+   <div class="watch-time"><div><strong ${late?"data-over":"data-walk-left"}>${late?fieldTimerText(age-LEG):guideTime(LEG-age)}</strong><small>${late?"extra de caminata":held?"para continuar la etapa":"restantes en esta etapa"}</small></div>
+    <div class="watch-actions">${controls}</div></div>
+   <div class="walk-track" role="progressbar" aria-label="Progreso de esta etapa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-walk-bar></span></div>
+   <div class="watch-next">${late?"Al llegar, toca «Ya llegué» para iniciar los 10 min de observación.":held?"Reanuda cuando puedas continuar.":`<span data-upnext>Después</span>${sign("arrow",16)}<b>${next}</b>${demo?"":`<time>${hhmm(p.start+p.gap+LEG)}</time>`}`}</div>
+  </section>
+  <div class="watch-road">${pathSteps(j)}
+    <div class="road-base">${sign("time",15)}<span>Tiempo total</span><b data-walk-total>${fieldTimerText(journeyTotal(j))}</b>${late?"":"/ "+fieldTimerText(5*LEG+extra)}
+    <small>${demo?"1 s = 1 min":"Inicio "+hhmm(j.started)}</small></div></div>
+  ${held?`<div class="hold-help">${hint}</div>`:`<div class="watch-add"><button type="button" class="primary t1-add" data-act="${demo?"trial:add":"journey:add"}">${sign("add",24)} Registrar avistamiento</button>
+    <div id="shotReceipt" role="status" hidden></div><p>${hint}</p></div>`}
  </div>`;
 }
+function walkBody(s){
+ const j=s.journey,k=j&&legs[j.parts.length-1].k;
+ if(!j)return `<div class="transect-dashboard walk-shell">${walkHeader(true)}
+ <section class="walk-clock start-clock"><p>Transecto T1 · ${E(s.config.length||"550")} m</p><h3>50 min de recorrido</h3><p>Camina tres tramos y detente en el bosque y el jardín. Cada etapa dura 10 min.</p>${B("Iniciar recorrido","journey:start","primary")}</section>
+ ${pathSteps(null)}${stepPlan(s)}${B("Transcribir un recorrido anterior","reviewRoute:A1","walk-link")}</div>`;
+ return `<div class="transect-dashboard walk-shell on-path">${watchCard(s)}
+ <section class="live-counts">${walkMetrics(s)}${fieldHistory(s)}</section>
+ <details class="t1-protocol tools-field"><summary>Detalles del recorrido</summary>
+ ${fixedPoint(k)&&!j.parts.at(-1).hold?`<details class="pt-quick"><summary>Conteos adicionales · ${k}</summary><p>La ficha ya registra el grupo. Usa este control solo para añadir otro conteo simultáneo. Un máximo positivo requiere un avistamiento de respaldo.</p>${pointSamples(s,k)}</details>`:""}
+ ${stepPlan(s)}
+ <p>La persona que registra camina unos 5 m detrás. Evita contar dos veces al mismo individuo. Las observaciones fuera de la banda se guardan en Incidentales.</p>
+ ${B("Registrar incidental","tab:INC","walk-link")}
+ <p>En cada punto observa 10 minutos continuos. Se conserva el máximo de monarcas vistas juntas en cada punto, separado del total en caminata.</p>
+ <p>El reloj guía por tiempo. Mantén la app visible para recibir los avisos. El sonido y la vibración dependen del equipo.</p>
+ </details></div>`;
+}
+
+
+// Prueba efímera. Su reloj, sus formularios y sus datos viven fuera del cuaderno.
+let trial=null;
+function trialAt(){
+ return Math.min(5*LEG,trial.elapsed+(trial.hold?0:Math.max(0,Date.now()-trial.from)*60));
+}
+function tickTrial(force=false){
+ if(!trial||view!=="rehearsal"||!storageOK||restoring)return;
+ const elapsed=trialAt(),step=Math.floor(elapsed/LEG),t=Date.now();
+ const switched=step!==trial.pos;
+ if(!force&&!switched&&modal.open)return;
+ if(switched&&trial.pos>=0&&!document.hidden)soundCue(step===5);
+ trial.pos=step;
+ const parts=[];
+ for(let n=0;n<=Math.min(4,step);n++){
+  const start=t-elapsed+n*LEG;
+  parts.push({start,gap:0,...(n<step?{stop:start+LEG}:trial.hold?{hold:t}:{})});
+ }
+ trial.journey={started:t-elapsed,parts,stop:step===5?t:0};
+ if(switched||force)renderRehearsal();
+ if(step<5)updateWalkText(trial);
+}
+function renderRehearsal(){
+ if(!trial)return;
+ if(trial.pos===5){
+  app.innerHTML=`<div class="walk-shell trial-finish"><div class="watch-top"><span class="trial-pill">Fin de la prueba</span>${B("Salir","trial:exit")}</div>
+  <div class="walk-finish"><div><strong>Completaste la ruta</strong><small>30 min a pie · 20 min en puntos fijos</small></div><b>50:00</b></div>
+  ${pathSteps(trial.journey)}${walkMetrics(trial)}${fieldHistory(trial,true)}
+  <p>Los datos de esta prueba se descartan al salir. El recorrido de campo usa el tiempo real.</p>
+  ${B("Volver al inicio","trial:exit","primary") + B("Repetir la prueba","trial:begin","walk-link")}</div>`;
+  return;
+ }
+ app.innerHTML=`<div class="transect-dashboard walk-shell on-path">${watchCard(trial,true)}<section class="live-counts">${walkMetrics(trial)}${fieldHistory(trial,true)}</section><p class="trial-info">El reloj de prueba se detiene mientras llenas la ficha. Los datos se descartan al salir.</p></div>`;
+}
+function trialControl(action){
+ if(action==="begin"){
+  if(db.sessions.some(x=>activeJourney(x)))return toast("Ya hay un recorrido en curso.");
+  prepareCues();
+  trial={pos:-1,elapsed:0,hold:false,from:Date.now(),config:{},A1:[],P1:[],P2:[],L1:[],F1:[],series:"practice",type:"BRIEF",modules:{P1:mod(),P2:mod(),A1:mod()}};
+  view="rehearsal";document.body.classList.remove("is-home","in-field");document.body.classList.add("guide-now");document.body.dataset.view=view;
+  tickTrial(true);window.scrollTo(0,0);return;
+ }
+ if(!trial||view!=="rehearsal")return;
+ if(action==="exit"){trial=null;goHome();return}
+ tickTrial();
+ if(trial.pos===5)return;
+ const at=trialAt();
+ if(action==="next")trial.elapsed=Math.min(5,trial.pos+1)*LEG;
+ else if(action==="hold"){trial.elapsed=at;trial.hold=!trial.hold}
+ else if(action==="add"&&!trial.hold){
+   trial.elapsed=at;trial.hold=true;openTrialSighting();return;
+ }
+ trial.from=Date.now();tickTrial(true);window.scrollTo(0,0);
+}
+function openTrialSighting(){
+ const pos=trial.pos,k=legs[pos].k;
+ const r={time:"10:"+String(Math.floor(trial.elapsed/60000)).padStart(2,"0"),routeStep:pos+1,routePlace:legs[pos].place,trialOnly:true};
+ modal.innerHTML=`<h2></h2><form id="rowForm">${adultEntry(trial,k,r)}<details class="photo-details" hidden><summary>Sin fotos</summary></details>
+ <div id="rowErr" role="alert"></div><div class="actions sticky"><button type="submit" class="primary">Guardar</button><button type="button" id="closeRow">Cancelar</button></div></form>`;
+ const f=modal.querySelector("#rowForm");
+ modal.showModal();bindAdult(f,k);
+ modal.querySelector("h2").firstChild.nodeValue="Prueba · Avistamiento";
+ f.querySelector(".field-extras").remove();
+ f.querySelector("#closeRow").onclick=()=>modal.close();
+ modal.oncancel=null;
+ modal.addEventListener("close",()=>{
+  if(!trial||view!=="rehearsal")return;
+  trial.hold=false;trial.from=Date.now();tickTrial(true);
+ },{once:true});
+ f.onsubmit=e=>{
+   e.preventDefault();
+   const a=data(f),n=adultCounts(a).reduce((sum,x)=>sum+x.count,0),errs=rowErrors(k,a,r,trial);
+   if(errs.length||n<1||n>21){f.querySelector("#rowErr").textContent=errs[0]||"Revisa la cantidad.";return}
+   const rec={...r,...a,id:uid(),created:now(),sightingCount:n};
+   if(k==="A1"){
+     if(n>1)rec.batchId=uid();
+     for(const x of adultCounts(a))for(let i=0;i<x.count;i++)trial.A1.push({...rec,id:uid(),sex:x.code});
+     trial.lastSegment=a.segment;
+   }else{
+     trial[k].push(rec);
+     if(rec.taxon==="Dp")trial.modules[k].max=String(Math.max(n,num(trial.modules[k].max)));
+   }
+   modal.close();
+ };
+}
+
+
 function reviewPicker(s,picked){
  return `<div class="walk-reviews">
  ${routeKeys.map((k,i)=>{
@@ -9481,14 +10074,14 @@ function reviewScreen(s){
  const j=s.journey,k=reviewing||((mode==="science"||tab!=="A1")?tab:null),m=s.modules.A1;
  const finished=j?.stop,canReturn=!j&&!routeUsed(s)&&!s.end;
  return `<div class="transect-dashboard walk-shell walk-review">${walkHeader(false)}
- ${finished?`<div class="walk-finish"><div><strong>${j.complete?"Fin del recorrido":"Recorrido interrumpido"}</strong><small>${hhmm(j.started)} – ${hhmm(j.stop)} · ${m.effective} min a pie</small></div><b>${fieldTimerText(journeyTotal(j))}</b></div>${walkStrip(j)}`:""}
+ ${finished?`<div class="walk-finish"><div><strong>${j.complete?"Fin del recorrido":"Recorrido interrumpido"}</strong><small>${hhmm(j.started)} – ${hhmm(j.stop)} · ${m.effective} min a pie</small></div><b>${fieldTimerText(journeyTotal(j))}</b></div>${pathSteps(j)}`:""}
  ${canReturn?B("Volver al reloj","tab:A1","walk-link"):""}
  ${walkMetrics(s)}
  ${!k&&finished?groupReview(s):!finished?'<p class="walk-note">Revisa o transcribe las observaciones y los horarios reales.</p>':""}
  ${finished?`<details class="t1-protocol walk-edit" ${k||!j.complete?"open":""}><summary>Revisar fichas o corregir datos</summary>${reviewPicker(s,k)}</details>`:reviewPicker(s,k)}
  ${k?`<section class="walk-inspect"><h3>${k==="A1"?"Caminata":fieldNames[k]}</h3>${B("Añadir avistamiento","add:"+k,"walk-manual")}${transectRecords(s,k)}
  ${fixedPoint(k)?`<details class="t1-protocol pt-quick"><summary>Instantes del punto</summary>${pointSamples(s,k)}</details>`:""}</section>`:""}
- ${!k&&finished?stepPlan(s):""}
+ ${!k&&finished?fieldHistory(s)+stepPlan(s):""}
  ${!k&&finished&&routeKeys.every(key=>s.modules[key].status)?B(s.type==="BRIEF"?"Ver resultados":"Ir a hospederas",s.type==="BRIEF"?"tab:QA":"tab:L1","primary"):""}
  </div>${k?(k==="A1"?walkingEffort():pointEffort(k)):""}`;
 }
@@ -9529,15 +10122,6 @@ function activeLink(s){
  if(tab!=="QA"&&s.journey?.stop&&!routeKeys.every(k=>s.modules[k].status))return B("Recorrido finalizado · Revisar","tab:A1","fb-return");
  return "";
 }
-function launchRoute(s) {
- const live=opened(s),ongoing=activeJourney(s),done=!!s?.journey?.stop;
- const label=routeLive(s)?"Etapa "+stageNumber(s)+" de 5 · "+legs[stageNumber(s)-1].place:done?"Revisar observaciones y tiempos":"3 tramos y 2 puntos fijos";
- const act=live?"tab:A1":s?"tab:M0":"intro:A1";
- return `<section class="fb-group"><h3>Monitoreo de adultas <small>${sign("time",15)}50 min</small></h3>
- <button type="button" class="walk-tile" data-act="${act}"><span class="walk-picture fb-scenery"><i class="landscape river"></i></span><span class="walk-caption"><strong>${ongoing?"Recorrido en curso":"Recorrido de adultas"}</strong><small>${E(label)}</small></span>${sign("next",18)}</button></section>`;
-}
-
-
 function groupEffort(s){
  const z=s.journey;
  if(!z?.complete||z.parts.length!==5||routeKeys.some(k=>s.modules[k].status)||s.series!=="practice")return null;
@@ -9616,7 +10200,7 @@ function showHome() {
   app.innerHTML =cover(s)+fieldMenu(s)+homeTools(s)+
     '<details id="history" class="admin-panel"><summary><span class="fb-history">'+sign("archive",18)+'Jornadas guardadas (' +
     db.sessions.length +
-    ') y catálogos</span></summary><div class="actions">' +
+    ') </span></summary><div class="actions">' +
     B("Nueva jornada", "new", "primary") +
     B("Catálogos", "config") +
     B("Exportar", "export") +
@@ -9646,7 +10230,7 @@ function showHome() {
           .join("")
       : '<p class="muted">Sin jornadas guardadas.</p>') +
     "</details>" +
-    '<p class="practice-note">Los registros de práctica se guardan en este equipo y quedan fuera de la serie científica.</p>' +
+    '<p class="practice-note">Práctica · Los datos se guardan en este equipo, fuera de la serie científica.</p>' +
     '<div class="support"><img src="./instituciones.png" alt="Proyecto ejecutado por CECA Matos con el apoyo de Monarch Butterfly Fund" width="1050" height="300"></div>';
 }
 function explainModule(k) {
@@ -9667,7 +10251,7 @@ function explainModule(k) {
   document.getElementById("closeIntro").onclick = () => modal.close();
   document.getElementById("startIntro").onclick = () => {
     modal.close();
-    newSession();
+    newSession(adultModule(k)?"A1":k);
   };
 }
 function visitTab(k) {
@@ -9695,16 +10279,21 @@ function render() {
   document.body.classList.toggle("is-home", view === "home");
   document.body.classList.toggle("in-field", view==="session" && mode==="field");
   document.body.dataset.view=view;
-  if (view === "home") showHome();
+  document.body.classList.toggle("guide-now",view==="rehearsal"||(routeSelected()&&mode==="field"&&routeLive(S())));
+  if(view==="rehearsal")renderRehearsal();
+  else if (view === "home") showHome();
   else if (view === "config") configView();
   else if (view === "guide") showGuide();
   else if (view === "export") exportView();
   else sessionView();
-  if (selected) sessionStorage.setItem("monarcaActive", selected);
+  if (openDraft) {
+    if(openDraft.previous)sessionStorage.setItem("monarcaActive",openDraft.previous);
+    else sessionStorage.removeItem("monarcaActive");
+  }else if (selected) sessionStorage.setItem("monarcaActive", selected);
   else sessionStorage.removeItem("monarcaActive");
   statusSaved();
   updateTimers();
-  if(S())updateWalkText(S());
+  if(S()&&view!=="rehearsal")updateWalkText(S());
   keepScreen();
 }
 function weatherMark(v) {
@@ -9732,7 +10321,7 @@ function fieldArt(x,y,w,h){
 }
 function fieldSymbol(name,v){
   if(v==="NA")return weatherMark(v);
-  if(name==="type")return fieldArt(v==="FULL"?488:46,299,320,75);
+  if(name==="type")return v==="FULL"?fieldSign("flower",22):fieldSign("pair",22);
   if(v==="partly")return weatherMark(v);
   if(name==="start_sky")return fieldArt(({clear:75,partly:239,overcast:424,fog:610})[v],975,91,56);
   if(name==="start_wind"){
@@ -9752,25 +10341,26 @@ function openingScreen(s,editing=false) {
   <h3 id="fb-title">Nueva jornada <small>Jilotepec, Ver.</small></h3>
   <input type="hidden" name="site" value="${E(s.site)}"><input type="hidden" name="location" value="${E(s.location || s.config.location || empty().config.location)}">
   <div class="meta"><details class="walk-device" data-mode="${editing?"manual":"auto"}">
-   <summary>${sign("time",16)}<strong class="walk-when">${E(prettyDate(s.date))} · ${E(s.start)}</strong> <span class="walk-origin">${editing?"Inicio guardado":"Hora del dispositivo"}</span></summary>
+   <summary>${sign("time",16)}<strong class="walk-when">${E(prettyDate(s.date))} · ${E(s.start)}</strong> <span class="walk-origin">${editing?"Inicio guardado":"Automática"}</span></summary>
    <div><label>Fecha<input type="date" name="date" value="${E(s.date)}"></label>
    <label>Inicio<input type="time" name="start" min="${sessionMin(s)}" max="${sessionLimit(s)}" value="${E(s.start)}"></label></div>
    <button type="button" ${editing?"hidden":""}>Volver a la hora automática</button>
    </details>
-  ${roster("observer","Observador")}${roster("recorder","Registro")}</div>
-  ${picks("type","Modalidad",[["BRIEF","Adultas","Visita de 1 h 30 min","Transecto y dos puntos fijos"],["FULL","Integral","Visita de 2 h 30 min","Adultas, hospederas y centinelas"]],s.type)}
-  <div class="annual">Adultas · 30 min de caminata y 20 min en puntos fijos</div>
+  <details class="day-team"><summary>${fieldSign("people",17)} Equipo <span></span></summary>
+   <div>${roster("observer","Observador")}${roster("recorder","Registro")}</div></details></div>
+  ${picks("type","Modalidad",[["BRIEF","Solo adultas","Recorrido","Clima y recorrido"],["FULL","Integral","Con plantas","Incluye plantas"]],s.type)}
+  <div class="annual">El recorrido dura 50 min.</div>
   <h3>Clima al inicio</h3>
-  <div class="climate"><label>Temp. a la sombra<select name="start_temp">${opt(tempOptions(w.start_temp),w.start_temp).replace("Selecciona / sin dato","Sin dato")}</select></label>
-  <label>Fuente<select name="start_tempSource">${opt(keepOptions(sourceOptions,w.start_tempSource),w.start_tempSource).replace("Selecciona / sin dato","Elegir").replace("Termómetro a la sombra (preferido)","Termómetro").replace("Aplicación de clima (estimación externa)","App de clima")}</select></label>
+  <div class="climate"><label>Temp. (°C)<select name="start_temp" aria-label="Temperatura a la sombra en °C">${opt(tempOptions(w.start_temp),w.start_temp).replace("Selecciona / sin dato","Elegir")}</select></label>
+  <label>Fuente<select name="start_tempSource">${opt(keepOptions(sourceOptions,w.start_tempSource),w.start_tempSource).replace("Selecciona / sin dato","Elegir").replace("Termómetro a la sombra (preferido)","Termómetro").replace("Aplicación de clima (estimación externa)","App de clima").replace("Estación meteorológica cercana","Estación").replace("Sin medición disponible","Sin dato")}</select></label>
   <label>Humedad (%)<input type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="Opcional" name="start_humidity" value="${E(w.start_humidity??"")}"></label></div>
   ${picks("start_rain","Precipitación",rainOptions(w.start_rain),w.start_rain)}
   ${picks("start_sky","Cielo",[["clear","Despejado"],["partly","Sol y nubes"],["overcast","Nublado"],["fog","Niebla"],["NA","Sin evaluar"]],w.start_sky)}
-  ${picks("start_wind","Viento · Beaufort",[["0","0 · Calma"],["1","1 · Brisa muy leve"],["2","2 · Brisa ligera"],["3","3 · Brisa suave"],[">3",">3 · Ramas en movimiento"],["NA","Sin evaluar"]],w.start_wind)}
+  ${picks("start_wind","Viento · Beaufort",[["0","0 · Calma"],["1","1 · Muy leve"],["2","2 · Ligera"],["3","3 · Suave"],[">3","4 o más"],["NA","Sin evaluar"]],w.start_wind)}
   <label><span id="opHint"></span><textarea name="start_note" aria-label="Notas de campo" placeholder="Notas opcionales" rows="1">${E(w.start_note||"")}</textarea></label>
   <div id="opWeather" role="status"></div><div id="m0Err" role="alert" tabindex="-1"></div>
   <button type="submit" id="opSave">Iniciar recorrido</button>
-  ${editing?"":'<button type="submit" id="saveOnly">Solo guardar apertura</button>'}
+  ${editing?"":'<button type="submit" id="saveOnly">Guardar sin iniciar el reloj</button>'}
   ${canCancel(s)?B("Registrar visita cancelada","cancelVisit","small"):""}
   <footer>CECA Matos · Con el apoyo del Monarch Butterfly Fund</footer></form>`;
 }
@@ -9778,20 +10368,36 @@ function setupOpening(form){
   const get=id=>form.querySelector("#"+id), error=get("m0Err"), status=get("opWeather");
   function check(){
     const a=data(form), alerts=[];
+    const teammates=form.querySelector(".day-team summary span");
+    if(teammates)teammates.textContent=[a.observer||"Observador",a.recorder||"Registro"].join(" · ");
+    if(teammates&&a.observer===a.recorder)teammates.closest("details").open=true;
+    const missingParts=[
+      !a.start_tempSource&&"fuente",a.start_tempSource!=="No disponible"&&!a.start_temp&&"temperatura",
+      !a.start_rain&&"lluvia",!a.start_sky&&"cielo",!a.start_wind&&"viento"
+    ].filter(Boolean);
+    for(const key of ["start_wind","start_sky","start_rain"]){
+      form.querySelector(".op-"+key)?.classList.toggle("picked",!!a[key]);
+    }
     error.textContent="";
     const missing=a.start_tempSource==="No disponible"||[a.start_rain,a.start_sky,a.start_wind].includes("NA");
     const appSource=a.start_tempSource==="Aplicación meteorológica";
     get("opHint").textContent=[appSource?"Indica app, hora y localidad.":"",missing?"Explica los datos faltantes.":""].join(" ").trim();
-    if(a.start && !inRange(a.start,"10:00","14:00")) alerts.push("Horario de adultas de 10:00 a 14:00.");
+    if(a.start && !inRange(a.start,"10:00","14:00"))alerts.push("Fuera de 10 a 14 h. La práctica se marcará como parcial.");
+    else if(a.start>"13:10"&&!form.classList.contains("day-card")&&form.querySelector(".walk-device")?.dataset.mode==="auto")alerts.push("Alguna etapa terminará después de las 14 h.");
     if(a.start_rain && !["NA","no"].includes(a.start_rain)) alerts.push("Hay precipitación.");
     if(a.start_wind===">3")alerts.push("Viento superior a 3 Beaufort.");
     if(isNum(a.start_temp)&&(+a.start_temp<16||+a.start_temp>35))alerts.push("Temperatura fuera de 16–35 °C.");
     const ok=!!a.start&&!alerts.length&&!missing&&adultWeather({weather:a})&&weatherReady({weather:a},"start")&&(!appSource||a.start_note.trim())&&form.checkValidity();
     status.className=ok?"apt":alerts.length?"warn":"";
-    status.textContent=ok?"✓ Condiciones aptas para el conteo de adultas":alerts.length?alerts.join(" ")+" Revisa antes de contar adultas.":missing?"Condiciones sin verificar. Documenta lo que falta.":"Completa los datos para verificar las condiciones.";
+    status.textContent=ok?"✓ Condiciones aptas para observar adultas":alerts.length?alerts.join(" "):missing?"Explica en notas qué datos faltan.":missingParts.length===5?"Indica la temperatura, su fuente y el clima.":missingParts.length?"Completa "+missingParts.join(", ")+".":appSource&&!a.start_note.trim()?"Anota la app, la hora y la localidad.":"Verifica los datos del clima.";
     const editing=form.classList.contains("day-card"),manual=form.querySelector(".walk-device")?.dataset.mode==="manual";
-    get("opSave").textContent=editing?"Actualizar apertura":manual?"Guardar apertura":"Iniciar recorrido";
-    if(get("saveOnly"))get("saveOnly").hidden=manual;
+    get("opSave").textContent=editing?"Actualizar apertura":manual?"Guardar apertura":"Iniciar recorrido · 50 min";
+    const area=a.type==="FULL"&&openDraft?.destination;
+    const plants=area==="L1"||area==="F1";
+    const plan=form.querySelector(".annual");
+    if(plan)plan.textContent=plants?"El recorrido se puede iniciar después.":"Recorrido de 50 min · Visita estimada de "+(a.type==="FULL"?"2 h 30":"1 h 30")+" min";
+    if(plants)get("opSave").textContent=area==="L1"?"Ir a hospederas":"Ir a centinelas";
+    if(get("saveOnly"))get("saveOnly").hidden=manual||plants;
   }
   const submit=form.onsubmit;
   form.onsubmit=e=>{submit(e);if(form.isConnected&&error.textContent)error.focus()};
@@ -10033,6 +10639,7 @@ function xlsx() {
 document.getElementById("topHome").onclick = () => {
   if (!db || !storageOK) return;
   if (modal.open) return toast("Cierra o guarda la ficha primero.");
+  if(view==="rehearsal")return trialControl("exit");
   if (app.querySelector('form[data-dirty="yes"]') && !confirm("Hay cambios sin guardar. ¿Volver al inicio?"))
     return;
   goHome();
@@ -10060,6 +10667,8 @@ app.addEventListener("click", (e) => {
     !confirm("Hay cambios sin guardar. ¿Salir de esta ficha sin conservarlos?")
   )
     return;
+  if(a==="trial")return trialControl(k);
+  if(a==="fieldHelp")return explainModule("A1");
   if(a==="confirmWalk")return confirmWalk();
   if(a==="journey")return adjustJourney(k);
   if(a==="reviewRoute"){
@@ -10164,7 +10773,7 @@ async function prepareOffline() {
     await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
     await navigator.serviceWorker.ready;
     const verify = async () => {
-      const key = "ceca-monarca-pages-beta-4.3-recorrido:" + new URL("./", location.href).pathname;
+      const key = "ceca-monarca-pages-beta-4.4-campo:" + new URL("./", location.href).pathname;
       const found = await caches.match(new URL("./cuaderno.html", location.href).href, { cacheName: key });
       info.classList.toggle("ready", !!found);
       info.textContent = found
