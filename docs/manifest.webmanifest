@@ -3,11 +3,11 @@
   "name": "Observatorio Monarca del Bosque de Niebla · CECA Matos",
   "short_name": "Monarca CECA",
   "lang": "es-MX",
-  "start_url": "./cuaderno.html?v=41",
+  "start_url": "./cuaderno.html?v=42",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f6ef",
-  "theme_color": "#104936",
+  "background_color": "#faf9f3",
+  "theme_color": "#124e3e",
   "icons": [
     {
       "src": "./monarca-192-bosque.png",
