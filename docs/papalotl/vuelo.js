@@ -69,12 +69,12 @@
  function resume(){close();audio()}
  function help(){
   if(s)suspend();
-  const body='<p class="how"><strong>Vuela a tu manera.</strong> Arrastra para dirigir y suelta para frenar. También puedes tocar una flor. Usa la vista aérea para orientarte.</p>'+
-  '<p class="how"><strong>Observa los pétalos.</strong> Una mantis puede asomarse entre las hojas o una araña puede bajar por un hilo. Al ver el aviso, usa <strong>Impulso</strong> para esquivarla y ganar el doble por esa flor.</p>'+
-  '<p class="how">También puedes subir o alejarte. Si te alcanza, pierdes la racha y conservas el néctar. Cada flor recarga tu impulso.</p>'+
-  '<p class="how"><strong>Elige seis flores.</strong> Después, pósate en un algodoncillo turquesa para dejar un huevo. En vuelo libre puedes seguir explorando.</p>'+
+  const body='<p class="how"><strong>Gira 360°.</strong> Arrastra hacia los lados para girar, hacia arriba para avanzar o hacia abajo para retroceder. La cámara te sigue desde atrás.</p>'+
+  '<p class="how"><strong>Toca una flor o una hoja.</strong> La monarca se posa y pliega las alas. Pulsa Despegar, avanza o toca otra planta para volver a volar.</p>'+
+  '<p class="how"><strong>Esquiva con Impulso</strong> para ganar el doble. Si te atrapan, pulsa Aletear varias veces. Con tres aleteos abres las patas de la mantis y con cuatro rompes la telaraña. Si se acaba el tiempo, pierdes la racha y conservas el néctar.</p>'+
+  '<p class="how"><strong>Visita seis flores.</strong> Después, pósate en un algodoncillo turquesa para dejar un huevo. En vuelo libre puedes seguir explorando.</p>'+
   '<p class="how"><strong>Reto de 90 s.</strong> El reloj comienza al moverte. Cada segundo que sobre vale 10 puntos.</p>'+
-  (touch?'':'<p class="small">Flechas o WASD para volar · E para subir · Q para bajar · Espacio para impulsarte · C para cambiar de vista · M para el mapa · P para pausar</p>');
+  (touch?'':'<p class="small">A y D para girar · W y S para avanzar y retroceder · E para subir · Q para bajar · Espacio para impulsarte, despegar o aletear · C para cambiar de vista · M para el mapa · P para pausar</p>');
   modal('help','CECA Matos · La Cañada','Cómo jugar',body,s?[['Seguir volando',resume,'play']]:[['Vuelo libre',()=>start(false),'play'],['Reto de 90 s',()=>start(true),'wind']],s?pause:close)
  }
  function home(){
@@ -97,7 +97,7 @@
   if(record){best=s.score;save('mejor90v4',best)}
   let txt=win?'<p>Dejaste un huevo en el algodoncillo. Tu vuelo duró <strong>'+s.elapsed.toFixed(1)+' s</strong>.</p>':'<p>'+(s.pollen<Flight.goal?'Toca las flores doradas para bajar hasta ellas. Cada visita te devuelve el impulso.':'Sigue la luz turquesa. Al llegar, suelta los controles un instante para dejar el huevo.')+'</p>';
   txt+='<div class="numbers"><span><b>'+s.flowers+'</b>Flores</span><span><b>×'+s.record+'</b>Mejor racha</span><span><b>'+s.score+'</b>Puntos</span></div>';
-  if(s.dodged)txt+='<p>Esquivaste '+(s.dodged===1?'una emboscada':s.dodged+' emboscadas')+'.</p>';
+  if(s.dodged)txt+='<p>Escapaste de '+(s.dodged===1?'una emboscada':s.dodged+' emboscadas')+'.</p>';
   if(best)txt+='<p class="record">'+(record?'¡Nuevo récord!':'Mejor puntuación · '+best)+'</p>';
   modal('finish','Reto de 90 s',win?'Otra vida comienza':'Se acabó el tiempo',txt,[[win?'Superar mi marca':'Volver a intentar',()=>start(true),'reset'],['Vuelo libre',()=>start(false),'wind'],['Inicio',home,'homeicon']]);
   suspend()
@@ -157,12 +157,25 @@
  const notes=[440,554.37,659.25,880,1108.7];
  function event(type,p,n){
   switch(type){
+   case 'land':
+    tone(659,.62,.082);tone(988,.85,.054,.12);prior=-1;break;
+   case 'depart':
+    prompt('¡Al vuelo!',.8);break;
+   case 'trap':
+    clear();until=0;prior=-1;
+    $('elevate').setAttribute('aria-pressed','false');$('elevate').title='Vista aérea (C)';
+    tone(330,.46,.25,0,89,'triangle');tone(174,.64,.16,.12,98);break;
+   case 'flap':
+    tone(235+n*105,.24,.19,0,465+n*145);prior=-1;break;
+   case 'freed':
+    clear();chord([440,659,880,1318],.09,.17);
+    prompt(s.streak?'¡Libre! Conservas tu racha':'¡Libre! Vuelve por el néctar',2,'safe');prior=-1;break;
    case 'alert':
     tone(p.hunter==='mantis'?710:940,.14,.14,0,300,'triangle');tone(490,.27,.18,.14,213,'triangle');break;
    case 'escaped':
     tone(620,.29,.15,0,1200);prompt(p.result==='turn'?'¡A salvo! Puedes volver por el néctar':'¡Esquiva!',1.5,'safe');break;
    case 'caught':
-    tone(385,.56,.21,0,87,'triangle');prompt('Te alcanzó · Conservas el néctar',2.1,'amber');break;
+    clear();tone(385,.56,.21,0,87,'triangle');prompt('Fin de la racha · Conservas el néctar',2.1,'amber');break;
    case 'flower':{
     Scene.burst(s,p,n);const f=notes[s.streak-1];chord([f,f*1.5],.068,.18);
     if(s.flowers===1)prompt('¡Néctar! Enlaza flores para sumar más',2.2);
@@ -204,22 +217,44 @@
   put('score',s.score+' pts');put('zone',Canada.marks[s.place][0]);put('height',Math.round(s.h)+' m');
   if(s.timed){put('timer',Math.ceil(s.remaining)+' s');$('timer').classList.toggle('hurry',s.remaining<12)}
   let time=s.t-s.last,streak=time<5.8&&s.streak>0&&s.stage==='play'&&!ready;
-  $('note').hidden=!streak&&!s.danger;
+  const tr=s.trap,perched=!!s.landed;
+  $('struggle').hidden=!tr;
+  $('hud').classList.toggle('trapped',!!tr);
+  $('hud').classList.toggle('roost',perched);
+  $('rise').disabled=$('sink').disabled=$('elevate').disabled=!!tr;
+  if(tr){
+    put('trapTitle',tr.p.hunter==='mantis'?'¡Te atrapó la mantis!':'¡En la telaraña!');
+    put('beatCount',tr.hits+' / '+tr.needed);
+    const bar=$('beats'),state=tr.hits+'-'+tr.needed;
+    if(bar.dataset.step!==state){
+      bar.innerHTML=Array.from({length:tr.needed},(_,i)=>'<i'+(i<tr.hits?' class="lit"':'')+'>'+use('wings')+'</i>').join('');
+      bar.dataset.step=state
+    }
+    $('struggle').style.setProperty('--left',Math.max(0,1-tr.time/tr.limit))
+  }
+  $('note').hidden=!!tr||(!streak&&!s.danger);
   $('note').classList.toggle('danger',!!s.danger);$('dash').classList.toggle('ready',!!s.danger);
   if(s.danger){put('note',s.danger.hunter==='spider'?'¡Araña!':'¡Mantis!');$('note').style.setProperty('--progress',1-s.alert)}
   else if(streak){put('note',s.streak>1?'Racha ×'+s.streak:'Siguiente flor ×2');$('note').style.setProperty('--progress',1-time/5.8)}
   $('dash').classList.toggle('charging',s.rest>0);
-  const dashText=s.rest>0?s.rest.toFixed(1)+' s':'Impulso';if($('dash').lastElementChild.textContent!==dashText)$('dash').lastElementChild.textContent=dashText;
+  const name=tr?'Aletear':perched?'Despegar':'Impulso',button=$('dash');
+  if(button.dataset.name!==name){
+    button.innerHTML=use(tr||perched?'wings':'wind')+'<span>'+name+'</span>';
+    button.dataset.name=name;button.title=name+' (Espacio)'
+  }
+  const dashText=s.rest>0?s.rest.toFixed(1)+' s':name;if(button.lastElementChild.textContent!==dashText)button.lastElementChild.textContent=dashText;
   let hint='',color='';
   if(s.stage==='egg'){hint=s.landing<1.1?'Sobre el algodoncillo…':'¡Dejaste un huevo!';color='safe'}
+  else if(tr){hint=touch?'Toca Aletear varias veces':'Pulsa Aletear o Espacio varias veces';color='amber'}
   else if(s.danger){hint=touch?'Usa Impulso o sube':'Usa Impulso o pulsa Espacio';color='amber'}
   else if(s.hostFound){hint=s.hold>0?'Posándote…':'Suelta para posarte en la hoja';color='safe'}
+  else if(perched){hint=ready?'En reposo · Busca el algodoncillo turquesa':s.t<until?msg:'En reposo · Toca otra planta o despega';color='safe'}
   else if(s.t<until){hint=msg;color=toneColor}
-  else if(!s.started)hint='Toca una flor o arrastra para volar';
+  else if(!s.started)hint='Toca una planta o arrastra para volar';
   else if(s.h>3.42&&s.near&&!ready)hint='Baja a la flor o tócala para tomar néctar';
   else if(s.focus)hint=Canada.marks[s.focus.mark][0]+' · '+Math.ceil(Flight.gap(s.focus,s))+' m';
   else if(ready){hint='Toca el algodoncillo turquesa para posarte';color='safe'}
-  else if(s.flowers===0&&s.elapsed<12)hint='Vuela bajo sobre las flores doradas';
+  else if(s.flowers===0&&s.elapsed<12)hint=touch?'Arrastra hacia los lados para girar':'Gira con A y D · Avanza con W';
   put('bottom',hint);$('bottom').dataset.tone=color;
   minimap()
  }
@@ -246,6 +281,7 @@
  }
  canvas.onpointerdown=e=>{
   if(panel.open||drag!=null||e.button>0)return;
+  if(s?.trap){e.preventDefault();dash();return}
   e.preventDefault();drag=e.pointerId;canvas.setPointerCapture(e.pointerId);pointer(e,true)
  };
  canvas.onpointermove=e=>{if(drag===e.pointerId)pointer(e)};
@@ -271,17 +307,19 @@
   el.onclick=e=>{if(e.detail===0&&s){altitude(val);el.blur()}}
  }
  function altitude(val){
-  if(s.stage!=='play')return;
-  s.started=true;s.aim=null;s.alt=Flight.limit(s.alt+val*1.5,1.22,28)
+  if(s.stage!=='play'||s.trap)return;
+  Flight.depart(s);s.started=true;s.aim=null;s.alt=Flight.limit(s.alt+val*1.5,1.22,28)
  }
  function dash(){
   if(!s||panel.open)return;
-  if(Flight.dash(s,event)){tone(235,.25,.14,0,648);tone(317,.47,.1,.03,902)}
+  if(s.trap){Flight.flap(s,event);ui();return}
+  if(Flight.dash(s,event)){ui();tone(235,.25,.14,0,648);tone(317,.47,.1,.03,902)}
  }
  $('dash').onpointerdown=e=>{e.preventDefault();dash()};
  $('dash').onclick=e=>{if(!e.detail)dash();$('dash').blur()};
  function view(){
   if(!s||panel.open)return;
+  if(s.trap)return;
   s.high=!s.high;
   $('elevate').setAttribute('aria-pressed',String(s.high));$('elevate').title=s.high?'Acercar la vista (C)':'Vista aérea (C)';$('elevate').blur()
  }

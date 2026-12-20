@@ -137,7 +137,7 @@ function makeGL(canvas,parts) {
  if(!g.getProgramParameter(pr,g.LINK_STATUS))throw Error(g.getProgramInfoLog(pr));g.useProgram(pr);
  const bf=a=>{let b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,a,g.STATIC_DRAW);return b};
  let buffers=parts.map(q=>({name:q.name,p:bf(q.p),c:bf(q.c),count:q.count}));
- const loc=s=>g.getUniformLocation(pr,s),pos=g.getAttribLocation(pr,'pos'),col=g.getAttribLocation(pr,'col');
+ const uniforms=Object.create(null),loc=s=>uniforms[s]??(uniforms[s]=g.getUniformLocation(pr,s)),pos=g.getAttribLocation(pr,'pos'),col=g.getAttribLocation(pr,'col');
  g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);g.disable(g.CULL_FACE);g.enableVertexAttribArray(pos);g.enableVertexAttribArray(col);
  g.clearColor(0,0,0,0);
  const render=(cam,mode)=>{

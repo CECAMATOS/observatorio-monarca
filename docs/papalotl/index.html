@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#082426">
 <meta name="description" content="Vuela como una monarca por el gemelo digital del CECA Matos en Jilotepec, Veracruz. Elige tu camino entre el río y el bosque.">
-<title>Papálotl · El último vuelo | CECA Matos</title>
+<title>Papálot. Emprende el vuelo | CECA Matos</title>
 <link rel="icon" href="art/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="fonts/CormorantGaramond_700Bold.woff" type="font/woff" crossorigin>
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=6">
 </head>
 <body>
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg" fill="none">
@@ -27,17 +27,18 @@
  <symbol id="homeicon" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 9v12h5v-7h4v7h5V9"/></symbol>
  <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2Q5 11 5 15a7 7 0 1 0 14 0Q19 11 12 2Z"/><path d="M9 15q0 2 2 3"/></symbol>
  <symbol id="wind" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M1 12h19a3 3 0 1 0-2.8-4M4 16h9a3 3 0 1 1-3 3"/></symbol>
+ <symbol id="wings" viewBox="0 0 24 24"><path d="M12 10v10m0-10L10 6m2 4 2-4M11 12C4 1 .2 4 2.5 10q1 3 5 3c-7 1-1 11 4 3m2-4C20 1 23.8 4 21.5 10q-1 3-5 3c7 1 1 11-4 3"/></symbol>
 </svg>
 <main id="app" data-screen="home">
  <div id="art"></div><canvas id="terrain" aria-hidden="true"></canvas>
- <canvas id="world" aria-label="Vuelo de la mariposa. Arrastra o usa las flechas para moverte en todas direcciones."></canvas>
+ <canvas id="world" aria-label="Vuelo de la mariposa. Arrastra hacia los lados para girar y hacia arriba para avanzar. Toca una planta para posarte."></canvas>
  <section id="home" aria-labelledby="title">
    <div class="identity"><img src="art/mark.svg" alt="">CECA MATOS</div>
    <div id="front">
     <div class="heading">
      <div class="crest" aria-hidden="true"><i></i><svg viewBox="0 0 88 42" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M19 35a25 25 0 0 1 50 0M25 35a19 19 0 0 1 38 0M44 1v8M27 6l4 6M61 6l-4 6M14 18l6 4M74 18l-6 4M7 35h19M62 35h19M29 34Q35 26 41 35Q38 23 44 18Q50 23 47 35Q53 26 59 34M29 34Q33 42 44 38Q55 42 59 34"/><path fill="currentColor" stroke="none" d="M44 24l3 11-3 6-3-6zM0 35l4-2 3 2-3 2zm88 0-4-2-3 2 3 2z"/></svg><i></i></div>
-     <h1 id="title">Papálotl</h1>
-     <div class="subtitle"><i></i><span>El último vuelo</span><i></i></div>
+     <h1 id="title">Papálot</h1>
+     <div class="subtitle"><i></i><span>Emprende el vuelo</span><i></i></div>
     </div>
     <div class="choices">
      <button class="primary" id="freeBtn"><svg><use href="#play"/></svg><span>Vuelo libre</span></button>
@@ -56,6 +57,7 @@
   </div>
   <button id="route" aria-label="Abrir mapa del CECA"><svg><use href="#map"/></svg><span id="zone">Acceso</span><span id="height"></span></button>
   <div id="note" hidden></div>
+  <div id="struggle" hidden aria-live="polite"><b id="trapTitle"></b><div id="beats" aria-hidden="true"></div><span id="beatCount"></span></div>
   <div id="bottom" aria-live="polite"></div>
   <div id="pilot">
    <button id="mini" aria-label="Ver lugares en el mapa"><canvas width="180" height="272"></canvas></button>
@@ -84,11 +86,11 @@
  </dialog>
 </main>
 <script src="mapa.js"></script>
-<script src="motor.js"></script>
+<script src="motor.js?v=6"></script>
 <script src="canada.js"></script>
-<script src="terreno.js"></script>
-<script src="ruta.js"></script>
-<script src="mundo.js"></script>
-<script src="vuelo.js?v=5"></script>
+<script src="terreno.js?v=6"></script>
+<script src="ruta.js?v=6"></script>
+<script src="mundo.js?v=6"></script>
+<script src="vuelo.js?v=6"></script>
 </body>
 </html>

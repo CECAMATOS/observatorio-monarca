@@ -114,13 +114,13 @@ const Twin=(()=>{
  }
  // Devices without WebGL cache an oblique, parallel projection of the same triangles.
  // Moving the camera remains responsive even when JavaScript acceleration is unavailable.
- let landscape=null,refCam,refScale,dt0,eye;
+ let landscape=null,refCam,refScale,dt0,eye,closeUp=0;
  function bake(){
   if(landscape||gl)return;
   const w=2544,h=2720;refScale=10.6;
   const d=140000;
-  refCam=camera({x:0,y:0,z:0,angle:Canada.yaw,tilt:.812,dist:d,lens:refScale*d/h},w,h);
-  refCam.fog=1e-12;
+  refCam=camera({x:0,y:0,z:0,angle:Canada.yaw,tilt:PI/2,dist:d,lens:refScale*d/h},w,h);
+  refCam.fog=1e-12;refCam.fast=true;
   const buffer=raster(scene,refCam,null,'vuelo');
   landscape=document.createElement('canvas');landscape.width=w;landscape.height=h;
   landscape.getContext('2d').putImageData(new ImageData(buffer,w,h),0,0)
@@ -158,7 +158,7 @@ const Twin=(()=>{
    if(!list)return null;
    if(tiles.has(id)){const hit=tiles.get(id);tiles.delete(id);tiles.set(id,hit);return hit}
    const dim=block+2*border;
-   const sub={...refCam,focal:pixels*refCam.d,width:dim,height:dim,cx:border-block*i,cy:border-block*j};
+   const sub={...refCam,fast:true,focal:pixels*refCam.d,width:dim,height:dim,cx:border-block*i,cy:border-block*j};
    const pieces=[];
    for(const [part,arr] of list){
     const p=new Float32Array(9*arr.length),c=new Uint8Array(12*arr.length);
@@ -196,35 +196,43 @@ const Twin=(()=>{
   const k=tinyMotion?1:1-Math.exp(-6.8*dt),mobile=w/h<.81;
   overview+=((s.high?1:0)-overview)*k;
   const scale=mobile?min(.616,1.14*w/h):.91;
-  const height=s.h,dist=(mobile?7.32:7.9)+height*.83+overview*34;
+  closeUp+=((s.trap?1:s.landed?.78:0)-closeUp)*k;
+  const close=closeUp*(1-overview);
+  const height=s.h,dist=((mobile?7.32:7.9)+height*.83)*(1-.32*close)+overview*34;
   const lens=scale*(1-(tinyMotion?0:.08*s.boost));
-  const tilt=gl?.571+height*.016+overview*.29:.812;
+  const tilt=gl?min(1.39,.493+height*.016+overview*.37+.18*close):.79+overview*.43;
   const ahead=tinyMotion?0:.27;
   const nextX=s.x+s.vx*ahead,nextZ=s.z+s.vz*ahead;
   if(!eye)eye={x:s.x,z:s.z,h:s.h};
   eye.x+=(nextX-eye.x)*k;eye.z+=(nextZ-eye.z)*k;eye.h+=(s.h-eye.h)*k;
   const el=s.stage==='egg'?Math.min(s.landing*2,1)*Math.min(1,Math.max(0,(2.8-s.landing)*1.4)):0;
-  const a=Canada.yaw,off=(.103-.046*overview-.081*el)*h;
+  const a=Canada.yaw-s.view,off=(.103-.046*overview-.081*el-.036*close)*h;
   let v={x:eye.x+el*((s.perch?.x??eye.x)-eye.x),z:eye.z+el*((s.perch?.z??eye.z)-eye.z),y:eye.h*(.63-.15*overview),angle:a,tilt,dist:dist*(1-(.35+.47*overview)*el),lens};
   if(!gl)bake();
   dims(w,h,false);
   cam=camera(v,w,h,off);
   const r=cam.focal/v.dist;
   if(gl){
-   const key=[v.x,v.z,v.y,v.dist,tilt,w,h,lens].map(f=>f.toFixed(4)).join();
+   const key=[v.x,v.z,v.y,v.dist,tilt,a,w,h,lens].map(f=>f.toFixed(4)).join();
    if(cacheView!==key||cacheTitle)draw(cam,.0043+Math.max(0,.0035-overview*.0035),v.dist*.69)
    cacheView=key;
   }else{
    const center=refCam.project(v.x,v.y,v.z),factor=r/refScale,cx=cam.cx,cy=cam.cy;
-   const key=[center[0],center[1],factor,w,h].map(f=>f.toFixed(4)).join();
+   const key=[center[0],center[1],factor,a,tilt,cy,w,h].map(f=>f.toFixed(4)).join();
    if(cacheView!==key||cacheTitle){
     ctx.setTransform(colorCanvas.width/w,0,0,colorCanvas.height/h,0,0);
     ctx.clearRect(0,0,w,h);
-    ctx.drawImage(landscape,cx-center[0]*factor,cy-center[1]*factor,landscape.width*factor,landscape.height*factor);
-    drawDetail(cx-(center[0]-refCam.cx)*factor,cy-(center[1]-refCam.cy)*factor,r,w,h);
+    const st=sin(tilt),oy=cy+v.y*cos(tilt)*r,cs=cos(s.view),sn=sin(s.view);
+    ctx.translate(cx,oy);ctx.scale(1,st);ctx.rotate(-s.view);
+    ctx.drawImage(landscape,-center[0]*factor,-center[1]*factor,landscape.width*factor,landscape.height*factor);
+    const bw=abs(cs)*w+abs(sn)*h/st,bh=abs(sn)*w+abs(cs)*h/st;
+    const shift=(h*.5-oy)/st,left=-sn*shift-bw*.5,top=cs*shift-bh*.5;
+    ctx.translate(left,top);
+    drawDetail((refCam.cx-center[0])*factor-left,(refCam.cy-center[1])*factor-top,r,bw,bh);
     ctx.resetTransform();cacheView=key
    }
-   cam.project=(x,y,z)=>{const pt=refCam.project(x,y,z);return [cx+(pt[0]-center[0])*factor,cy+(pt[1]-center[1])*factor,v.dist]};
+   const ca=cos(a),sa=sin(a),ct=cos(tilt),st=sin(tilt);
+   cam.project=(x,y,z)=>[cx+((x-v.x)*ca-(z-v.z)*sa)*r,cy+(((x-v.x)*sa+(z-v.z)*ca)*st-(y-v.y)*ct)*r,v.dist];
   }
   cacheTitle='';view=v;
   const [x,y]=cam.project(s.x,s.h,s.z);
@@ -236,8 +244,8 @@ const Twin=(()=>{
   let offset=(slope*view.dist-view.y*(cos(view.tilt)-slope*(gl?sin(view.tilt):0)))/max(.18,sin(view.tilt)+(gl?slope*cos(view.tilt):0));
   offset=clamp(offset,-96,96);
   const sep=gl?view.dist-offset*cos(view.tilt)+view.y*sin(view.tilt):view.dist;
-  const [x,z]=Canada.toWorld((px-cam.cx)*sep/cam.focal,offset);
-  return {x:x+view.x,z:z+view.z}
+  const side=(px-cam.cx)*sep/cam.focal,ca=cos(view.angle),sa=sin(view.angle);
+  return {x:view.x+side*ca+offset*sa,z:view.z-side*sa+offset*ca}
  }
  function atlas(el,s){
   if(!ready)return [];
@@ -267,6 +275,6 @@ const Twin=(()=>{
   }
   return dots
  }
- function clear(){cacheView='';cacheTitle='';overview=0;dt0=0;eye=null}
+ function clear(){cacheView='';cacheTitle='';overview=0;dt0=0;eye=null;closeUp=0}
  return {load,title,follow,worldAt,atlas,clear,bake,get ready(){return ready},get gl(){return !!gl}};
 })();
