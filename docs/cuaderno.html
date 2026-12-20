@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#124e3e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Monarca CECA">
-<link rel="manifest" href="./manifest.webmanifest?v=44">
+<link rel="manifest" href="./manifest.webmanifest?v=45">
 <link rel="apple-touch-icon" sizes="180x180" href="./monarca-180-bosque.png">
 <link rel="icon" type="image/png" href="./monarca-192-bosque.png">
 <style>
@@ -3619,7 +3619,7 @@ header .identity p {
 #modal .quicktile .qicon{font-size:24px;font-weight:700;line-height:1.1}
 #modal .quicktile strong{font-size:15px!important;line-height:1.2;color:inherit!important}
 #modal .quicktile small{font-size:12px!important;line-height:1.25;color:inherit!important;font-weight:400}
-#modal #quickZero{background:#205780!important;color:#fff!important;border-color:#205780!important}
+
 #modal #quickPartial{background:#fff1e2!important;color:#913c12!important;border-color:#e7c6a8!important}
 #modal #quickLoss{background:#f5f7f9!important;color:#526778!important;border-color:#dce6ee!important}
 #modal .quicktile.chosen{outline:2px solid #205780;outline-offset:1px}
@@ -3960,7 +3960,7 @@ body:not(:has(.op-sheet)) header .env #offlineStatus{color:#3a604c}
 #modal .unithead :is(small,.speciesline){color:#355744}
 #modal #rowForm .quicktile{min-height:82px;font-size:14px;padding:9px 5px;background:var(--sage)!important;border-color:var(--rule)!important;color:var(--pine)!important}
 #modal #rowForm .quicktile.chosen{outline:2px solid var(--pine);outline-offset:1px}
-#modal #rowForm #quickZero,#modal #rowForm .sticky #saveNext{background:var(--pine)!important;border-color:var(--pine)!important;color:white!important}
+#modal #rowForm .sticky #saveNext{background:var(--pine)!important;border-color:var(--pine)!important;color:white!important}
 #modal #rowForm #quickPartial{background:#fff0d7!important;border-color:#f0ce9d!important;color:#793918!important}
 #modal #rowForm #quickLoss{background:#ebece7!important;border-color:#d4dacd!important;color:#415441!important}
 #modal #rowForm .quicktile .qicon{font-size:19px}
@@ -4541,7 +4541,7 @@ html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .wordmark p,html b
 html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .identity{gap:9px;padding:7px 0}
 html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .identity img.logo{height:37px;width:37px}
 html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .identity h1{font:700 clamp(17px,4.65vw,21px)/1.1 var(--heading);letter-spacing:-.45px}
-html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .identity h1::after{content:"Práctica · Beta 4.4";display:block;font:570 11px/1.35 var(--ui);letter-spacing:.1px;color:#8e4a12;margin-top:2px}
+html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .identity h1::after{content:"Práctica · Beta 4.5";display:block;font:570 11px/1.35 var(--ui);letter-spacing:.1px;color:#8e4a12;margin-top:2px}
 html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .identity #topHome{min-height:40px;background:transparent;border:0;padding:5px;color:var(--pine)}
 html body.guide-now[data-view="rehearsal"]>header #topHome{display:none!important}
 html body.guide-now #app.shell:not(:has(.op-sheet)){padding-top:0}
@@ -4814,6 +4814,152 @@ html body #app .op-sheet#m0Form.day-card{padding-bottom:calc(98px + env(safe-are
 
 #app .day-route .fb-continue{width:100%}
 
+/* Hospederas. El cuerpo se desplaza por separado de las acciones de guardado. */
+html body dialog#modal:has(.hf){position:fixed;inset:0;padding:0;margin:auto;border:none;width:min(100%,530px);max-width:100%;max-height:100vh;max-height:100dvh;background:#fffefa!important;border-radius:23px;overflow:hidden;box-shadow:0 15px 68px #081f1845;color:#14392f}
+html body dialog#modal:has(.hf)::backdrop{background:#0b2e2380}
+#modal .hf{--hp:clamp(12px,4.25vw,21px);--spruce:#0c513e;--deep:#103e32;--sub:#50695e;--line:#dbe4db;--cream:#fffefa;--wash:#edf3ec;--amber:#8e4513;display:flex;flex-direction:column;width:100%;max-height:calc(100vh - 30px);max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));padding:0;margin:0;min-height:0;overflow:hidden;font:500 16px/1.32 var(--ui);color:var(--deep);font-variant-numeric:tabular-nums}
+#modal .hf [hidden]{display:none!important}
+#modal .hf .hf-pane{min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding:8px 0 14px;scrollbar-width:thin}
+#modal .hf :is(button,input,select,textarea){margin:0;letter-spacing:normal;box-shadow:none;min-width:0;touch-action:manipulation}
+#modal .hf button{color:var(--spruce);font:650 14px/1.2 var(--ui);background:transparent;border:0;padding:0;min-height:44px;height:auto;width:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;cursor:pointer}
+#modal .hf button:disabled{cursor:default;opacity:.5}
+#modal .hf button:active:not(:disabled){filter:brightness(.93)}
+#modal .hf button:focus-visible,#modal .hf input:focus-visible,#modal .hf label input:focus-visible+span{outline:3px solid #bb591b;outline-offset:-3px}
+#modal .hf svg{display:block;flex:none;pointer-events:none}
+#modal .hf .hf-head{position:relative;background:linear-gradient(112deg,#f1f5e9,#faf7ec);border-bottom:1px solid #dce3d6;padding:14px var(--hp) 13px;isolation:isolate;overflow:hidden}
+#modal .hf .hf-cap{display:flex;align-items:center;gap:9px;padding-right:30px;font:550 12px/1.4 var(--ui);color:var(--sub);flex-wrap:wrap}
+#modal .hf .hf-cap span{font:750 12px/1.35 var(--ui);text-transform:uppercase;color:var(--spruce);letter-spacing:1.35px}
+#modal .hf .hf-cap span:after{content:'';display:inline-block;vertical-align:middle;width:3px;height:3px;background:#87998c;border-radius:50%;margin:0 0 2px 9px}
+#modal .hf .hf-banner{padding-right:34%;overflow-wrap:anywhere}
+#modal .hf .hf-head .fb-host-art{position:absolute;z-index:-1;bottom:0;right:0;width:min(46%,218px);height:auto;aspect-ratio:216/82;background-position:68% 18.2%;background-size:435.65% 2039.02%;background-repeat:no-repeat;border:0;pointer-events:none;mask-image:linear-gradient(100deg,transparent 1%,black 35%),linear-gradient(transparent 0,black 19%);mask-composite:intersect;-webkit-mask-composite:source-in}
+#modal .hf .hf-head h2{font:700 clamp(25px,7vw,31px)/1.06 var(--heading);color:#0e372b;letter-spacing:-.6px;margin:8px 0 3px;outline:0}
+#modal .hf .hf-species{font:italic 16px/1.26 var(--heading);color:#2e5242}
+#modal .hf .hf-meta{display:block;font:600 12px/1.3 var(--ui);color:#6d481b;margin-top:3px}
+#modal .hf button.hf-exit{position:absolute;right:7px;top:3px;width:44px;border-radius:25px;color:var(--deep);background:radial-gradient(circle closest-side,#fffefa 74%,#dce3d6 76%,transparent 82%)}
+#modal .hf .hf-content{padding:2px var(--hp) 4px}
+#modal .hf .hf-title{display:flex;gap:6px;align-items:center;justify-content:space-between;min-height:45px}
+#modal .hf .hf-title>strong{font:680 16px/1.2 var(--ui);letter-spacing:-.3px;color:#14332b}
+#modal .hf .hf-status{display:grid;grid-template-columns:1.03fr .83fr 1.14fr;gap:5px}
+#modal .hf .hf-status label{position:relative;display:flex;padding:0;margin:0;min-width:0;cursor:pointer;touch-action:manipulation}
+#modal .hf .hf-status input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;min-height:0;padding:0}
+#modal .hf .hf-status span{display:flex;align-items:center;justify-content:center;gap:3px;padding:6px 1px;min-height:46px;width:100%;font:640 14px/1.14 var(--ui);letter-spacing:-.25px;text-align:center;color:#234c40;background:var(--wash);border:1px solid var(--line);border-radius:12px}
+#modal .hf .hf-status input:checked+span{background:var(--spruce);color:white;border-color:var(--spruce)}
+#modal .hf .hf-status input:not(:checked)+span svg{display:none}
+#modal .hf .hf-count-title{margin-top:6px;min-height:50px}
+#modal .hf button.hf-zeros{color:var(--spruce);padding:0 10px;font-size:14px;position:relative;isolation:isolate}
+#modal .hf .hf-zeros:before{content:'';position:absolute;inset:5px 0;background:#fffefa;border:1px solid #b3c7ba;border-radius:18px;z-index:-1}
+#modal .hf .hf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#modal .hf .hf-cell{border:1px solid var(--line);border-radius:14px;padding:7px 5px 2px;background:#f7f9f5}
+#modal .hf .hf-cell.on{background:#fff4dd;border-color:#dcad66}
+#modal .hf .hf-cell label{display:flex;justify-content:center;align-items:center;gap:6px;min-height:20px;margin:0;padding:0;font:620 14px/1.18 var(--ui);letter-spacing:-.28px;text-align:center;color:#183c31}
+#modal .hf .hf-cell label b{font:680 12px/1.27 var(--ui);letter-spacing:0;color:var(--sub)}
+#modal .hf .hf-cell.on label b{color:var(--amber)}
+#modal .hf .hf-step{display:grid;grid-template-columns:1fr minmax(38px,1.18fr) 1fr;align-items:center}
+#modal .hf .hf-step button{width:100%;min-width:0;display:flex;min-height:46px;border:0!important;background:transparent!important;box-shadow:none}
+#modal .hf .hf-step button span{display:grid;place-items:center;border:1px solid #c3d4c7;background:#fffefa;color:var(--spruce);width:33px;height:33px;border-radius:50%;font:500 25px/1 var(--ui);padding-bottom:2px}
+#modal .hf .hf-step button:last-child span{background:var(--spruce);border-color:var(--spruce);color:white}
+#modal .hf .hf-step input{border:none;color:#12392e;background:transparent;border-radius:8px;width:100%;text-align:center;min-height:44px;height:44px;font:690 22px/1 var(--ui);padding:0;appearance:textfield;font-variant-numeric:tabular-nums}
+#modal .hf .hf-step input::placeholder{color:#85988d;font-weight:500;opacity:1}
+#modal .hf .hf-step input:focus{background:#fff}
+#modal .hf .hf-tally{display:flex;justify-content:space-between;align-items:center;gap:5px;color:var(--spruce);font:650 14px/1.3 var(--ui);min-height:40px;padding:5px 2px}
+#modal .hf .hf-tally span{color:var(--sub);font:520 13px/1.28 var(--ui);white-space:nowrap}
+#modal .hf .hf-tools{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);gap:4px;padding-top:2px}
+#modal .hf .hf-tools button{font-weight:600;min-height:46px}
+#modal .hf .hf-foot{border-top:1px solid var(--line);flex:none;background:var(--cream);padding:12px var(--hp) 14px}
+#modal .hf .hf-actions{display:flex;gap:9px}
+#modal .hf .hf-actions button{flex:1;min-height:50px;font:670 16px/1.22 var(--ui);border-radius:13px;border:1px solid #aabfb1;padding:8px 7px}
+#modal .hf .hf-actions button.hf-main{background:var(--spruce);color:white;border-color:var(--spruce);flex:1.75}
+#modal .hf .hf-step button span{padding:0}
+#modal .hf .hf-step button svg{display:block}
+#modal .hf .hf-step input[data-long]{font-size:16px}
+#modal .hf .hf-step input[aria-invalid=true]{box-shadow:inset 0 0 0 1.5px #b23d1b}
+#modal .hf .hf-cell label b{font-size:12px;background:#e8eee6;display:inline-flex;justify-content:center;align-items:center;min-width:24px;border-radius:6px;padding:2px 4px;line-height:1.2}
+#modal .hf .hf-cell.on label b{background:#ffe4b3}
+@media(max-height:803px) {
+ #modal .hf .hf-head{padding-block:11px 10px}
+ #modal .hf .hf-cap{margin-top:0}
+ #modal .hf .hf-head h2{margin:4px 0 1px;font-size:25px}
+ #modal .hf .hf-head .fb-host-art{width:min(43%,190px)}
+ #modal .hf .hf-content{padding-block:0 2px}
+ #modal .hf .hf-title{min-height:44px}
+ #modal .hf .hf-count-title{margin-top:1px}
+ #modal .hf .hf-cell{padding-block:4px 0}
+ #modal .hf .hf-step button{min-height:44px}
+ #modal .hf .hf-grid{row-gap:5px}
+ #modal .hf .hf-tally{min-height:34px}
+ #modal .hf .hf-tools{padding-top:0}
+ #modal .hf .hf-tools button{min-height:44px}
+ #modal .hf .hf-actions button{min-height:46px}
+ #modal .hf .hf-foot{padding-block:8px}
+}
+@media(max-width:369px) {
+ #modal .hf{--hp:10px}
+ #modal .hf .hf-status span,#modal .hf .hf-tools button{font-size:13px}
+ #modal .hf .hf-cell label{font-size:13px;gap:4px}
+ #modal .hf .hf-grid{gap:5px}
+ #modal .hf .hf-cell{padding-inline:3px}
+ #modal .hf .hf-title>strong{font-size:15px}
+ #modal .hf .hf-zeros,#modal .hf .hf-actions button{font-size:14px}
+ #modal .hf .hf-title .hf-zeros{padding-inline:7px;font-size:13px}
+ #modal .hf .hf-status span svg{display:none}
+ #modal .hf .hf-status input:checked+span{box-shadow:inset 0 -3px 0 #90bf93}
+ #modal .hf .hf-cell label b{min-width:20px;padding-inline:3px}
+}
+
+#modal .hf .hf-title [data-hf-open]{padding-inline:3px}
+#modal .hf [data-hf-open][aria-expanded=true]{color:#773a10;text-decoration:underline;text-underline-offset:4px}
+#modal .hf .hf-tools .filled::after{content:"";width:7px;height:7px;background:#bc621a;border-radius:50%;flex:none}
+#modal .hf .hf-tools #sf-attachments:empty{display:none}
+#modal .hf .hf-hint{color:var(--sub);font:540 13px/1.28 var(--ui);text-align:right}
+#modal .hf .hf-tally output{display:inline;min-width:0;color:var(--spruce);padding:0;overflow-wrap:anywhere}
+#modal .hf .hf-extra,#modal .hf .hf-guide,#modal .hf .hf-gap{padding:10px 12px;border-radius:12px;background:#f2f6ef;margin-block:9px;color:#204436;font:510 14px/1.4 var(--ui)}
+#modal .hf .hf-guide{margin-top:0}
+#modal .hf .hf-guide>div{display:grid;grid-template-columns:24px auto;border-bottom:1px solid var(--line);padding:5px 0;gap:5px}
+#modal .hf .hf-guide b{font-weight:720;color:var(--spruce)}
+#modal .hf :is(.hf-guide,.hf-extra,.hf-gap) p{font:520 14px/1.42 var(--ui);color:#315345;margin:0 0 9px}
+#modal .hf .hf-guide>div+p{margin-top:9px}
+#modal .hf .hf-notice,#modal .hf .hf-error:not(:empty){margin:7px 0 0;padding:8px 10px;background:#fff1d6;border:1px solid #f2d099;border-radius:10px;font:600 14px/1.35 var(--ui);color:#743908;overflow-wrap:anywhere}
+#modal .hf .hf-error:empty{display:none}
+#modal .hf .hf-error:not(:empty){margin:0 0 8px;max-height:25vh;overflow:auto}
+#modal .hf .field,#modal .hf .hf-partial{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin:9px 0;padding:0}
+#modal .hf .field label,#modal .hf .hf-partial label{margin:0;display:block;font:630 14px/1.27 var(--ui);color:#14392f}
+#modal .hf .field :is(input,textarea,select),#modal .hf #hf-limit,#modal .hf .photocard select{width:100%;padding:9px 10px;border-radius:10px;min-height:44px;background:#fffefa;border:1px solid #afc3b4;line-height:1.28;font-size:16px;color:#183e31;box-shadow:none}
+#modal .hf .field textarea{min-height:66px;resize:vertical}
+#modal .hf #hf-limit{resize:vertical;min-height:44px}
+#modal .hf .hf-partial[data-reset=yes]::after{content:"Los ceros volvieron a quedar sin dato. Se conservaron los conteos positivos.";color:#784314;font:540 13px/1.32 var(--ui)}
+#modal .hf .hf-extra .evidencepanel{background:var(--cream);border-color:var(--line);padding:10px}
+#modal .hf .hf-extra .photoactions label{min-height:46px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:14px}
+#modal .hf .hf-extra .cameraButton{background:var(--spruce)!important;color:#fff!important}
+#modal .hf .hf-extra .galleryButton{color:var(--spruce)!important;background:var(--wash)!important;border:1px solid var(--line)}
+#modal .hf .hf-extra .evidenceheading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
+#modal .hf .hf-extra .photocard strong{overflow-wrap:anywhere}
+#modal .hf .hf-extra .photocard{background:var(--cream)}
+#modal .hf .hf-extra .photocard button{width:100%}
+#modal .hf .hf-extra .photocard button[data-photo-remove]{color:#8e3c18}
+#modal .hf .hf-manage{display:flex;justify-content:space-evenly;gap:8px}
+#modal .hf .hf-manage button{font-weight:600;color:#82441c;font-size:14px}
+#modal .hf .hf-manage :is(#removeRow,#deleteLoss){color:#932714}
+#modal .hf .hf-step input:not(:focus)::placeholder{color:#657b70}
+#modal .hf .hf-cell{min-width:0}
+#modal .hf .hf-status span{flex-wrap:wrap}
+#modal .hf .hf-status label:hover{background:none}
+#modal .hf .hf-step{grid-template-columns:minmax(44px,1fr) minmax(38px,1.18fr) minmax(44px,1fr)}
+#modal .hf .hf-step button:focus-visible{outline-offset:-2px}
+#modal .hf .hf-title>strong,#modal .hf .hf-status span,#modal .hf .hf-tools button{overflow-wrap:anywhere}
+#modal .hf .hf-cell label{overflow-wrap:anywhere}
+#modal .hf .hf-head .hf-cap{padding-right:34px}
+#modal .hf .hf-tools button{flex-wrap:wrap;gap:4px}
+#modal .hf button[data-hf-close]{width:100%;background:#fffefa;border:1px solid #cbd9cd}
+#modal .hf button.hf-zeros:focus-visible{outline-offset:0}
+@media(max-width:319px){#modal .hf .hf-grid,#modal .hf .hf-tools{grid-template-columns:1fr}#modal .hf .hf-head .hf-banner{padding-right:8%}#modal .hf .fb-host-art{display:none}}
+@media(max-height:460px){
+ #modal .hf{max-height:calc(100dvh - 6px)}
+ #modal .hf .hf-head{padding-block:7px}
+ #modal .hf .hf-foot{padding-block:4px}
+ #modal .hf .hf-error:not(:empty){max-height:20vh}
+}
+
+
 </style></head>
 <body>
 <header>
@@ -4826,7 +4972,7 @@ html body #app .op-sheet#m0Form.day-card{padding-bottom:calc(98px + env(safe-are
 </div>
 <button type="button" id="topHome" aria-label="Inicio" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg> Inicio</button>
 </div>
-<div class="fund-credit">Con el apoyo del Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 4.4</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
+<div class="fund-credit">Con el apoyo del Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 4.5</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
 </header>
 <section role="alert" id="storageAlert" hidden><span></span><div class="actions"><button id="recover">Rescatar copia ZIP</button><button id="refresh">Recargar</button></div><p id="emergencyStatus"></p></section>
 <main class="shell" id="app"><div class="card"><h2>Abriendo cuaderno…</h2><p>Verificando los datos de este equipo.</p><noscript>Activa JavaScript para registrar datos.</noscript></div></main>
@@ -4883,7 +5029,7 @@ const empty = () => ({
 });
 // One atomic transaction for the selected session, new audit entries and new photo originals.
 // A revision check inside the write transaction protects against other tabs, even without BroadcastChannel.
-const APP_VERSION = "4.4",
+const APP_VERSION = "4.5",
   DICT_VERSION = "1.0",
   DB_NAME = "CECA_Monarca_Cuaderno";
 let db,
@@ -5831,6 +5977,11 @@ function configView() {
     render();
   };
 }
+function hostSearchResult(s) {
+  const rows=s.L1.filter(r=>r.plantId!==s.config.reserveHost && ["C","P"].includes(r.status));
+  if(rows.some(r=>codes.some(c=>num(r[c])>0)||r.dead||r.other))return "no";
+  return rows.some(r=>r.status==="C" && codes.every(c=>int(r[c]) && num(r[c])===0))?"yes":"NA";
+}
 function statusFields(m, k) {
   return g(
     f("status", "¿Qué pasó con este módulo?", m.status, "select", statuses),
@@ -5886,17 +6037,17 @@ function bindModule(k) {
     if (!m.status) errs.push("Selecciona estado.");
     if (m.status && m.status !== "C" && !m.reason.trim()) errs.push("Describe el motivo.");
     if (["NR", "CA"].includes(m.status)) {
+      if(k==="L1")m.zero="NA";
       if (m.zero !== "NA" && k !== "F1") errs.push("Sin búsqueda, el cero es NA.");
       if (s[k]?.length)
         errs.push("Si hay registros sistemáticos, conserva el módulo como parcial, no NR/CA.");
     }
     if (k === "F1") m.zero = "NA";
-    if (k === "L1" && ["C", "P"].includes(m.status))
-      m.zero = s.L1.some(
-        (r) => r.plantId !== s.config.reserveHost && (codes.some((c) => num(r[c]) > 0) || r.dead || r.other),
-      )
-        ? "no"
-        : "yes";
+    if (k === "L1" && ["C", "P"].includes(m.status)) {
+      m.zero=hostSearchResult(s);
+      if(!s.L1.some(r=>r.plantId!==s.config.reserveHost&&["C","P"].includes(r.status)))
+        errs.push("Falta registrar una inspección del panel. Si no revisaste ninguna unidad, indica que no se realizó.");
+    }
     if (m.status === "C" || m.status === "P") {
       if (["A1", "P1", "P2", "L1"].includes(k) && (!m.start || !m.end || minutes(m.start, m.end) <= 0))
         errs.push("Registra inicio y fin reales.");
@@ -5917,7 +6068,7 @@ function bindModule(k) {
         );
       if (["P1", "P2"].includes(k) && (!int(m.max) || !int(m.pending)))
         errs.push("Registra máximo simultáneo y pendientes (enteros).");
-      if (k !== "F1" && (!m.zero || m.zero === "NA"))
+      if (k !== "F1" && k !== "L1" && (!m.zero || m.zero === "NA"))
         errs.push("Elige si hubo detecciones; si buscaste no corresponde NA.");
       if (
         k === "A1" &&
@@ -5972,7 +6123,7 @@ function summary(s) {
     larv = (rs) => rs.reduce((n, r) => n + larvaCodes.reduce((n, c) => n + num(r[c]), 0), 0),
     occupied = complete.filter((r) => larvaCodes.some((c) => num(r[c]) > 0)).length,
     zero = complete.filter(
-      (r) => codes.every((c) => r[c] !== "" && num(r[c]) === 0) && !r.dead && !r.other,
+      (r) => codes.every((c) => int(r[c]) && num(r[c]) === 0) && !r.dead && !r.other,
     ).length,
     adult = s.A1.filter(
       (r) =>
@@ -6023,20 +6174,6 @@ function windTiles(name, label, v) {
     ],
     "weathertiles",
   );
-}
-function statusTiles(name, label, v, kind) {
-  let items =
-    kind === "host"
-      ? [
-          ["C", "Completa", "✅", "Revisé toda la unidad"],
-          ["P", "Parcial", "🟡", "Revisé solo una parte"],
-        ]
-      : [
-          ["C", "Completa", "✅", "Revisé toda la unidad"],
-          ["P", "Parcial", "🟡", "Solo una parte"],
-          ["NR", "No inspeccionada", "⛔", "No pude revisarla"],
-        ];
-  return choiceTiles(name, label, v, items, "statusgrid");
 }
 function weatherFields(s) {
   let w = s.weather,
@@ -6597,9 +6734,286 @@ function rowTime(s, k, r) {
   }
   return f("time", "Hora de observación", r.time, "time");
 }
-function counts(r) {
-  return `<div class="count">${codes.map((c) => `<div class="counter"><label><span class="counter-symbol">${c === "H*" ? "◯" : c === "D?" || c === "L?" ? "?" : "≋"}</span> ${E(c === "H*" ? "Huevos" : c === "L?" ? "Estadio incierto" : c === "D?" ? "Especie incierta" : "Estadio " + c.slice(1))}</label><small>${E(c)}</small><div class="step"><button type="button" data-step="${E(c)}" data-delta="-1" aria-label="Restar ${E(c)}">−</button><input type="number" name="${E(c)}" min="0" step="1" inputmode="numeric" value="${E(r[c] ?? "")}" placeholder="—" aria-label="Cantidad ${E(c)}"><button type="button" data-step="${E(c)}" data-delta="1" aria-label="Sumar ${E(c)}">+</button></div></div>`).join("")}</div><p><button type="button" id="zeros" class="ghost small">Completar categorías revisadas con 0</button></p><small>Este botón solo completa campos vacíos. Confirma los ceros únicamente si revisaste todas las categorías. En una parcial permanecen sin dato.</small>`;
+// Ficha de hospederas. Los códigos de las ocho categorías pertenecen al diccionario L1.
+const hostLabels = {"H*":"Huevos", L1:"Estadio 1", L2:"Estadio 2", L3:"Estadio 3", L4:"Estadio 4", L5:"Estadio 5", "L?":"Estadio incierto", "D?":"Especie incierta"};
+const hostSituations = [
+  ["not_reviewed","No se revisó"],["lost","Perdida o ausente"],["inaccessible","Inaccesible"]
+];
+function hostHeader(s, r, close) {
+  const p = s.config.hosts.find(x => x.id === r.plantId) || {};
+  const panel = panelCoverage(s, "L1"), reserve = r.plantId === s.config.reserveHost;
+  const demo = s.series === "practice" && p.location === "Unidad de práctica";
+  const species = r.species || p.species || "";
+  const meta = [s.series === "practice" ? "Práctica" : "", demo ? "" : p.location || "Ubicación por verificar",
+    reserve ? "Reserva fuera del panel" : ""].filter(Boolean).join(" · ");
+  const title = (s.config.unit === "stem" ? "Tallo " : "Planta ") +
+    (demo ? r.plantId.replace(/^ENS-/, "") : r.plantId);
+  return `<div class="hf-head">
+    <div class="hf-cap"><span>Hospederas</span>${panel.complete} de ${panel.total} completas</div>
+    <div class="hf-banner"><span class="fb-host-art" aria-hidden="true"></span>
+    <h2 id="hf-name" tabindex="-1" autofocus>${E(title)}</h2>
+    <div class="hf-species">${E(demo ? species.replace(/ · ensayo$/, "") : species)}</div>${meta ? `<span class="hf-meta">${E(meta)}</span>` : ""}</div>
+    <button type="button" id="${close}" class="hf-exit" aria-label="${close==="closeRow"?"Cerrar y conservar borrador":"Cerrar sin guardar"}">${sign("cross",19)}</button>
+    </div>`;
 }
+function hostCounters(r) {
+  return codes.map((code,i) => {
+    const step = delta => `<button type="button" data-step="${code}" data-delta="${delta}" aria-label="${delta>0?"Sumar":"Restar"} · ${hostLabels[code]}">
+      <span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14${delta>0?"M12 5v14":""}"/></svg></span></button>`;
+    return `<div class="hf-cell"><label for="hf-q${i}"><b>${code}</b>${hostLabels[code]}</label>
+      <div class="hf-step">${step(-1)}
+        <input id="hf-q${i}" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" name="${code}" value="${E(r[code])}" placeholder="—" aria-label="Cantidad · ${hostLabels[code]} (${code})">
+        ${step(1)}</div></div>`;
+  }).join("");
+}
+function hostGapFields(r) {
+  return `<div class="hf-gap">
+    <p>Esta unidad quedará fuera de los conteos. Se guardará el motivo de la omisión.</p>
+    ${f("kind","Situación",r.kind||"not_reviewed","select",hostSituations)}
+    ${f("reason","Motivo de la omisión",r.reason,"textarea")}
+    ${f("replacement","ID de sustitución (si lo hay)",r.replacement)}
+  </div>`;
+}
+function hostForm(s,r,draft) {
+  const edit=!!r.id,another=!edit&&scientificHosts(s).some(p=>p.id!==r.plantId&&!s.L1.some(x=>x.plantId===p.id)&&!s.losses.some(x=>x.plantId===p.id));
+  const status = [["C","Completa"],["P","Parcial"],["NR","No revisada"]];
+  const tabButton = (key,art,label) => `<button type="button" data-hf-open="${key}" aria-controls="hf-${key}" aria-expanded="false">${art}${label}</button>`;
+  const guideLine = code => `<div><b>${code}</b><span>${E(descriptions[code])}</span></div>`;
+  return `<form id="rowForm" class="hf" aria-labelledby="hf-name" novalidate>
+  <input type="hidden" name="plantId" value="${E(r.plantId)}"><input type="hidden" name="species" value="${E(r.species)}">
+  <div class="hf-pane">${hostHeader(s,r,"closeRow")}
+   <div class="hf-content">
+    ${draft?'<p class="hf-notice">Borrador recuperado. Confirma los datos antes de guardar.</p>':""}
+    <div class="hf-title"><strong id="hf-status-label">Revisión ${s.config.unit==="stem"?"del tallo":"de la planta"}</strong>${tabButton("guide",sign("book",19),"Guía")}</div>
+    <section id="hf-guide" class="hf-guide" hidden>
+      <p>Observa tallos, brotes, botones, flores y ambas caras de las hojas. Evita tocar organismos o retirar hojas.</p>
+      ${codes.map(guideLine).join("")}
+      <p>Registra cada ejemplar una sola vez. Si solo ves una mancha blanca, descríbela en notas. Los huevos por sí solos no confirman la especie.</p>
+      <p>En una revisión completa, confirma con 0 las categorías sin detecciones. En una parcial, anota solo lo que encontraste y deja lo demás sin dato.</p>
+      <button type="button" data-hf-close="guide">Cerrar guía</button>
+    </section>
+    <div class="hf-status" role="radiogroup" aria-labelledby="hf-status-label">${status.map(([value,label])=>
+      `<label><input type="radio" name="status" value="${value}" ${r.status===value?"checked":""}><span>${sign("tick",16)}${label}</span></label>`).join("")}</div>
+    <div id="hf-skip" hidden>${hostGapFields(r)}</div>
+    <div id="hf-review">
+      <div id="hf-partial" class="hf-partial" hidden>
+        <label for="hf-limit">¿Qué parte quedó sin revisar?</label>
+        <textarea id="hf-limit" name="limitation" rows="1" placeholder="Indica la parte y el motivo">${E(r.limitation)}</textarea>
+      </div>
+      <div class="hf-title hf-count-title"><strong>Huevos y larvas</strong>
+        <button type="button" class="hf-zeros" id="quickZero" hidden>Sin detecciones</button>
+        <span id="hf-count-hint" class="hf-hint"></span></div>
+      <div class="hf-grid">${hostCounters(r)}</div>
+      <div class="hf-tally"><output id="hf-sum" aria-live="polite"></output><span id="hf-blank">— Sin dato</span></div>
+      <div class="hf-tools">
+        ${tabButton("photos",fieldSign("camera",19),'Fotos y notas<span id="sf-attachments">'+(r.photos?.length||"")+'</span>')}
+        ${tabButton("other",sign("leaf",19),"Otros hallazgos")}
+      </div>
+      <section id="hf-photos" class="hf-extra" hidden>
+        ${f("note","Notas e incertidumbres",r.note,"textarea")}
+        ${photoPanel("L1",r)}
+        ${f("photo","ID de foto externa (opcional)",r.photo)}
+        <button type="button" data-hf-close="photos">Cerrar fotos y notas</button>
+      </section>
+      <section id="hf-other" class="hf-extra" hidden>
+        ${f("other","Otros organismos, áfidos o larvas sin asignar",r.other,"textarea")}
+        ${f("dead","Aparentemente muertos",r.dead,"text",[],"Indica categoría y cantidad. Exclúyelos del conteo de vivos.")}
+        <button type="button" data-hf-close="other">Cerrar otros hallazgos</button>
+      </section>
+    </div>
+    ${edit?`<section id="hf-correction" class="hf-extra">
+        <strong>Corrección del registro</strong>
+        ${f("correctionReason","Motivo de la corrección","", "textarea")}
+        ${f("actor","Persona que corrige",s.recorder,"select",teamOptions(s,s.recorder))}
+      </section>`:""}
+    <div class="hf-manage">
+      <button type="button" id="discardRow" ${draft||edit?"":"hidden"}>Descartar cambios</button>
+      ${edit?'<button type="button" id="removeRow">Borrar registro</button>':""}
+    </div>
+   </div>
+  </div>
+  <div class="hf-foot">
+    <div id="rowErr" role="alert" class="hf-error"></div>
+    <div class="hf-actions">
+      <button type="submit" id="saveHost" ${another?"":'class="hf-main"'}>${edit?"Guardar corrección":"Guardar"}</button>
+      ${another?'<button type="submit" class="hf-main" id="saveNext">Guardar y seguir</button>':""}
+    </div>
+  </div></form>`;
+}
+
+
+
+function hostCountOK(value) {
+  return value === "" || (/^\d+$/.test(value) && Number.isSafeInteger(Number(value)));
+}
+function hostHasDetails(form, evidence) {
+  return evidence.queue.length || ["note","photo","dead","other","limitation"].some(k=>form.elements[k].value.trim()) ||
+    codes.some(c => form.elements[c].value !== "");
+}
+function bindHost(form, r, evidence) {
+  const el = id => form.querySelector("#"+id), fields=form.elements;
+  const values = codes.map(c=>fields[c]);
+  const zero = el("quickZero"), err=el("rowErr"), tally=el("hf-sum"), hint=el("hf-count-hint");
+  const active = () => fields.status.value;
+  let previous=active(), filled=new Set();
+  const totals = () => {
+    const status=active(), isPartial=status==="P", absent=status==="NR";
+    el("hf-skip").hidden=!absent;
+    el("hf-review").hidden=absent;
+    el("hf-partial").hidden=!isPartial;
+    const bad=values.find(x=>!hostCountOK(x.value));
+    const blank=values.filter(x=>x.value==="").length;
+    for(const x of values){
+      const invalid=!hostCountOK(x.value), cell=x.closest(".hf-cell");
+      cell.classList.toggle("on", !invalid && num(x.value)>0);
+      x.setAttribute("aria-invalid",String(invalid));
+      x.toggleAttribute("data-long",x.value.length>3);
+      cell.querySelector('[data-delta="-1"]').disabled=invalid || num(x.value)<=0;
+      cell.querySelector('[data-delta="1"]').disabled=invalid || num(x.value)>=Number.MAX_SAFE_INTEGER;
+    }
+    const eggs=num(fields["H*"].value), larvae=larvaCodes.reduce((n,c)=>n+num(fields[c].value),0);
+    const pending=num(fields["D?"].value);
+    const positive=eggs+larvae+pending>0;
+    const details=fields.other.value.trim()||fields.dead.value.trim();
+    const any=positive||!!details;
+    const parts=[eggs?eggs+(eggs===1?" huevo":" huevos"):"",larvae?larvae+(larvae===1?" larva":" larvas"):"",pending?pending+" D?":""].filter(Boolean);
+    tally.textContent=bad?"Revisa la cantidad":parts.join(" · ") || (blank?"Conteo pendiente":details?"Sin huevos ni larvas":"Sin detecciones");
+    if(isPartial && !positive && !bad)tally.textContent="Revisión parcial";
+    el("hf-blank").textContent=blank?"— Sin dato":"";
+    for (const x of filled) if(x.value!=="0") filled.delete(x);
+    const undo=filled.size>0 && !blank;
+    zero.hidden=status!=="C" || (!blank && !undo);
+    zero.disabled=!!bad;
+    zero.textContent=undo?"Deshacer ceros":any?"Resto en 0":"Sin detecciones";
+    zero.setAttribute("aria-label",undo?"Quitar solo los ceros que se completaron juntos":any?"Resto en 0 · Confirmar categorías vacías revisadas sin detecciones":"Sin detecciones · Completar con cero las categorías revisadas");
+    hint.hidden=!zero.hidden;
+    hint.textContent=isPartial?"Solo lo observado":status==="C"?"8 de 8 categorías":"";
+    const photos=form.querySelector('[data-hf-open="photos"]');
+    photos.classList.toggle("filled",!!(fields.note.value.trim()||fields.photo.value.trim()||evidence.queue.length||r.photos?.length));
+    form.querySelector('[data-hf-open="other"]').classList.toggle("filled",!!details);
+    if(!status) tally.textContent=positive?tally.textContent:"Elige el tipo de revisión";
+  };
+  const restoreStatus = () => {
+    for (const radio of fields.status) radio.checked=radio.value===previous;
+  };
+  const statusChange = () => {
+    const value=active();
+    if (value===previous)return;
+    if (value==="NR" && (r.id || hostHasDetails(form,evidence))) {
+      restoreStatus();
+      err.textContent=r.id?"Para cambiar una inspección guardada a no revisada, anula el registro con su motivo.":"Hay datos en la ficha. Revísalos o descarta el borrador antes de marcar «No revisada».";
+      el("discardRow").hidden=false;
+      return;
+    }
+    if(previous==="NR" && (fields.reason.value.trim()||fields.replacement.value.trim()||fields.kind.value!=="not_reviewed")){
+      if(!confirm("¿Volver al conteo y descartar los datos de la omisión?")){
+        restoreStatus();return;
+      }
+      fields.reason.value=fields.replacement.value="";
+      fields.kind.value="not_reviewed";
+    }
+    if(value==="P"){
+      let cleared=false;
+      for(const x of values)if(hostCountOK(x.value)&&x.value!==""&&num(x.value)===0){x.value="";cleared=true;}
+      el("hf-partial").dataset.reset=cleared?"yes":"no";
+      filled.clear();
+    }
+    if(value==="C"&&previous==="P"&&fields.limitation.value.trim()){
+      if(!confirm("¿Confirmas que ya completaste la revisión? Se retirará la limitación y se conservarán los conteos.")){
+        restoreStatus();return;
+      }
+      fields.limitation.value="";
+    }
+    previous=value;
+  };
+  const update = e => {
+    if(e.target.name==="status" && e.type==="change" && active()===previous)return;
+    err.textContent="";
+    if(e.target.name==="status")statusChange();
+    if(values.includes(e.target))filled.delete(e.target);
+    totals();
+    if(!el("hf-review").hidden && values.includes(e.target) && !hostCountOK(e.target.value))
+      err.textContent="Escribe una cantidad entera sin signos ni decimales.";
+  };
+  // Normalizar la transición antes de que se guarde el borrador.
+  form.addEventListener("input",update,true);
+  form.addEventListener("change",update,true);
+  const changed = () => form.dispatchEvent(new Event("input",{bubbles:true}));
+  for(const x of values) {
+    x.addEventListener("focus",()=>x.select());
+    x.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();x.blur();}});
+  }
+  for(const b of form.querySelectorAll("[data-step]"))b.onclick=()=>{
+    const input=fields[b.dataset.step];
+    if(!hostCountOK(input.value))return;
+    const n=Math.max(0,num(input.value)+Number(b.dataset.delta));
+    if(!Number.isSafeInteger(n))return;
+    input.value=n===0 && active()!=="C"?"":String(n);
+    input.dispatchEvent(new Event("input",{bubbles:true}));
+  };
+  zero.onclick=()=>{
+    if(active()!=="C"||values.some(x=>!hostCountOK(x.value)))return;
+    const missing=values.filter(x=>x.value==="");
+    if(missing.length){
+      for(const x of missing){x.value="0";filled.add(x);}
+    }else{
+      for(const x of filled)if(x.value==="0")x.value="";
+      filled.clear();
+    }
+    changed();
+  };
+  function panel(key,open){
+    const b=form.querySelector('[data-hf-open="'+key+'"]'),box=el("hf-"+key);
+    b.setAttribute("aria-expanded",String(open));box.hidden=!open;
+    if(open) {
+      if(key!=="guide"){
+        const other=key==="photos"?"other":"photos";
+        el("hf-"+other).hidden=true;
+        form.querySelector('[data-hf-open="'+other+'"]').setAttribute("aria-expanded","false");
+      }
+      b.scrollIntoView({block:"start"});
+    }else b.scrollIntoView({block:"nearest"});
+  }
+  for(const b of form.querySelectorAll("[data-hf-open]"))
+    b.onclick=()=>panel(b.dataset.hfOpen,b.getAttribute("aria-expanded")!=="true");
+  for(const b of form.querySelectorAll("[data-hf-close]"))
+    b.onclick=()=>panel(b.dataset.hfClose,false);
+  form.addEventListener("click",e=>{
+    if(e.target.closest("[data-photo-remove]"))totals();
+  });
+  form.querySelector(".hf-pane").scrollTop=0;
+  modal.scrollTop=0;
+  totals();
+}
+function prepareHostCounts(form, a) {
+  const err=form.querySelector("#rowErr");
+  const issue=(message,control)=>{
+    err.textContent=message;
+    if(control)control.scrollIntoView({block:"nearest"});
+    return false;
+  };
+  if(!["C","P"].includes(a.status))return issue("Elige Completa, Parcial o No revisada.",form.querySelector(".hf-status"));
+  a.limitation=a.status==="P"?a.limitation.trim():"";
+  if(a.status==="P"&&!a.limitation)return issue("Indica qué parte quedó sin revisar y por qué.",form.elements.limitation);
+  for (const c of codes) {
+    if(!hostCountOK(a[c]))return issue("Revisa "+hostLabels[c]+". Solo se admiten números enteros de 0 en adelante.",form.elements[c]);
+    if(a[c]!=="")a[c]=String(Number(a[c]));
+  }
+  if(a.status==="C"&&codes.some(c=>a[c]==="")){
+    const action=form.querySelector("#quickZero");
+    return issue("Si revisaste las categorías vacías, pulsa «"+action.textContent+"». Si faltó revisar alguna, elige Parcial.",action);
+  }
+  if(a.status==="P"){
+    // Una parcial nunca hereda ceros, tampoco si se teclea un 0 por error.
+    const zero=codes.find(c=>a[c]==="0");
+    if(zero)return issue("En Parcial, deja en blanco lo que no verificaste. Borra el 0 de "+hostLabels[zero]+".",form.elements[zero]);
+  }
+  a.other=a.other.trim();a.dead=a.dead.trim();
+  delete a.reason;delete a.replacement;delete a.kind;
+  return true;
+}
+
+
 function score(name, label, v) {
   return `<div class="field full"><label>${E(label)}</label><div class="phase">${[
     ["", "Sin dato"],
@@ -6865,33 +7279,7 @@ function bindSentinel(form) {
 }
 
 function rowFields(k, r) {
-  let s = S(),
-    catalog = k === "L1" ? s.config.hosts : s.config.sentinels;
-  let options = catalog
-    .filter((x) => !s[k].some((v) => v.plantId === x.id && v.id !== r.id))
-    .map((x) => [x.id, x.id + " · " + x.species]);
-  if (k === "L1" || k === "F1") {
-    let p = catalog.find((x) => x.id === r.plantId),
-      canManual = s.series !== "systematic" && catalog.length === 0;
-    let selector = f(
-      "plantId",
-      "ID de la unidad",
-      r.plantId,
-      canManual ? "text" : "select",
-      options,
-      "Usa la etiqueta real de la planta o tallo.",
-    );
-    let species = f(
-      "species",
-      "Especie / código hospedera",
-      r.species || p?.species || "",
-      "text",
-      [],
-      "En la serie se obtiene del catálogo.",
-    );
-    if (k === "L1")
-      return `<div class="unithead"><div><small>Hospederas · ${panelCoverage(s, k).complete}/${scientificHosts(s).length} completas</small><h3 tabindex="-1" autofocus>${E((r.plantId || "Selecciona unidad").replace(/^ENS-/,""))}</h3><div class="speciesline">${E(r.species || "")}</div><small>${E(p?.location || "Ubicación por verificar")}${r.plantId === s.config.reserveHost ? " · Reserva fuera del panel científico" : ""}</small></div><span class="fb-host-art" aria-hidden="true"></span></div><details class="referencebox" ${canManual ? "open" : ""}><summary>Identificación de la unidad</summary>${g(selector, species)}</details>${!r.id ? `<div class="quicktiles"><button type="button" id="quickZero" class="quicktile primary"><span class="qicon" aria-hidden="true">✓</span><strong>Sin detecciones</strong><small>Revisé toda la planta</small></button><button type="button" id="quickFound" class="quicktile"><span class="qicon" aria-hidden="true">+</span><strong>Con detecciones</strong><small>Huevos y larvas</small></button><button type="button" id="quickPartial" class="quicktile"><span class="qicon" aria-hidden="true">◐</span><strong>Parcial</strong><small>Solo una parte</small></button><button type="button" id="quickLoss" class="quicktile"><span class="qicon" aria-hidden="true">—</span><strong>No revisada</strong><small>Ausente o inaccesible</small></button></div>` : ""}<div id="hostDetail" ${!r.id ? "hidden" : ""}>${g(statusTiles("status", "Estado de la inspección", r.status, "host"), f("limitation", "Partes inaccesibles / limitación", r.limitation, "textarea"))}${counts(r)}<details class="plantdetails" ${r.dead || r.other ? "open" : ""}><summary>Otros organismos, áfidos o ejemplares aparentemente muertos</summary>${g(f("dead", "Aparentemente muertos: categoría y cantidad", r.dead, "text", [], "Ejemplo L3:2. No dupliques en conteos vivos."), f("other", "Otros organismos / larvas sin asignar / áfidos", r.other, "textarea"))}</details><details class="plantdetails"><summary>Ayuda visual · huevos y estadios larvarios</summary>${guide()}</details></div>`;
-  }
+  const s=S();
   if (adultModule(k)) return adultEntry(s,k,r);
   return g(
     f("time", "Hora", r.time, "time"),
@@ -6998,19 +7386,6 @@ function uncertain(k, r) {
             ? /pendiente|inciert|dud|provisional|\?/i.test([r.species, r.visitor, r.note].join(" "))
             : false;
 }
-function setHostStatus(form, value) {
-  for (const el of form.querySelectorAll('input[type="radio"][name="status"]')) {
-    el.checked = el.value === value;
-  }
-  const checked = form.querySelector('input[name="status"]:checked');
-  if (!checked || checked.value !== value) throw Error("No se pudo seleccionar el estado de inspección.");
-}
-function submitHostZero(form) {
-  const next = document.getElementById("saveNext") || form.querySelector('button[type="submit"]');
-  if (form.dataset.saving === "yes") return;
-  if (typeof form.requestSubmit === "function") form.requestSubmit(next);
-  else next.click();
-}
 function openRow(k, id, plantId, groupCtx = null) {
   let s = S();
   if (!opened(s)) {
@@ -7085,7 +7460,8 @@ function openRow(k, id, plantId, groupCtx = null) {
     r.batchIndex = groupCtx.index;
   }
   editContext = { k, id };
-  if(k==="F1") modal.innerHTML=sentinelForm(s,r,savedDraft);
+  if(k==="L1") modal.innerHTML=hostForm(s,r,savedDraft);
+  else if(k==="F1") modal.innerHTML=sentinelForm(s,r,savedDraft);
   else modal.innerHTML = `<h2>${id ? "Editar" : "Nuevo registro"} · ${labels[k]}</h2>${r.plantId && !["L1","F1"].includes(k) ? `<p class="recordIdentity"><strong>${E(r.plantId)}</strong> · ${E(r.species || "")}</p>` : ""}${groupCtx ? `<p class="recordIdentity">Avistamiento agrupado · individuo ${groupCtx.index} de ${groupCtx.total}</p>` : ""}${id ? `<p class="muted">Registro ${E(r.id)} · correcciones conservadas</p>` : ""}<form id="rowForm">${rowFields(k, r)}<details class="photo-details"><summary>Fotos y notas</summary>${photoPanel(k, r)}${photoRefs(s, r)}</details>${id ? `<div class="card"><h3>Motivo de corrección</h3>${g(f("correctionReason", "Motivo (obligatorio si cambias datos)", "", "textarea", [], "Se conserva el valor anterior.", true), f("actor", "Persona que corrige", s.recorder, "select", teamOptions(s, s.recorder)))}</div>` : ""}<div id="rowErr" class="err" role="alert"></div><div class="actions sticky"><button type="submit" class="${["L1", "F1"].includes(k) && !id ? "ghost" : "primary"}">Guardar registro</button>${["L1", "F1"].includes(k) && !id ? '<button type="submit" id="saveNext" class="primary">Guardar y seguir →</button>' : ""}<button type="button" id="closeRow">${draftKey ? "Salir con borrador" : "Volver sin guardar"}</button>${draftKey ? '<button type="button" id="discardRow" class="small">Descartar cambios</button>' : ""}${id ? '<button type="button" id="removeRow" class="danger small">Borrar registro</button>' : ""}</div></form>`;
   modal.showModal();
   let form = document.getElementById("rowForm");
@@ -7117,15 +7493,9 @@ function openRow(k, id, plantId, groupCtx = null) {
       evidence.dispose();
       modal.oncancel = null;
     };
-    if (savedDraft && k!=="F1") {
-      document.getElementById("hostDetail")?.removeAttribute("hidden");
-      modal.insertAdjacentHTML(
-        "afterbegin",
-        '<p class="draft-banner">Borrador recuperado · confirma para guardar.</p>',
-      );
-    }
   }
   document.getElementById("closeRow").onclick = () => {
+    if (form.dataset.saving === "yes") return;
     if (
       groupCtx &&
       !confirm(
@@ -7136,6 +7506,7 @@ function openRow(k, id, plantId, groupCtx = null) {
     if (evidence.queue.length && !confirm("Hay fotografías sin guardar. ¿Deseas descartarlas?")) return;
     modal.close();
     evidence.dispose();refreshPanel();
+    if(k==="L1" && s.fieldDrafts?.[draftKey])writeQueue.then(ok=>{if(ok&&!modal.open)toast("Borrador conservado en este equipo");});
   };
   modal.oncancel = (e) => {
     if (form.dataset.saving === "yes") {
@@ -7172,87 +7543,11 @@ function openRow(k, id, plantId, groupCtx = null) {
   }
   if(adultModule(k)) bindAdult(form,k,id);
   if (k === "F1") bindSentinel(form);
-  modal.querySelectorAll("[data-step]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        let x = form.elements[b.dataset.step],
-          v = x.value === "" ? 0 : num(x.value);
-        x.value = Math.max(0, v + Number(b.dataset.delta));
-        x.dispatchEvent(new Event("input", { bubbles: true }));
-      }),
-  );
-  if (k === "L1") {
-    let detail = document.getElementById("hostDetail"),
-      show = (st) => {
-        detail.hidden = false;
-        setHostStatus(form, st);
-        document.getElementById("rowErr").textContent = "";
-        modal.querySelectorAll(".quicktile").forEach(el=>el.classList.toggle("chosen",el.id === (st==="C"?"quickFound":"quickPartial")));
-        form.elements.limitation.closest(".field").hidden = st === "C";
-        if (st === "C") form.elements.limitation.value = "";
-        form.dispatchEvent(new Event("change", { bubbles: true }));
-      };
-    for (let [b, st] of [
-      ["quickFound", "C"],
-      ["quickPartial", "P"],
-    ]) {
-      let el = document.getElementById(b);
-      if (el) el.onclick = () => show(st);
-    }
-    form.querySelectorAll('[name="status"]').forEach((el) =>
-      el.addEventListener("change", () => {
-        form.elements.limitation.closest(".field").hidden = form.elements.status.value === "C";
-      }),
-    );
-    let loss = document.getElementById("quickLoss");
-    if (loss)
-      loss.onclick = () => {
-        if (
-          evidence.queue.length &&
-          !confirm("La ficha de pérdida no admite imágenes todavía. ¿Descartar fotos pendientes?")
-        )
-          return;
-        let unit = form.elements.plantId.value;
-        evidence.dispose();
-        modal.close();
-        openLoss(undefined, unit);
-      };
-  }
-  if (k === "L1" && document.getElementById("quickZero"))
-    document.getElementById("quickZero").onclick = () => {
-      if (!form.elements.plantId.value || !form.elements.species.value) {
-        document.getElementById("rowErr").textContent = "Selecciona la unidad real antes de confirmar.";
-        return;
-      }
-      if (
-        form.elements.dead.value ||
-        form.elements.other.value ||
-        codes.some((c) => num(form.elements[c].value) > 0)
-      ) {
-        document.getElementById("rowErr").textContent =
-          "Hay detecciones registradas; no se pueden borrar con el acceso rápido.";
-        return;
-      }
-      setHostStatus(form, "C");
-      document.getElementById("rowErr").textContent = "";
-      form.elements.limitation.value = "";
-      for (let c of codes) form.elements[c].value = "0";
-      submitHostZero(form);
-    };
-  if (k === "L1")
-    document.getElementById("zeros").onclick = () => {
-      if (form.elements.status.value !== "C") {
-        document.getElementById("rowErr").textContent =
-          "Solo se pueden completar todos los ceros después de una inspección completa.";
-        return;
-      }
-      for (let c of codes) if (form.elements[c].value === "") form.elements[c].value = "0";
-      form.dispatchEvent(new Event("input", { bubbles: true }));
-    };
+  if (k === "L1") bindHost(form,r,evidence);
   if (id) {
     document.getElementById("removeRow").onclick = async () => {
       if(form.dataset.saving==="yes") return;
-      let reason = form.elements.correctionReason.value || (s.series==="practice"?"Registro de prueba borrado":""),
+      let reason = form.elements.correctionReason.value.trim() || (s.series==="practice"?"Registro de prueba borrado":""),
         actor = form.elements.actor.value || (s.series==="practice"?s.recorder:"");
       if (!reason || !actor) {
         document.getElementById("rowErr").textContent =
@@ -7274,10 +7569,13 @@ function openRow(k, id, plantId, groupCtx = null) {
   form.onsubmit = async (e) => {
     e.preventDefault();
     let a = data(form);
-    if(k==="L1" && !a.status){document.getElementById("rowErr").textContent="Elige Sin detecciones, Con detecciones o Parcial antes de guardar.";return;}
-    if (k === "L1" && a.status === "C") {
-      if (!confirmCounts(a, form)) return;
-      a.limitation = "";
+    if (form.dataset.saving === "yes") return;
+    if (k === "L1") {
+      if (a.status==="NR") {
+        if(id){document.getElementById("rowErr").textContent="Anula primero la inspección registrada.";return;}
+        return saveHostGap(s,form,null,e.submitter?.id==="saveNext",evidence);
+      }
+      if (!prepareHostCounts(form,a))return;
     }
     if (k === "F1") {
       if (form.elements.nectarContext.disabled) a.nectarContext = "";
@@ -7321,7 +7619,10 @@ function openRow(k, id, plantId, groupCtx = null) {
       actor = a.actor;
     delete a.correctionReason;
     delete a.actor;
-    if (id && (!reason || !actor)) errs.push("Indica motivo de corrección y código.");
+    if (id && (!reason?.trim() || !actor)) {
+      errs.push("Indica motivo de corrección y código.");
+      if(k==="L1")form.querySelector("#hf-correction").scrollIntoView({block:"nearest"});
+    }
     if (errs.length) {
       if(k==="F1"&&errs.some(x=>x.includes("Fotos y notas")))form.querySelector(".sf-photos").open=true;
       document.getElementById("rowErr").textContent = errs.join(" ");
@@ -7338,6 +7639,10 @@ function openRow(k, id, plantId, groupCtx = null) {
       photos: r.photos || [],
       review: { status: "pending", reviewer: "", date: "", note: "" },
     };
+    if (k === "L1") {
+      // Al recuperar un borrador también se excluyen los campos de omisión.
+      delete rr.kind;delete rr.reason;delete rr.replacement;
+    }
     if (k === "A1") {
       s.lastSegment = rr.segment;
       delete rr.duplicateDecision;
@@ -7411,65 +7716,75 @@ function openRow(k, id, plantId, groupCtx = null) {
     }
   };
 }
-function openLoss(id, plantId) {
-  let s = S(),
-    r = id ? s.losses.find((x) => x.id === id) : { plantId: plantId || "" };
-  if (!opened(s) || s.type === "BRIEF") return;
-  let options = s.config.hosts
-    .filter(
-      (h) =>
-        !s.L1.some((v) => v.plantId === h.id) && !s.losses.some((v) => v.plantId === h.id && v.id !== id),
-    )
-    .map((h) => [h.id, h.id + " · " + h.species]);
-  modal.innerHTML = `<h2>Unidad no revisada / perdida</h2><p>Este registro documenta cobertura del panel; nunca se convierte en una fila de ceros.</p><form id="lossForm">${g(
-    f("plantId", "Unidad", r.plantId, s.config.hosts.length ? "select" : "text", options),
-    f("kind", "Situación", r.kind, "select", [
-      ["not_reviewed", "No revisada"],
-      ["lost", "Perdida / ausente"],
-      ["inaccessible", "Inaccesible"],
-    ]),
-    f("reason", "Motivo", r.reason, "textarea", [], "", true),
-    f("replacement", "ID de sustitución, si ya existe (no reutilizar ID)", r.replacement),
-  )}<div id="lossError" class="err"></div><div class="actions"><button class="primary">Guardar</button><button type="button" id="cancelLoss">Cancelar</button>${id ? '<button type="button" class="danger" id="deleteLoss">Borrar registro</button>' : ""}</div></form>`;
-  modal.showModal();
-  document.getElementById("cancelLoss").onclick = () => modal.close();
-  if (id)
-    document.getElementById("deleteLoss").onclick = async () => {
-      if(!confirm("¿Borrar este registro de unidad no revisada?"))return;
-      let reason = s.series==="practice"?"Registro de prueba borrado":prompt("Motivo de anulación:");
-      if (!reason) return;
-      audit(s, "losses", id, r, null, reason, s.recorder);
-      s.losses = s.losses.filter((x) => x.id !== id);
-      invalidate(s);
-      save();
-      modal.close();
-      render();
-    };
-  document.getElementById("lossForm").onsubmit = (e) => {
-    e.preventDefault();
-    let a = data(e.target);
-    if (
-      !a.plantId ||
-      !a.kind ||
-      !a.reason ||
-      a.replacement === a.plantId ||
-      s.L1.some((x) => x.plantId === a.plantId) ||
-      s.losses.some((x) => x.plantId === a.plantId && x.id !== id)
-    ) {
-      document.getElementById("lossError").textContent =
-        "Completa datos y verifica que no haya una inspección o pérdida previa de esta unidad.";
-      return;
-    }
-    a = { ...a, id: id || uid() };
-    audit(s, "losses", a.id, id ? r : null, a, "Registro de cobertura / pérdida", s.recorder);
-    if (id) s.losses[s.losses.findIndex((x) => x.id === id)] = a;
-    else s.losses.push(a);
-    invalidate(s);
-    save();
-    modal.close();
-    render();
-  };
+// Las omisiones se exportan por separado, sin crear una fila de conteos.
+async function saveHostGap(s, form, old=null, next=false, evidence=null) {
+  if(form.dataset.saving==="yes")return;
+  const a=data(form),err=form.querySelector(".hf-error");
+  const plantId=a.plantId, kind=a.kind,reason=a.reason.trim(),replacement=a.replacement.trim();
+  const fail=(msg,field)=>{err.textContent=msg;field?.scrollIntoView({block:"nearest"});};
+  if(!plantId||!s.config.hosts.some(p=>p.id===plantId))return fail("Selecciona una unidad del catálogo.",form.elements.plantId);
+  if(!hostSituations.some(([v])=>v===kind))return fail("Indica qué ocurrió con esta unidad.",form.elements.kind);
+  if(!reason)return fail("Escribe el motivo por el que no se revisó.",form.elements.reason);
+  if(replacement && (replacement===plantId || (replacement!==old?.replacement &&
+    (s.config.hosts.some(p=>p.id===replacement)||s.losses.some(l=>l.id!==old?.id&&l.replacement===replacement)))))
+    return fail("Elige un identificador de sustitución que no se haya usado.",form.elements.replacement);
+  if(s.L1.some(r=>r.plantId===plantId)||s.losses.some(r=>r.plantId===plantId&&r.id!==old?.id))
+    return fail("Ya hay un registro de esta planta. Abre su ficha en el panel.");
+  if(evidence && hostHasDetails(form,evidence))
+    return fail("Se conservan datos de inspección. Revísalos antes de marcar la omisión.");
+  const key="L1:"+plantId;
+  if(!evidence && s.fieldDrafts?.[key])
+    return fail("Hay un borrador para esta planta. Ábrelo en el panel para evitar perder datos.");
+  if(old && !a.correctionReason?.trim())return fail("Indica el motivo de la corrección.",form.elements.correctionReason);
+  const row={plantId,kind,reason,replacement,id:old?.id||uid()};
+  form.dataset.saving="yes";form.inert=true;
+  audit(s,"losses",row.id,old,row,old?a.correctionReason.trim():"Registro de cobertura / pérdida",s.recorder);
+  if(old)s.losses[s.losses.findIndex(x=>x.id===old.id)]=row;
+  else s.losses.push(row);
+  if(s.fieldDrafts)delete s.fieldDrafts[key];
+  invalidate(s);
+  if(!await save())return;
+  evidence?.dispose();modal.oncancel=null;modal.close();render();
+  if(next)openRow("L1");
+  else toast("Omisión guardada sin conteos");
 }
+function openLoss(id, plantId) {
+  const s=S();
+  if(!opened(s)||s.type==="BRIEF")return;
+  const old=id?s.losses.find(l=>l.id===id):null;
+  if(id&&!old)return;
+  const options=s.config.hosts.filter(h=>!s.L1.some(r=>r.plantId===h.id)&&!s.losses.some(l=>l.plantId===h.id))
+    .map(h=>[h.id,h.id+" · "+h.species]);
+  if(!id&&!options.length)return toast("No hay unidades pendientes en el catálogo.");
+  const header=old?hostHeader(s,old,"cancelLoss"):`<div class="hf-head"><h2 id="hf-name" tabindex="-1" autofocus>Sin revisión</h2>
+    <button type="button" class="hf-exit" aria-label="Cerrar" id="cancelLoss">${sign("cross",19)}</button></div>`;
+  modal.innerHTML=`<form id="lossForm" class="hf" aria-labelledby="hf-name"><div class="hf-pane">${header}
+    <div class="hf-content">
+      ${old?`<input type="hidden" name="plantId" value="${E(old.plantId)}">`:f("plantId","Unidad",plantId,"select",options)}
+      ${hostGapFields(old||{})}
+      ${old?f("correctionReason","Motivo de la corrección","","textarea")+'<div class="hf-manage"><button type="button" id="deleteLoss">Borrar registro</button></div>':""}
+    </div></div>
+    <div class="hf-foot"><div class="hf-error" id="lossError" role="alert"></div>
+      <div class="hf-actions"><button type="button" id="hf-cancel">Cancelar</button><button class="hf-main" type="submit">Guardar</button></div>
+    </div></form>`;
+  const form=modal.querySelector("#lossForm");
+  modal.showModal();
+  modal.oncancel=e=>{if(form.dataset.saving==="yes")e.preventDefault();};
+  form.querySelector("#cancelLoss").onclick=form.querySelector("#hf-cancel").onclick=()=>{modal.oncancel=null;modal.close();};
+  if(old)form.querySelector("#deleteLoss").onclick=async()=>{
+    if(form.dataset.saving==="yes")return;
+    const reason=form.elements.correctionReason.value.trim() || (s.series==="practice"?"Registro de práctica anulado":"");
+    if(!reason){form.querySelector("#lossError").textContent="Escribe el motivo de la anulación.";return;}
+    if(!confirm("¿Borrar el registro de omisión de "+old.plantId+"? La unidad quedará pendiente."))return;
+    form.inert=true;form.dataset.saving="yes";
+    audit(s,"losses",old.id,old,null,reason,s.recorder);
+    s.losses=s.losses.filter(r=>r.id!==old.id);invalidate(s);
+    if(await save()){modal.oncancel=null;modal.close();render();toast("Omisión anulada");}
+  };
+  form.onsubmit=e=>{e.preventDefault();return saveHostGap(s,form,old);};
+}
+
+
 // Original photographs in IndexedDB, never transformed or used as identification without review.
 function photoDB() {
   return new Promise((res, rej) => {
@@ -7548,7 +7863,7 @@ function sessionErrors(s) {
     if (k !== "F1" && !m.zero) e.push(k + ": falta condición de cero.");
     if (["NR", "CA"].includes(m.status) && ((s[k] || []).length || m.zero !== "NA"))
       e.push(k + ": no realizado/cancelado no puede tener datos sistemáticos ni cero.");
-    if (["C", "P"].includes(m.status) && k !== "F1" && m.zero === "NA")
+    if (["C", "P"].includes(m.status) && k !== "F1" && k !== "L1" && m.zero === "NA")
       e.push(k + ": hubo búsqueda, revisar cero.");
     if (
       k === "A1" &&
@@ -7562,12 +7877,8 @@ function sessionErrors(s) {
     if (k === "A1" && m.status === "C" && m.conditions !== "yes")
       e.push("A1: condiciones no mantenidas; revisar comparabilidad y estado.");
     if (k === "L1" && ["C", "P"].includes(m.status)) {
-      let found = s.L1.some(
-        (r) => r.plantId !== s.config.reserveHost && (codes.some((c) => num(r[c]) > 0) || r.dead || r.other),
-      );
-      if (!s.L1.length) e.push("L1: falta inspección real.");
-      if (found && m.zero === "yes") e.push("L1: hay detecciones; revisa cero.");
-      if (!found && m.zero === "no") e.push("L1: no hay detecciones en unidades revisadas; revisa cero.");
+      if (!s.L1.some(r=>r.plantId!==s.config.reserveHost&&["C","P"].includes(r.status)))e.push("L1: falta inspección real.");
+      if (m.zero!==hostSearchResult(s))e.push("L1: actualiza el cierre de hospederas para revisar las detecciones.");
       if (m.status === "C" && !panelCoverage(s, k).all)
         e.push("L1: el panel no se completó; usa parcial y documenta faltantes.");
     }
@@ -8208,7 +8519,7 @@ function exportTables(sessions) {
   table("monthly_summary_provisional", Object.values(months));
   return out;
 }
-const dictionary = `OBSERVATORIO MONARCA · CECA MATOS · DICCIONARIO DE DATOS / DATA DICTIONARY v1.0 · App 4.4 · Esquema 1.0-beta.2\n\nRECORRIDO · T1_route_steps conserva las cinco etapas por reloj del equipo, sin geolocalización. routeStep identifica la etapa de captura (1, 3, 5 caminata, 2 bosque P2, 4 jardín P1). routePlace describe el tramo o punto. observedAt es el instante de apertura de una ficha en vivo. El reloj registra tiempos y no valida cobertura, detecciones ni ceros. Las observaciones previas pueden carecer de etapa.\n\nFOTOS: category = contenido declarado por el registrador (no es identificación validada); source = acceso cámara/galería solicitado; selectedAt = sello UTC de selección, no fecha EXIF. batchId/batchSize/batchIndex agrupan individuos observados juntos en A1; cada fila se captura por separado y únicamente las filas guardadas cuentan.\n\nRESERVA: con 85 inventariadas, la unidad suplementaria se exporta en supplementary_host_* y queda excluida de los índices y denominadores del panel científico L1. Se puede completar el panel sin revisar la reserva. En visitas breves L1 y F1 quedan NR con scheduled=no. El resumen separa unplanned_modules, not_performed_modules y cancelled_modules. timer_seconds guarda segundos del cronómetro finalizado. nectarContext aclara un recurso observado fuera de la unidad. El campo appVersion identifica la app exportadora y version el esquema. Cada sesión conserva la versión de su protocolo en method_version y la de sus paneles. Un campo vacío indica un método sin configurar. visit_status separa borradores, visitas en curso, cerradas y canceladas. sessions_recorded excluye cancelaciones y borradores. reviewed_sessions incluye solo revisiones que cumplen los controles actuales.\n\nM0: session_pause_minutes = minutos de pausas reales de la sesión; effective_minutes = fin − inicio − pausas. A1: effective = fin − inicio − pauses. Horas locales HH:MM; el rango de captura diario es 08:00–18:00, no sustituye los criterios de observación de adultos.\n\nBase: Monarch_Field_Forms_v1_1_EN.pdf (11 Nov 2026), Monarch_Training_Guide_v2_0_EN.pdf, propuesta definitiva 11 Nov 2026. Adaptación digital piloto. No sustituye calibración ni autorización científica.\n\nORGANIZACIÓN: Las carpetas CECA_serie/, practica/ y escolar/ separan procedencia. Los incidentales de A2 se exportan en tabla independiente. session_id es la llave común; record_id identifica una observación. Las filas no revisadas no son ceros. Las tablas session_indices_provisional y monthly_summary_provisional son ayudas de control, no inferencias ni informe final. La revisión puede contener incertidumbres taxonómicas conservadas. Filtra session_review_status (validated/corrected) y revisa estado del módulo antes de analizar. La meta de 8 sesiones por mes es para CECA, no práctica ni escuela; meses sin sesiones no aparecen.\n\nM0: site (sitio), location (coordenadas/referencia), observer (observador), recorder (registrador), start/end (hora local), effective_minutes (minutos efectivos), method_version, route_version, measured_route_m (longitud medida), reference_550_checked, actual_distance_m (distancia T1 real), host_panel_version, host_unit (plant/planta, stem/tallo), host_definition, hosts_planned, host_complete/partial/unreviewed_or_lost (unidades), sentinel_panel_version, weather start_/finish_ (temp: °C, tempSource: fuente, wind: Beaufort 0–3/>3, sky: clear/partly/overcast/fog, rain: yes/no, note: notas). Las fechas ISO son YYYY-MM-DD, las horas HH:MM locales; sellos de auditoría ISO UTC.\n\nM0_module_effort: status C completo / P parcial / NR no realizado / CA cancelado; zero yes = búsqueda sin detecciones, no = detecciones, NA = no aplica. F1 siempre NA para cero de módulo. reason = motivo; effective = min; distance = m; pauses = min; conditions yes/no; duplicate = duplicados excluidos; max = máximo simultáneo de Dp en punto; pending = D? del punto. Las columnas ajenas a un módulo quedan vacías.\n\nL1: plantId = ID del inventario; species = código/especie hospedera; status = C/P; H* = huevos compatibles con Danaus, no especie confirmada; L1–L5 = larvas vivas D. plexippus por estadio; L? = monarca confirmada con estadio incierto; D? = Danaus especie pendiente, excluida de Dp; dead = categoría:cantidad aparentemente muertos (sin duplicar vivos); other = otros organismos/notas; limitation = partes inaccesibles; photo = ID externo. Conteos enteros por unidad. L1_unreviewed_lost: kind = no revisada/perdida/inaccesible; replacement = nuevo ID, no reciclar IDs.\n\nA1: time, segment, taxon Dp/D?, sex H/M/?, behavior V vuelo / R reposo / C cópula / O oviposición / N néctar floral observado (varios códigos en una fila, firstBehavior = primera conducta observada, para H4). resource = planta/recurso; possibleDuplicate yes/no; photo/note. Una fila por avistamiento aceptado, no por comportamiento.\n\nA2: P1 jardín, P2 bosque; point_id = ubicación fija; time, taxon Dp/D?/other, taxonDetail, behaviorText, resource, photo/note. El máximo simultáneo y pendientes están en M0_module_effort. Incidentals: place, taxon, stage egg/larva/pupa/adult/other, certainty confirmed/pending, behaviorText; no combinar con T1 o L1.\n\nF1: plantId, species, definition (unidad visible), reference (foto de referencia), status C/P/NR; buds/flowers/fruit = 0 ausente tras búsqueda completa, 1 ≤1/3, 2 >1/3 a 2/3, 3 >2/3; sin dato = vacío, no equivale a cero; visitor, behaviorText, time, limitation, management/managementDate, photo/note. No volumen de néctar.\n\nQA: review_status pending/validated/uncertain_retained, reviewer, review_date, review_note. Sesiones draft/pending/validated/corrected. Audit: old_value/new_value JSON, reason, actor, timestamp. Conserva archivos originales de foto (nombre original, identificador, tamaño, tipo y fecha de modificación); la fecha del archivo no sustituye fecha de observación. linked_photo_ids = nombres de copia en respaldo.\n\nÍNDICES: confirmedLarvae suma L1–L5 + L? de unidades C; occupied = C con larvas Dp; larvaePerUnit = Dp / C; occupiedPct = ocupadas / C ×100. partialLarvae se reporta aparte; zero cuenta unidades C sin H*, larvas, D?, muertos u otros organismos registrados. adult = filas Dp T1, pending = D?; adultKm = Dp ×1000 / m reales; adultHour = Dp ×60 / min efectivos; no combinar A2. Comparar recorridos C compatibles; la interfaz no estima supervivencia, prevalencia OE, origen migratorio ni tamaño poblacional.\n\nRESPALDO: El JSON contiene todos los borradores, configuraciones y bitácora. La restauración reemplaza la base local, requiere respaldo previo. Las fotografías originales están en fotos/. No comparte datos automáticamente. Verifica los archivos y exporta al final de cada jornada; conserva copia mensual institucional.\n`;
+const dictionary = `OBSERVATORIO MONARCA · CECA MATOS · DICCIONARIO DE DATOS / DATA DICTIONARY v1.0 · App 4.5 · Esquema 1.0-beta.2\n\nRECORRIDO · T1_route_steps conserva las cinco etapas por reloj del equipo, sin geolocalización. routeStep identifica la etapa de captura (1, 3, 5 caminata, 2 bosque P2, 4 jardín P1). routePlace describe el tramo o punto. observedAt es el instante de apertura de una ficha en vivo. El reloj registra tiempos y no valida cobertura, detecciones ni ceros. Las observaciones previas pueden carecer de etapa.\n\nFOTOS: category = contenido declarado por el registrador (no es identificación validada); source = acceso cámara/galería solicitado; selectedAt = sello UTC de selección, no fecha EXIF. batchId/batchSize/batchIndex agrupan individuos observados juntos en A1; cada fila se captura por separado y únicamente las filas guardadas cuentan.\n\nRESERVA: con 85 inventariadas, la unidad suplementaria se exporta en supplementary_host_* y queda excluida de los índices y denominadores del panel científico L1. Se puede completar el panel sin revisar la reserva. En visitas breves L1 y F1 quedan NR con scheduled=no. El resumen separa unplanned_modules, not_performed_modules y cancelled_modules. timer_seconds guarda segundos del cronómetro finalizado. nectarContext aclara un recurso observado fuera de la unidad. El campo appVersion identifica la app exportadora y version el esquema. Cada sesión conserva la versión de su protocolo en method_version y la de sus paneles. Un campo vacío indica un método sin configurar. visit_status separa borradores, visitas en curso, cerradas y canceladas. sessions_recorded excluye cancelaciones y borradores. reviewed_sessions incluye solo revisiones que cumplen los controles actuales.\n\nM0: session_pause_minutes = minutos de pausas reales de la sesión; effective_minutes = fin − inicio − pausas. A1: effective = fin − inicio − pauses. Horas locales HH:MM; el rango de captura diario es 08:00–18:00, no sustituye los criterios de observación de adultos.\n\nBase: Monarch_Field_Forms_v1_1_EN.pdf (11 Nov 2026), Monarch_Training_Guide_v2_0_EN.pdf, propuesta definitiva 11 Nov 2026. Adaptación digital piloto. No sustituye calibración ni autorización científica.\n\nORGANIZACIÓN: Las carpetas CECA_serie/, practica/ y escolar/ separan procedencia. Los incidentales de A2 se exportan en tabla independiente. session_id es la llave común; record_id identifica una observación. Las filas no revisadas no son ceros. Las tablas session_indices_provisional y monthly_summary_provisional son ayudas de control, no inferencias ni informe final. La revisión puede contener incertidumbres taxonómicas conservadas. Filtra session_review_status (validated/corrected) y revisa estado del módulo antes de analizar. La meta de 8 sesiones por mes es para CECA, no práctica ni escuela; meses sin sesiones no aparecen.\n\nM0: site (sitio), location (coordenadas/referencia), observer (observador), recorder (registrador), start/end (hora local), effective_minutes (minutos efectivos), method_version, route_version, measured_route_m (longitud medida), reference_550_checked, actual_distance_m (distancia T1 real), host_panel_version, host_unit (plant/planta, stem/tallo), host_definition, hosts_planned, host_complete/partial/unreviewed_or_lost (unidades), sentinel_panel_version, weather start_/finish_ (temp: °C, tempSource: fuente, wind: Beaufort 0–3/>3, sky: clear/partly/overcast/fog, rain: yes/no, note: notas). Las fechas ISO son YYYY-MM-DD, las horas HH:MM locales; sellos de auditoría ISO UTC.\n\nM0_module_effort: status C completo / P parcial / NR no realizado / CA cancelado; zero yes = búsqueda sin detecciones, no = detecciones, NA = no aplica. F1 siempre NA para cero de módulo. reason = motivo; effective = min; distance = m; pauses = min; conditions yes/no; duplicate = duplicados excluidos; max = máximo simultáneo de Dp en punto; pending = D? del punto. Las columnas ajenas a un módulo quedan vacías.\n\nL1: plantId = ID del inventario; species = código/especie hospedera; status = C/P; H* = huevos compatibles con Danaus, no especie confirmada; L1–L5 = larvas vivas D. plexippus por estadio; L? = monarca confirmada con estadio incierto; D? = Danaus especie pendiente, excluida de Dp; dead = categoría:cantidad aparentemente muertos (sin duplicar vivos); other = otros organismos/notas; limitation = partes inaccesibles; photo = ID externo. Conteos enteros por unidad. En la ficha 4.5, la revisión completa requiere confirmar todos los conteos y la parcial conserva sin dato las categorías no verificadas. El resultado del módulo es NA si solo hay parciales sin detecciones que no permiten confirmar ceros. L1_unreviewed_lost: kind = no revisada/perdida/inaccesible; replacement = nuevo ID, no reciclar IDs.\n\nA1: time, segment, taxon Dp/D?, sex H/M/?, behavior V vuelo / R reposo / C cópula / O oviposición / N néctar floral observado (varios códigos en una fila, firstBehavior = primera conducta observada, para H4). resource = planta/recurso; possibleDuplicate yes/no; photo/note. Una fila por avistamiento aceptado, no por comportamiento.\n\nA2: P1 jardín, P2 bosque; point_id = ubicación fija; time, taxon Dp/D?/other, taxonDetail, behaviorText, resource, photo/note. El máximo simultáneo y pendientes están en M0_module_effort. Incidentals: place, taxon, stage egg/larva/pupa/adult/other, certainty confirmed/pending, behaviorText; no combinar con T1 o L1.\n\nF1: plantId, species, definition (unidad visible), reference (foto de referencia), status C/P/NR; buds/flowers/fruit = 0 ausente tras búsqueda completa, 1 ≤1/3, 2 >1/3 a 2/3, 3 >2/3; sin dato = vacío, no equivale a cero; visitor, behaviorText, time, limitation, management/managementDate, photo/note. No volumen de néctar.\n\nQA: review_status pending/validated/uncertain_retained, reviewer, review_date, review_note. Sesiones draft/pending/validated/corrected. Audit: old_value/new_value JSON, reason, actor, timestamp. Conserva archivos originales de foto (nombre original, identificador, tamaño, tipo y fecha de modificación); la fecha del archivo no sustituye fecha de observación. linked_photo_ids = nombres de copia en respaldo.\n\nÍNDICES: confirmedLarvae suma L1–L5 + L? de unidades C; occupied = C con larvas Dp; larvaePerUnit = Dp / C; occupiedPct = ocupadas / C ×100. partialLarvae se reporta aparte; zero cuenta unidades C sin H*, larvas, D?, muertos u otros organismos registrados. adult = filas Dp T1, pending = D?; adultKm = Dp ×1000 / m reales; adultHour = Dp ×60 / min efectivos; no combinar A2. Comparar recorridos C compatibles; la interfaz no estima supervivencia, prevalencia OE, origen migratorio ni tamaño poblacional.\n\nRESPALDO: El JSON contiene todos los borradores, configuraciones y bitácora. La restauración reemplaza la base local, requiere respaldo previo. Las fotografías originales están en fotos/. No comparte datos automáticamente. Verifica los archivos y exporta al final de cada jornada; conserva copia mensual institucional.\n`;
 function exportView() {
   const n=db.sessions.length,media=linkedPhotos(db).length;
   app.innerHTML=`<div class="t1-heading"><div><h2>Respaldos</h2><p>${n} jornadas · ${media} fotos vinculadas</p></div>${B("← Volver",selected?"return":"home","small")}</div>
@@ -8989,25 +9300,6 @@ function observationConflict(k, r) {
   )
     return "Con cero flores abiertas, precisa dónde ocurrió la alimentación o revisa la fase.";
   return "";
-}
-function confirmCounts(a, form) {
-  if (a.status !== "C") return true;
-  const blank = codes.filter((c) => a[c] === "" || a[c] == null);
-  if (!blank.length) return true;
-  const found = codes.some((c) => num(a[c]) > 0) || a.dead?.trim() || a.other?.trim();
-  const msg = found
-    ? "Quedan categorías sin dato. ¿Confirmas que las revisaste y no hubo detecciones en ellas?"
-    : "No hay detecciones anotadas. ¿Confirmas que revisaste toda la unidad y no encontraste organismos?";
-  if (!confirm(msg)) {
-    document.getElementById("rowErr").textContent =
-      "Completa el conteo o indica que la inspección fue parcial.";
-    return false;
-  }
-  for (const c of blank) {
-    a[c] = "0";
-    form.elements[c].value = "0";
-  }
-  return true;
 }
 function showNectarContext(form) {
   const display =
@@ -10773,7 +11065,7 @@ async function prepareOffline() {
     await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
     await navigator.serviceWorker.ready;
     const verify = async () => {
-      const key = "ceca-monarca-pages-beta-4.4-campo:" + new URL("./", location.href).pathname;
+      const key = "ceca-monarca-pages-beta-4.5-hospederas:" + new URL("./", location.href).pathname;
       const found = await caches.match(new URL("./cuaderno.html", location.href).href, { cacheName: key });
       info.classList.toggle("ready", !!found);
       info.textContent = found
