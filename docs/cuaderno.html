@@ -2,12 +2,13 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
+<meta name="ceca-cuaderno" content="4.6">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Observatorio Monarca del Bosque de Niebla · CECA Matos</title>
 <meta name="theme-color" content="#124e3e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Monarca CECA">
-<link rel="manifest" href="./manifest.webmanifest?v=45">
+<link rel="manifest" href="./manifest.webmanifest?v=46">
 <link rel="apple-touch-icon" sizes="180x180" href="./monarca-180-bosque.png">
 <link rel="icon" type="image/png" href="./monarca-192-bosque.png">
 <style>
@@ -4541,7 +4542,7 @@ html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .wordmark p,html b
 html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .identity{gap:9px;padding:7px 0}
 html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .identity img.logo{height:37px;width:37px}
 html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .identity h1{font:700 clamp(17px,4.65vw,21px)/1.1 var(--heading);letter-spacing:-.45px}
-html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .identity h1::after{content:"Práctica · Beta 4.5";display:block;font:570 11px/1.35 var(--ui);letter-spacing:.1px;color:#8e4a12;margin-top:2px}
+html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .identity h1::after{content:"Práctica · Beta 4.6";display:block;font:570 11px/1.35 var(--ui);letter-spacing:.1px;color:#8e4a12;margin-top:2px}
 html body.guide-now:not(.is-home):not(:has(.op-sheet))>header .identity #topHome{min-height:40px;background:transparent;border:0;padding:5px;color:var(--pine)}
 html body.guide-now[data-view="rehearsal"]>header #topHome{display:none!important}
 html body.guide-now #app.shell:not(:has(.op-sheet)){padding-top:0}
@@ -4960,6 +4961,40 @@ html body dialog#modal:has(.hf)::backdrop{background:#0b2e2380}
 }
 
 
+/* Verificación local del cuaderno en el acceso actual. */
+html body>header .env #offlineButton{
+ position:relative;display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;background:transparent;
+ padding:0;margin:0;width:auto;min-height:24px;min-width:0;height:auto;border:0;box-shadow:none;color:#144b39;touch-action:manipulation
+}
+html body>header .env #offlineButton::before{content:"";position:absolute;inset:-8px -4px}
+html body>header .env #offlineButton #offlineStatus{font:620 12px/1.22 var(--ui);color:#345b4a;text-align:right;white-space:normal}
+html body>header .env #offlineButton[data-phase=retry] #offlineStatus,
+html body>header .env #offlineButton[data-phase=storage] #offlineStatus,
+html body>header .env #offlineButton[data-phase=unsupported] #offlineStatus{color:#904311}
+#offlineButton svg{flex:none}
+html body #offlineNotice,html body #offlinePanel [hidden]{display:none}
+html body.is-home #offlineNotice:not([hidden]){
+ display:block;width:calc(100% - 28px);max-width:690px;margin:6px auto 0;padding:9px 13px;
+ border:1px solid #d7e3d7;background:#f1f6ee;color:#244c3a;box-shadow:none;
+ font:560 13px/1.35 var(--ui);text-align:left;border-radius:12px;min-height:44px
+}
+html body.is-home:has(#offlineButton[data-phase=retry]) #offlineNotice:not([hidden]){background:#fff1da;color:#814012;border-color:#edcc99}
+html body #offlinePanel{
+ position:fixed;inset:0;width:min(410px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 50px);
+ overflow:auto;overscroll-behavior:contain;margin:auto;padding:16px 21px 21px;
+ background:#fffefa;color:#10392c;border:0;border-radius:23px;box-shadow:0 16px 65px #041f1b40;font:500 16px/1.43 var(--ui)
+}
+#offlinePanel::backdrop{background:rgba(10,45,34,.56)}
+#offlinePanel .local-head{display:flex;justify-content:space-between;align-items:center;margin:-6px -10px 6px 0}
+#offlinePanel .local-head span{color:#496957;font:720 12px/1.3 var(--ui);letter-spacing:1.25px;text-transform:uppercase}
+#offlinePanel #offlineClose{display:grid;place-items:center;min-height:44px;width:44px;background:none;color:#103f31;box-shadow:none;border:0;padding:0}
+#offlinePanel #offlineTitle{color:#103c2e;font:700 27px/1.12 var(--heading);margin:0 0 10px;letter-spacing:-.5px}
+#offlinePanel #offlineMessage{font:500 16px/1.43 var(--ui);color:#234537;margin:0}
+#offlinePanel #offlineHint{font:540 14px/1.43 var(--ui);color:#234537;background:#eef4ec;border-radius:13px;margin:16px 0 0;padding:12px}
+#offlinePanel #offlineTest{font:660 16px/1.25 var(--ui);color:#fff;background:#10513f;width:100%;min-height:49px;border:0;border-radius:13px;padding:10px;margin-top:18px}
+@media(max-width:355px){html body>header .env #offlineButton #offlineStatus{font-size:11px}}
+
+
 </style></head>
 <body>
 <header>
@@ -4972,8 +5007,23 @@ html body dialog#modal:has(.hf)::backdrop{background:#0b2e2380}
 </div>
 <button type="button" id="topHome" aria-label="Inicio" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg> Inicio</button>
 </div>
-<div class="fund-credit">Con el apoyo del Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 4.5</span><span id="offlineStatus" role="status">Preparando aplicación…</span></div>
+<div class="fund-credit">Con el apoyo del Monarch Butterfly Fund</div><div class="env"><span class="beta">Práctica · Beta 4.6</span><button type="button" id="offlineButton" aria-haspopup="dialog" aria-controls="offlinePanel">
+<span id="offlineStatus" role="status">Preparando copia…</span>
+<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button></div>
 </header>
+<button type="button" id="offlineNotice" hidden aria-controls="offlinePanel"></button>
+<dialog id="offlinePanel" aria-labelledby="offlineTitle" aria-describedby="offlineMessage">
+  <div class="local-head">
+    <span id="offlineContext">Modo sin conexión</span>
+    <button type="button" id="offlineClose" aria-label="Cerrar">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button>
+  </div>
+  <h2 id="offlineTitle" aria-live="polite">Modo sin conexión</h2>
+  <p id="offlineMessage"></p>
+  <p id="offlineHint"></p>
+  <button type="button" id="offlineTest">Comprobar de nuevo</button>
+</dialog>
 <section role="alert" id="storageAlert" hidden><span></span><div class="actions"><button id="recover">Rescatar copia ZIP</button><button id="refresh">Recargar</button></div><p id="emergencyStatus"></p></section>
 <main class="shell" id="app"><div class="card"><h2>Abriendo cuaderno…</h2><p>Verificando los datos de este equipo.</p><noscript>Activa JavaScript para registrar datos.</noscript></div></main>
 <dialog id="modal"></dialog>
@@ -5029,7 +5079,7 @@ const empty = () => ({
 });
 // One atomic transaction for the selected session, new audit entries and new photo originals.
 // A revision check inside the write transaction protects against other tabs, even without BroadcastChannel.
-const APP_VERSION = "4.5",
+const APP_VERSION = "4.6",
   DICT_VERSION = "1.0",
   DB_NAME = "CECA_Monarca_Cuaderno";
 let db,
@@ -5058,6 +5108,7 @@ function toast(s) {
 }
 function storageAlert(reason) {
   storageOK = false;
+  document.dispatchEvent(new Event("ceca-storage-error"));
   const banner = document.getElementById("storageAlert");
   banner.hidden = false;
   banner.querySelector("span").textContent = reason;
@@ -6884,7 +6935,8 @@ function bindHost(form, r, evidence) {
     const undo=filled.size>0 && !blank;
     zero.hidden=status!=="C" || (!blank && !undo);
     zero.disabled=!!bad;
-    zero.textContent=undo?"Deshacer ceros":any?"Resto en 0":"Sin detecciones";
+    const zeroLabel=undo?"Deshacer ceros":any?"Resto en 0":"Sin detecciones";
+    if(zero.textContent!==zeroLabel)zero.textContent=zeroLabel;
     zero.setAttribute("aria-label",undo?"Quitar solo los ceros que se completaron juntos":any?"Resto en 0 · Confirmar categorías vacías revisadas sin detecciones":"Sin detecciones · Completar con cero las categorías revisadas");
     hint.hidden=!zero.hidden;
     hint.textContent=isPartial?"Solo lo observado":status==="C"?"8 de 8 categorías":"";
@@ -8519,7 +8571,7 @@ function exportTables(sessions) {
   table("monthly_summary_provisional", Object.values(months));
   return out;
 }
-const dictionary = `OBSERVATORIO MONARCA · CECA MATOS · DICCIONARIO DE DATOS / DATA DICTIONARY v1.0 · App 4.5 · Esquema 1.0-beta.2\n\nRECORRIDO · T1_route_steps conserva las cinco etapas por reloj del equipo, sin geolocalización. routeStep identifica la etapa de captura (1, 3, 5 caminata, 2 bosque P2, 4 jardín P1). routePlace describe el tramo o punto. observedAt es el instante de apertura de una ficha en vivo. El reloj registra tiempos y no valida cobertura, detecciones ni ceros. Las observaciones previas pueden carecer de etapa.\n\nFOTOS: category = contenido declarado por el registrador (no es identificación validada); source = acceso cámara/galería solicitado; selectedAt = sello UTC de selección, no fecha EXIF. batchId/batchSize/batchIndex agrupan individuos observados juntos en A1; cada fila se captura por separado y únicamente las filas guardadas cuentan.\n\nRESERVA: con 85 inventariadas, la unidad suplementaria se exporta en supplementary_host_* y queda excluida de los índices y denominadores del panel científico L1. Se puede completar el panel sin revisar la reserva. En visitas breves L1 y F1 quedan NR con scheduled=no. El resumen separa unplanned_modules, not_performed_modules y cancelled_modules. timer_seconds guarda segundos del cronómetro finalizado. nectarContext aclara un recurso observado fuera de la unidad. El campo appVersion identifica la app exportadora y version el esquema. Cada sesión conserva la versión de su protocolo en method_version y la de sus paneles. Un campo vacío indica un método sin configurar. visit_status separa borradores, visitas en curso, cerradas y canceladas. sessions_recorded excluye cancelaciones y borradores. reviewed_sessions incluye solo revisiones que cumplen los controles actuales.\n\nM0: session_pause_minutes = minutos de pausas reales de la sesión; effective_minutes = fin − inicio − pausas. A1: effective = fin − inicio − pauses. Horas locales HH:MM; el rango de captura diario es 08:00–18:00, no sustituye los criterios de observación de adultos.\n\nBase: Monarch_Field_Forms_v1_1_EN.pdf (11 Nov 2026), Monarch_Training_Guide_v2_0_EN.pdf, propuesta definitiva 11 Nov 2026. Adaptación digital piloto. No sustituye calibración ni autorización científica.\n\nORGANIZACIÓN: Las carpetas CECA_serie/, practica/ y escolar/ separan procedencia. Los incidentales de A2 se exportan en tabla independiente. session_id es la llave común; record_id identifica una observación. Las filas no revisadas no son ceros. Las tablas session_indices_provisional y monthly_summary_provisional son ayudas de control, no inferencias ni informe final. La revisión puede contener incertidumbres taxonómicas conservadas. Filtra session_review_status (validated/corrected) y revisa estado del módulo antes de analizar. La meta de 8 sesiones por mes es para CECA, no práctica ni escuela; meses sin sesiones no aparecen.\n\nM0: site (sitio), location (coordenadas/referencia), observer (observador), recorder (registrador), start/end (hora local), effective_minutes (minutos efectivos), method_version, route_version, measured_route_m (longitud medida), reference_550_checked, actual_distance_m (distancia T1 real), host_panel_version, host_unit (plant/planta, stem/tallo), host_definition, hosts_planned, host_complete/partial/unreviewed_or_lost (unidades), sentinel_panel_version, weather start_/finish_ (temp: °C, tempSource: fuente, wind: Beaufort 0–3/>3, sky: clear/partly/overcast/fog, rain: yes/no, note: notas). Las fechas ISO son YYYY-MM-DD, las horas HH:MM locales; sellos de auditoría ISO UTC.\n\nM0_module_effort: status C completo / P parcial / NR no realizado / CA cancelado; zero yes = búsqueda sin detecciones, no = detecciones, NA = no aplica. F1 siempre NA para cero de módulo. reason = motivo; effective = min; distance = m; pauses = min; conditions yes/no; duplicate = duplicados excluidos; max = máximo simultáneo de Dp en punto; pending = D? del punto. Las columnas ajenas a un módulo quedan vacías.\n\nL1: plantId = ID del inventario; species = código/especie hospedera; status = C/P; H* = huevos compatibles con Danaus, no especie confirmada; L1–L5 = larvas vivas D. plexippus por estadio; L? = monarca confirmada con estadio incierto; D? = Danaus especie pendiente, excluida de Dp; dead = categoría:cantidad aparentemente muertos (sin duplicar vivos); other = otros organismos/notas; limitation = partes inaccesibles; photo = ID externo. Conteos enteros por unidad. En la ficha 4.5, la revisión completa requiere confirmar todos los conteos y la parcial conserva sin dato las categorías no verificadas. El resultado del módulo es NA si solo hay parciales sin detecciones que no permiten confirmar ceros. L1_unreviewed_lost: kind = no revisada/perdida/inaccesible; replacement = nuevo ID, no reciclar IDs.\n\nA1: time, segment, taxon Dp/D?, sex H/M/?, behavior V vuelo / R reposo / C cópula / O oviposición / N néctar floral observado (varios códigos en una fila, firstBehavior = primera conducta observada, para H4). resource = planta/recurso; possibleDuplicate yes/no; photo/note. Una fila por avistamiento aceptado, no por comportamiento.\n\nA2: P1 jardín, P2 bosque; point_id = ubicación fija; time, taxon Dp/D?/other, taxonDetail, behaviorText, resource, photo/note. El máximo simultáneo y pendientes están en M0_module_effort. Incidentals: place, taxon, stage egg/larva/pupa/adult/other, certainty confirmed/pending, behaviorText; no combinar con T1 o L1.\n\nF1: plantId, species, definition (unidad visible), reference (foto de referencia), status C/P/NR; buds/flowers/fruit = 0 ausente tras búsqueda completa, 1 ≤1/3, 2 >1/3 a 2/3, 3 >2/3; sin dato = vacío, no equivale a cero; visitor, behaviorText, time, limitation, management/managementDate, photo/note. No volumen de néctar.\n\nQA: review_status pending/validated/uncertain_retained, reviewer, review_date, review_note. Sesiones draft/pending/validated/corrected. Audit: old_value/new_value JSON, reason, actor, timestamp. Conserva archivos originales de foto (nombre original, identificador, tamaño, tipo y fecha de modificación); la fecha del archivo no sustituye fecha de observación. linked_photo_ids = nombres de copia en respaldo.\n\nÍNDICES: confirmedLarvae suma L1–L5 + L? de unidades C; occupied = C con larvas Dp; larvaePerUnit = Dp / C; occupiedPct = ocupadas / C ×100. partialLarvae se reporta aparte; zero cuenta unidades C sin H*, larvas, D?, muertos u otros organismos registrados. adult = filas Dp T1, pending = D?; adultKm = Dp ×1000 / m reales; adultHour = Dp ×60 / min efectivos; no combinar A2. Comparar recorridos C compatibles; la interfaz no estima supervivencia, prevalencia OE, origen migratorio ni tamaño poblacional.\n\nRESPALDO: El JSON contiene todos los borradores, configuraciones y bitácora. La restauración reemplaza la base local, requiere respaldo previo. Las fotografías originales están en fotos/. No comparte datos automáticamente. Verifica los archivos y exporta al final de cada jornada; conserva copia mensual institucional.\n`;
+const dictionary = `OBSERVATORIO MONARCA · CECA MATOS · DICCIONARIO DE DATOS / DATA DICTIONARY v1.0 · App 4.6 · Esquema 1.0-beta.2\n\nRECORRIDO · T1_route_steps conserva las cinco etapas por reloj del equipo, sin geolocalización. routeStep identifica la etapa de captura (1, 3, 5 caminata, 2 bosque P2, 4 jardín P1). routePlace describe el tramo o punto. observedAt es el instante de apertura de una ficha en vivo. El reloj registra tiempos y no valida cobertura, detecciones ni ceros. Las observaciones previas pueden carecer de etapa.\n\nFOTOS: category = contenido declarado por el registrador (no es identificación validada); source = acceso cámara/galería solicitado; selectedAt = sello UTC de selección, no fecha EXIF. batchId/batchSize/batchIndex agrupan individuos observados juntos en A1; cada fila se captura por separado y únicamente las filas guardadas cuentan.\n\nRESERVA: con 85 inventariadas, la unidad suplementaria se exporta en supplementary_host_* y queda excluida de los índices y denominadores del panel científico L1. Se puede completar el panel sin revisar la reserva. En visitas breves L1 y F1 quedan NR con scheduled=no. El resumen separa unplanned_modules, not_performed_modules y cancelled_modules. timer_seconds guarda segundos del cronómetro finalizado. nectarContext aclara un recurso observado fuera de la unidad. El campo appVersion identifica la app exportadora y version el esquema. Cada sesión conserva la versión de su protocolo en method_version y la de sus paneles. Un campo vacío indica un método sin configurar. visit_status separa borradores, visitas en curso, cerradas y canceladas. sessions_recorded excluye cancelaciones y borradores. reviewed_sessions incluye solo revisiones que cumplen los controles actuales.\n\nM0: session_pause_minutes = minutos de pausas reales de la sesión; effective_minutes = fin − inicio − pausas. A1: effective = fin − inicio − pauses. Horas locales HH:MM; el rango de captura diario es 08:00–18:00, no sustituye los criterios de observación de adultos.\n\nBase: Monarch_Field_Forms_v1_1_EN.pdf (11 Nov 2026), Monarch_Training_Guide_v2_0_EN.pdf, propuesta definitiva 11 Nov 2026. Adaptación digital piloto. No sustituye calibración ni autorización científica.\n\nORGANIZACIÓN: Las carpetas CECA_serie/, practica/ y escolar/ separan procedencia. Los incidentales de A2 se exportan en tabla independiente. session_id es la llave común; record_id identifica una observación. Las filas no revisadas no son ceros. Las tablas session_indices_provisional y monthly_summary_provisional son ayudas de control, no inferencias ni informe final. La revisión puede contener incertidumbres taxonómicas conservadas. Filtra session_review_status (validated/corrected) y revisa estado del módulo antes de analizar. La meta de 8 sesiones por mes es para CECA, no práctica ni escuela; meses sin sesiones no aparecen.\n\nM0: site (sitio), location (coordenadas/referencia), observer (observador), recorder (registrador), start/end (hora local), effective_minutes (minutos efectivos), method_version, route_version, measured_route_m (longitud medida), reference_550_checked, actual_distance_m (distancia T1 real), host_panel_version, host_unit (plant/planta, stem/tallo), host_definition, hosts_planned, host_complete/partial/unreviewed_or_lost (unidades), sentinel_panel_version, weather start_/finish_ (temp: °C, tempSource: fuente, wind: Beaufort 0–3/>3, sky: clear/partly/overcast/fog, rain: yes/no, note: notas). Las fechas ISO son YYYY-MM-DD, las horas HH:MM locales; sellos de auditoría ISO UTC.\n\nM0_module_effort: status C completo / P parcial / NR no realizado / CA cancelado; zero yes = búsqueda sin detecciones, no = detecciones, NA = no aplica. F1 siempre NA para cero de módulo. reason = motivo; effective = min; distance = m; pauses = min; conditions yes/no; duplicate = duplicados excluidos; max = máximo simultáneo de Dp en punto; pending = D? del punto. Las columnas ajenas a un módulo quedan vacías.\n\nL1: plantId = ID del inventario; species = código/especie hospedera; status = C/P; H* = huevos compatibles con Danaus, no especie confirmada; L1–L5 = larvas vivas D. plexippus por estadio; L? = monarca confirmada con estadio incierto; D? = Danaus especie pendiente, excluida de Dp; dead = categoría:cantidad aparentemente muertos (sin duplicar vivos); other = otros organismos/notas; limitation = partes inaccesibles; photo = ID externo. Conteos enteros por unidad. En la ficha 4.5, la revisión completa requiere confirmar todos los conteos y la parcial conserva sin dato las categorías no verificadas. El resultado del módulo es NA si solo hay parciales sin detecciones que no permiten confirmar ceros. L1_unreviewed_lost: kind = no revisada/perdida/inaccesible; replacement = nuevo ID, no reciclar IDs.\n\nA1: time, segment, taxon Dp/D?, sex H/M/?, behavior V vuelo / R reposo / C cópula / O oviposición / N néctar floral observado (varios códigos en una fila, firstBehavior = primera conducta observada, para H4). resource = planta/recurso; possibleDuplicate yes/no; photo/note. Una fila por avistamiento aceptado, no por comportamiento.\n\nA2: P1 jardín, P2 bosque; point_id = ubicación fija; time, taxon Dp/D?/other, taxonDetail, behaviorText, resource, photo/note. El máximo simultáneo y pendientes están en M0_module_effort. Incidentals: place, taxon, stage egg/larva/pupa/adult/other, certainty confirmed/pending, behaviorText; no combinar con T1 o L1.\n\nF1: plantId, species, definition (unidad visible), reference (foto de referencia), status C/P/NR; buds/flowers/fruit = 0 ausente tras búsqueda completa, 1 ≤1/3, 2 >1/3 a 2/3, 3 >2/3; sin dato = vacío, no equivale a cero; visitor, behaviorText, time, limitation, management/managementDate, photo/note. No volumen de néctar.\n\nQA: review_status pending/validated/uncertain_retained, reviewer, review_date, review_note. Sesiones draft/pending/validated/corrected. Audit: old_value/new_value JSON, reason, actor, timestamp. Conserva archivos originales de foto (nombre original, identificador, tamaño, tipo y fecha de modificación); la fecha del archivo no sustituye fecha de observación. linked_photo_ids = nombres de copia en respaldo.\n\nÍNDICES: confirmedLarvae suma L1–L5 + L? de unidades C; occupied = C con larvas Dp; larvaePerUnit = Dp / C; occupiedPct = ocupadas / C ×100. partialLarvae se reporta aparte; zero cuenta unidades C sin H*, larvas, D?, muertos u otros organismos registrados. adult = filas Dp T1, pending = D?; adultKm = Dp ×1000 / m reales; adultHour = Dp ×60 / min efectivos; no combinar A2. Comparar recorridos C compatibles; la interfaz no estima supervivencia, prevalencia OE, origen migratorio ni tamaño poblacional.\n\nRESPALDO: El JSON contiene todos los borradores, configuraciones y bitácora. La restauración reemplaza la base local, requiere respaldo previo. Las fotografías originales están en fotos/. No comparte datos automáticamente. Verifica los archivos y exporta al final de cada jornada; conserva copia mensual institucional.\n`;
 function exportView() {
   const n=db.sessions.length,media=linkedPhotos(db).length;
   app.innerHTML=`<div class="t1-heading"><div><h2>Respaldos</h2><p>${n} jornadas · ${media} fotos vinculadas</p></div>${B("← Volver",selected?"return":"home","small")}</div>
@@ -11053,37 +11105,138 @@ for (let event of ["input", "change"])
     let f = e.target.closest("form");
     if (f) f.dataset.dirty = "yes";
   });
-boot();
-
-async function prepareOffline() {
-  const info = document.getElementById("offlineStatus");
-  if (!("serviceWorker" in navigator) || location.protocol === "file:") {
-    info.textContent = "Modo sin conexión no disponible";
-    return;
+// La jornada puede abrirse antes de que termine la instalación. La marca verde
+// requiere una lectura local real del controlador de esta misma ventana.
+const localBook = boot();
+(function offlineScreen(){
+  const el=id=>document.getElementById(id);
+  const pill=el("offlineButton"),info=el("offlineStatus"),panel=el("offlinePanel");
+  const test=el("offlineTest"),title=el("offlineTitle"),message=el("offlineMessage");
+  const fromIcon=navigator.standalone===true || matchMedia("(display-mode: standalone)").matches ||
+    matchMedia("(display-mode: fullscreen)").matches;
+  const appleMobile=/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  const context=fromIcon?"este ícono":"este navegador";
+  const root=new URL("./",location.href);
+  const sw=navigator.serviceWorker;
+  let seq=0,phase="loading",lastCheck=0,lastUpdate=0;
+  el("offlineContext").textContent=fromIcon?"Pantalla de inicio":"Navegador";
+  el("offlineHint").textContent=fromIcon
+    ?"Antes de salir, activa el modo avión con el Wi-Fi apagado. Cierra la app y ábrela desde este mismo ícono."
+    :appleMobile?"Si usas el ícono del iPhone o iPad, ábrelo con internet y espera «Lista sin conexión» ahí. Ese acceso tiene su propia copia y sus propios datos."
+    :"Antes de salir, corta la conexión y vuelve a abrir el cuaderno en este mismo navegador.";
+  const notice=el("offlineNotice");
+  function paint(next){
+    if(!storageOK)next="storage";
+    phase=next;
+    const offline=navigator.onLine===false;
+    const data={
+      loading:["Preparando copia…","Preparando el cuaderno","Mantén abierta la aplicación mientras se comprueba la copia de "+context+"."],
+      checking:["Comprobando…","Comprobando la copia","Estamos leyendo la aplicación guardada en "+context+" sin solicitarla a internet."],
+      ready:[fromIcon?(offline?"Sin conexión · lista":"Lista sin conexión"):(appleMobile?"Lista en navegador":offline?"Sin conexión · lista":"Lista sin conexión"),
+        "Copia local verificada","El cuaderno y la base de datos se abren en "+context+". Puedes registrar y guardar sin señal."],
+      retry:["Preparar sin conexión","Falta verificar la copia","Conéctate a internet y vuelve a intentarlo desde "+context+". Conserva el ícono y los datos del dispositivo."],
+      changed:["Nueva versión lista","Actualización disponible","Guarda tu trabajo y vuelve a abrir la aplicación desde "+context+" para usar la nueva versión."],
+      unsupported:["Modo sin conexión","Acceso no compatible","Abre el enlace con internet en Safari o en tu navegador habitual. Vuelve a comprobar la copia desde el acceso que usarás en campo."],
+      storage:["Revisar datos","Revisa el almacenamiento","No se pudo confirmar el acceso a tus datos. Sigue el aviso del cuaderno y conserva tu respaldo antes de recargar."]
+    }[next];
+    const busy=next==="loading"||next==="checking",ok=next==="ready";
+    pill.dataset.phase=next;
+    info.classList.toggle("ready",ok);
+    info.textContent=data[0];
+    pill.setAttribute("aria-label",data[0]+" · Revisar modo sin conexión");
+    panel.dataset.phase=next;
+    title.textContent=data[1];message.textContent=data[2];
+    test.disabled=busy;
+    test.hidden=["storage","unsupported","changed"].includes(next);
+    test.textContent=busy?"Un momento…":ok?"Comprobar de nuevo":"Reintentar";
+    el("offlineHint").hidden=next==="storage"||next==="unsupported";
+    notice.hidden=!(next==="retry"||(!fromIcon&&appleMobile&&ok));
+    notice.textContent=next==="retry"?"La copia para campo sigue pendiente. Toca para reintentar.":"¿Usas el ícono de Inicio? Ábrelo con internet una vez para preparar su propia copia.";
   }
-  try {
-    await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
-    await navigator.serviceWorker.ready;
-    const verify = async () => {
-      const key = "ceca-monarca-pages-beta-4.5-hospederas:" + new URL("./", location.href).pathname;
-      const found = await caches.match(new URL("./cuaderno.html", location.href).href, { cacheName: key });
-      info.classList.toggle("ready", !!found);
-      info.textContent = found
-        ? navigator.onLine
-          ? "Lista sin conexión"
-          : "Sin conexión · lista para usar"
-        : "Preparando modo sin conexión…";
+  function limit(promise,ms){
+    let timer;
+    return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Sin respuesta")),ms);})])
+      .finally(()=>clearTimeout(timer));
+  }
+  async function readLocal(worker,repair=false){
+    if(!worker)return null;
+    const channel=new MessageChannel();
+    try{
+      const task=new Promise(resolve=>{channel.port1.onmessage=e=>resolve(e.data);});
+      worker.postMessage({type:repair?"CECA_LOCAL_REPAIR":"CECA_LOCAL_CHECK"},[channel.port2]);
+      const result=await limit(task,repair?48000:5800);
+      if(worker!==sw.controller || result?.path!==root.pathname)return null;
+      return result;
+    }catch{return null;}
+    finally{channel.port1.close();}
+  }
+  function background(){
+    // Las actualizaciones y los recursos decorativos nunca retrasan el arranque.
+    navigator.storage?.persist?.().catch(()=>{});
+    if(navigator.onLine===false || Date.now()-lastUpdate<60000)return;
+    lastUpdate=Date.now();
+    try{sw.controller?.postMessage({type:"CECA_LOCAL_EXTRAS"});}catch{}
+    sw.getRegistration(root.href).then(r=>r?.update()).catch(()=>{});
+  }
+  async function verify(force=false){
+    const my=++seq;
+    lastCheck=Date.now();
+    if(!sw || !isSecureContext || location.protocol==="file:"){paint("unsupported");return;}
+    paint(sw.controller?"checking":"loading");
+    const done=async result=>{
+      if(my!==seq)return true;
+      if(!result?.ready)return false;
+      await localBook;
+      if(my!==seq)return true;
+      if(result.build!==APP_VERSION){paint("changed");return true;}
+      paint("ready");background();return true;
     };
-    navigator.serviceWorker.addEventListener("controllerchange", verify);
-    window.addEventListener("online", verify);
-    window.addEventListener("offline", verify);
-    await verify();
-    navigator.storage?.persist?.().catch(() => {});
-  } catch {
-    info.textContent = "No se pudo verificar el modo sin conexión";
+    try{
+      const first=sw.controller;
+      if(first){
+        const result=await readLocal(first);
+        if(await done(result))return;
+        if(result?.build===APP_VERSION && !result.ready){
+          if(navigator.onLine===false&&!force){paint("retry");return;}
+          paint("loading");
+          if(await done(await readLocal(first,true)))return;
+        }
+      }
+      if(my!==seq)return;
+      paint("loading");
+      const registration=await limit(sw.register("./sw.js",{scope:"./",updateViaCache:"none"}),18000);
+      if(my!==seq)return;
+      if(force&&!registration.installing)registration.update().catch(()=>{});
+      // Un fallo de instalación no debe dejar el aviso indefinidamente en espera.
+      const worker=registration.installing;
+      if(worker)worker.addEventListener("statechange",()=>{
+        if(my===seq && worker.state==="redundant" && phase==="loading")paint("retry");
+      });
+      await limit(sw.ready,30000);
+      if(my!==seq)return;
+      if(await done(await readLocal(sw.controller)))return;
+      if(my===seq)paint("retry");
+    }catch{if(my===seq)paint("retry");}
   }
-}
-prepareOffline();
+  function openPanel(){
+    if(!panel.open)panel.showModal();
+    if(phase==="ready")void verify();
+  }
+  pill.onclick=openPanel;
+  notice.onclick=openPanel;
+  test.onclick=()=>void verify(true);
+  el("offlineClose").onclick=()=>panel.close();
+  document.addEventListener("ceca-storage-error",()=>paint("storage"));
+  if(sw)sw.addEventListener("controllerchange",()=>void verify());
+  window.addEventListener("online",()=>{lastUpdate=0;void verify();});
+  window.addEventListener("offline",()=>void verify());
+  function resume(){
+    if(!document.hidden && (Date.now()-lastCheck>45000 || phase==="retry"))void verify();
+  }
+  window.addEventListener("pageshow",event=>{if(event.persisted)resume();});
+  document.addEventListener("visibilitychange",resume);
+  void verify();
+})();
 
 </script>
 </body>
